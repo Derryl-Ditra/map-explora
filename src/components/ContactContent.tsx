@@ -19,5 +19,6 @@ export function ContactContent({lang}:{lang:Lang}) {
     <ul className="venue-list">{topics.map(topic=><li key={topic.subject}><h2><a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(topic.subject)}`}>{id?topic.id:topic.en}</a></h2><p>{id?topic.detailId:topic.detailEn}</p></li>)}</ul>
     <p>{id?'Untuk jadwal, biaya, pemesanan dan kecocokan kelas, hubungi penyedia kelas langsung. Map Explora bukan layanan pemesanan.':'For schedules, prices, bookings and class suitability, contact the class provider directly. Map Explora is not a booking service.'}</p>
     <p><Link href="/venues.json">{id?'Lihat sumber dan data tempat':'View sources and public venue data'}</Link></p>
+    <p><Link href={id?'/id/list-your-class/':'/list-your-class/'}>{id?'Punya kelas? Daftarkan gratis di Map Explora':'Run a class? List it on Map Explora for free'}</Link></p>
   </>;
 }
