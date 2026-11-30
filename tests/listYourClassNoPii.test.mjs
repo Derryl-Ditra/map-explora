@@ -9,3 +9,10 @@ test('List your class page prints no email address and points to the contact pag
   assert.match(s, /halaman kontak/);
   assert.match(s, /\/contact\//);
 });
+
+test('Contact page prints no email address and has no mailto links', () => {
+  const s = fs.readFileSync(new URL('../src/components/ContactContent.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(s, /@[a-z0-9-]+\.[a-z]{2,}/i);
+  assert.doesNotMatch(s, /mailto:|CONTACT_EMAIL/);
+  assert.match(s, /github\.com\/Derryl-Ditra\/map-explora\/issues\/new/);
+});
