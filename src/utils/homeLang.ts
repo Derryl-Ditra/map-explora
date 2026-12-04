@@ -81,6 +81,7 @@ const STRINGS = {
   askBranches: ["Ask these branches directly", "Tanya langsung ke cabang ini"],
   ageNotConfirmed: ["Age not confirmed, check with the branch", "Usia belum terkonfirmasi, cek ke cabang"],
   callVenue: ["Call", "Telepon"],
+  intro: ["Baby and toddler classes in Jabodetabek, for ages 0 to 4.", "Kelas bayi dan balita di Jabodetabek, untuk usia 0 sampai 4 tahun."],
   langSwitch: ["Language", "Bahasa"],
 } as const;
 
