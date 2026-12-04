@@ -241,6 +241,7 @@ export default function MobileDrawer({
             onCenterMap={onCenterMap}
             mapPeek={mapPeek}
             onExpandDetails={onExpandDetails}
+            lang={lang}
           />
         ) : (
           <>
@@ -325,7 +326,7 @@ export default function MobileDrawer({
               {/* Coverage honesty + attribution live in the scroll flow. */}
               <div className="pb-2 pt-1 text-center flex flex-col gap-1">
                 <span className="text-[0.75rem] text-[#6d675f]">
-                  Baby and toddler classes in Jabodetabek, for ages 0 to 4.
+                  {homeText(lang, "intro")}
                 </span>
                 <span className="text-[0.6875rem] text-[#6d675f] md:hidden">
                   Map: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors
@@ -342,13 +343,13 @@ export default function MobileDrawer({
       )}
       {activeVenue && showDetails && (
         <nav aria-label={homeText(lang,"placeActions")} className=" shrink-0 border-t border-[#e7e0d4] bg-[#f6f2ec] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
-          <button type="button" onClick={onDismissToMap} aria-label="Back to map" className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight">
+          <button type="button" onClick={onDismissToMap} aria-label={homeText(lang,"backToMap")} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight">
             <ArrowLeft aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"mapLabel")}</span>
           </button>
           <a href={buildMapsLink(activeVenue)} target="_blank" rel="noopener noreferrer" className="min-h-12 min-w-0 flex items-center justify-center gap-1.5 px-2 rounded-full bg-[#1a7a4a] text-white hover:bg-[#145c38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-bold text-[1rem]" aria-label={!canRouteVenue(activeVenue) ? homeText(lang,"searchMaps") : homeText(lang,"directionsMaps")}>
             <Navigation className="w-4 h-4" />{!canRouteVenue(activeVenue) ? homeText(lang,"searchMaps") : homeText(lang,"directions")}<ExternalLink className="w-3.5 h-3.5" />
           </a>
-          {activeVenue.phone ? <a href={`tel:${activeVenue.phone.replace(/[^+0-9]/g, "")}`} aria-label={`Call ${activeVenue.branchName}`} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Phone aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"call")}</span></a> : <span aria-hidden="true" />}
+          {activeVenue.phone ? <a href={`tel:${activeVenue.phone.replace(/[^+0-9]/g, "")}`} aria-label={`${homeText(lang,"call")} ${activeVenue.branchName}`} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Phone aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"call")}</span></a> : <span aria-hidden="true" />}
           <button type="button" onClick={onOpenShare} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Share2 aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"share")}</span></button>
         </nav>
       )}
