@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const s=readFileSync(new URL('../src/components/MapHUD.tsx',import.meta.url),'utf8');
+const hl=readFileSync(new URL('../src/utils/homeLang.ts',import.meta.url),'utf8');
+
 test('mobile additional content is in an accessible right-side menu, not the old floating guides pill',()=>{
- assert.match(s,/aria-label="Guides and information"/);assert.match(s,/aria-expanded=\{helpOpen\}/);assert.match(s,/id="map-help-menu"/);
- assert.match(s,/onKeyDown/);assert.match(s,/Escape/);assert.match(s,/Additional information/);
+ assert.match(s,/aria-label=\{ht\("guidesMenu"\)\}/);assert.match(hl,/guidesMenu: \["Guides and information"/);assert.match(s,/aria-expanded=\{helpOpen\}/);assert.match(s,/id="map-help-menu"/);
+ assert.match(s,/onKeyDown/);assert.match(s,/Escape/);assert.match(s,/ht\("helpMenuNav"\)/);assert.match(hl,/helpMenuNav: \["Additional information"/);
 });
 
 test('Class guides lives only in the information menu, not behind the sidebar',()=>{const home=readFileSync(new URL('../src/app/(english)/page.tsx',import.meta.url),'utf8');assert.doesNotMatch(home,/Class guides|import Link/);assert.match(s,/href="\/activities\/"/);assert.ok(!s.includes('left-[8.5rem]'));});

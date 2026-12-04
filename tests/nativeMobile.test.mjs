@@ -8,7 +8,7 @@ test('place URLs preserve the live base and safely encode the venue id',()=>{
  assert.match(buildVenueUrl({id:'a b&c'}),/^https:\/\/derryl-ditra.github.io\/map-explora\/\?v=[a-z0-9]+$/);
 });
 test('mobile detail has a 3 percent map reveal and keyboard/touch dismissal',()=>{
- const s=read('components/ui/MobileDrawer.tsx');assert.match(s,/97dvh/);assert.match(s,/Close place and return to map/);assert.match(s,/useSheetGesture/);
+ const s=read('components/ui/MobileDrawer.tsx');assert.match(s,/97dvh/);assert.match(s,/homeText\(lang,"closePlace"\)/);assert.match(readFileSync(new URL("../src/utils/homeLang.ts",import.meta.url),"utf8"),/closePlace: \["Close place and return to map"/);assert.match(s,/useSheetGesture/);
  const g=read('hooks/useSheetGesture.ts');assert.match(g,/body.scrollTop <= 0/);assert.match(g,/e.touches.length !== 1/);assert.match(g,/pointercancel/);assert.match(g,/touchcancel/);
 });
 test('browser history handles surfaces and only known visible venue deeplinks',()=>{
