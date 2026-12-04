@@ -2,6 +2,8 @@
 // param (also written by place pages and compare) selects English or
 // Indonesian. The choice persists in localStorage so returning visitors keep
 // their language.
+import { useSyncExternalStore } from "react";
+
 export type HomeLang = "en" | "id";
 
 const STORAGE_KEY = "map-explora-home-lang";
@@ -43,6 +45,9 @@ const STRINGS = {
   list: ["List", "Daftar"],
   place: ["place", "tempat"],
   places: ["places", "tempat"],
+  underFive: ["Under 5", "Di bawah 5 th"],
+  locatingSr: ["Finding your location...", "Mencari lokasimu..."],
+  locationAvail: ["Location available", "Lokasi tersedia"],
   anyAge: ["Any age", "Semua usia"],
   mapLabel: ["Map", "Peta"],
   search: ["Search class, brand, area, or street", "Cari kelas, merek, area, atau jalan"],
@@ -84,3 +89,37 @@ export type HomeStringKey = keyof typeof STRINGS;
 export function homeText(lang: HomeLang, key: HomeStringKey): string {
   return STRINGS[key][lang === "id" ? 1 : 0];
 }
+
+
+// Language store. The language is external state (URL param, localStorage),
+// so components subscribe to it instead of copying it into an effect.
+const listeners = new Set<() => void>();
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  window.addEventListener("popstate", cb);
+  return () => { listeners.delete(cb); window.removeEventListener("popstate", cb); };
+}
+
+export function useHomeLang(): HomeLang {
+  return useSyncExternalStore(
+    subscribe,
+    () => readHomeLang(window.location.search),
+    () => "en" as HomeLang,
+  );
+}
+
+export function syncHtmlLang(lang: HomeLang) {
+  document.documentElement.lang = lang;
+}
+
+export function setHomeLang(lang: HomeLang) {
+  persistHomeLang(lang);
+  const url = new URL(window.location.href);
+  url.searchParams.set("shareLang", lang);
+  window.history.replaceState(window.history.state, "", url);
+  syncHtmlLang(lang);
+  listeners.forEach((cb) => cb());
+}
+
+export { localizeAge, BAND_STAGE_ID } from "./ageLocalize";

@@ -1,4 +1,5 @@
 import type { Venue } from '../types/venue';
+import { localizeAge } from './ageLocalize';
 import { isVerifiedAgeClaim, verifiedPrograms, mergeAgeRanges } from './ageMatch';
 import { decidedAgeSummary, formatUnder5Range, AGES_BEING_RECHECKED } from './decideAge';
 
@@ -17,9 +18,9 @@ export function cardAgeSummary(venue: Venue, lang: 'en' | 'id' = 'en'): string {
   // One age format everywhere (2026-11-25): months up to 36, years past that,
   // and summary ranges stop at the under-5 ceiling.
   const verifiedLabel = lang === 'id' ? 'Usia terkonfirmasi' : 'Verified ages';
-  if (ranges.length === 1) return `${verifiedLabel}: ${formatUnder5Range(ranges[0].minMonths!, ranges[0].maxMonths!)}`;
+  if (ranges.length === 1) return `${verifiedLabel}: ${localizeAge(formatUnder5Range(ranges[0].minMonths!, ranges[0].maxMonths!), lang)}`;
   const merged = mergeAgeRanges(ranges.map(age => [age.minMonths!, age.maxMonths!]));
-  const visible = merged.slice(0, 2).map(([lo, hi]) => formatUnder5Range(lo, hi)).join(', ');
+  const visible = merged.slice(0, 2).map(([lo, hi]) => localizeAge(formatUnder5Range(lo, hi), lang)).join(', ');
   return `${verifiedLabel}: ${visible}${merged.length > 2 ? (lang === 'id' ? ` +${merged.length - 2} lagi` : ` +${merged.length - 2} more`) : ''}`;
 }
 

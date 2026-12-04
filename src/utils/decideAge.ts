@@ -1,3 +1,4 @@
+import { localizeAge } from "./ageLocalize";
 import type { Venue } from "../types/venue";
 import { isVerifiedAgeClaim, verifiedPrograms } from "./ageMatch";
 import { estimatedPrograms } from "../data/age-estimates";
@@ -118,7 +119,7 @@ export function decidedAgeSummary(v: Venue, lang: 'en' | 'id' = 'en'): string {
   const label = d.confidence === "brand"
     ? (lang === 'id' ? 'Usia dari situs merek' : 'Ages from brand site')
     : (lang === 'id' ? 'Usia dari listing penyedia' : 'Ages from provider listing');
-  return `${label}: ${formatUnder5Range(d.minMonths, d.maxMonths)}. ${confirm}`;
+  return `${label}: ${localizeAge(formatUnder5Range(d.minMonths, d.maxMonths), lang)}. ${confirm}`;
 }
 
 // QC on PR #106: the "Brand program ages" card section is reserved for true
