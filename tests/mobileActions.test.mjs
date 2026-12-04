@@ -10,7 +10,7 @@ test('mobile has Map and List modes, no pin preview or split sheet',()=>{
  assert.doesNotMatch(drawer,/snapTo|dragH|Place list size/);assert.match(drawer,/mobileView === "map" && !showDetails/);
 });
 test('detail Map action closes to map, Directions stays outside scroll',()=>{
- const s=read('ui/MobileDrawer.tsx');assert.match(s,/aria-label=\{homeText\(lang,"placeActions"\)\}/);assert.match(hl,/placeActions: \["Place actions"/);assert.match(s,/onClick=\{onDismissToMap\}/);assert.match(s,/aria-label="Back to map"/);assert.match(s,/safe-area-inset-bottom/);assert.match(s,/buildMapsLink\(activeVenue\)/);
+ const s=read('ui/MobileDrawer.tsx');assert.match(s,/aria-label=\{homeText\(lang,"placeActions"\)\}/);assert.match(hl,/placeActions: \["Place actions"/);assert.match(s,/onClick=\{onDismissToMap\}/);assert.match(s,/aria-label=\{homeText\(lang,"backToMap"\)\}/);assert.match(s,/safe-area-inset-bottom/);assert.match(s,/buildMapsLink\(activeVenue\)/);
  assert.ok(s.indexOf('aria-label={homeText(lang,"placeActions")}')>s.indexOf('{/* Coverage honesty'));
  assert.doesNotMatch(read('ui/VenueDetails.tsx'),/onClick=\{onBack\}|buildMapsLink/);
  assert.doesNotMatch(s,/aria-label=\{homeText\(lang,"placeActions"\)\} className="md:hidden/);
