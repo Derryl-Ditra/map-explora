@@ -3,7 +3,9 @@ import { publicLocation } from "@/utils/publicLocation";
 import { isDeadSourceUrl } from "@/data/deadLinks";
 import { phoneHref } from "@/utils/venueSummary";
 import { hoursLabel, hoursCaption, hoursTextId } from "@/utils/openingHours";
-import { praiseTagCaption } from "@/utils/praiseTags";
+import { praiseTagText, praiseTagCaption } from "@/utils/praiseTags";
+import { topics as concernTopicsId } from "@/components/ReviewSnapshot";
+import { localizeAge } from "@/utils/ageLocalize";
 import { estimatedPrograms } from "@/data/age-estimates";
 
 import { useState } from "react";
@@ -27,6 +29,7 @@ interface VenueDetailsProps {
   onCenterMap?: () => void;
   mapPeek?: boolean;
   onExpandDetails?: () => void;
+  lang?: "en" | "id";
 }
 
 const REPORTS_KEY = "map-explora-venue-reports";
@@ -35,10 +38,10 @@ function formatIdr(n: number): string {
   return `Rp ${n.toLocaleString("id-ID")}`;
 }
 
-function formatCheckedDate(iso: string): string {
+function formatCheckedDate(iso: string, lang: "en" | "id" = "en"): string {
   const d = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return d.toLocaleDateString(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 function formatAgeRange(age: AgeClaim): string {
@@ -46,6 +49,13 @@ function formatAgeRange(age: AgeClaim): string {
   const lo = age.minMonths ?? 0;
   if (age.maxMonths === null) return `from ${formatDecidedMonths(lo)}`;
   return formatUnder5Range(lo, age.maxMonths);
+}
+
+const MONTH_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function monthText(iso: string, lang: "en" | "id"): string {
+  if (lang !== "id" || !/^\d{4}-\d{2}$/.test(iso)) return formatIsoMonth(iso);
+  const [y, m] = iso.split("-");
+  return `${MONTH_ID[Number(m) - 1]} ${y}`;
 }
 
 function hostOf(url: string): string {
@@ -94,21 +104,18 @@ function OfficialLinks({ venue }: { venue: Venue }) {
 }
 
 export default function VenueDetails({
-  venue, onCenterMap, mapPeek, onExpandDetails,
+  venue, onCenterMap, mapPeek, onExpandDetails, lang = "en",
 }: VenueDetailsProps) {
   const [reportOpen, setReportOpen] = useState(false);
   const [reportText, setReportText] = useState("");
   const [reportSaved, setReportSaved] = useState(false);
   const [whyOpen, setWhyOpen] = useState(false);
-  // Hours block only: EN/ID switch, remembered on this device. The rest of the card stays English.
-  const [hoursLang, setHoursLangState] = useState<"en" | "id">(() => {
-    if (typeof window === "undefined") return "en";
-    try { return window.localStorage.getItem("map-explora-hours-lang") === "id" ? "id" : "en"; } catch { return "en"; }
-  });
-  const setHoursLang = (l: "en" | "id") => {
-    setHoursLangState(l);
-    try { window.localStorage.setItem("map-explora-hours-lang", l); } catch { /* storage blocked */ }
-  };
+  // The whole card follows the map language (EN | ID switch on the home).
+  const t = (en: string, id: string) => (lang === "id" ? id : en);
+  const hoursLang = lang;
+  const fmtDate = (iso: string) => formatCheckedDate(iso, lang);
+  const confirmPhone = t(CONFIRM_BY_PHONE, "Konfirmasi dulu lewat telepon.");
+  const ageText = (x: string) => localizeAge(x, lang);
 
   const saveReport = () => {
     if (!reportText.trim()) return;
@@ -162,42 +169,42 @@ export default function VenueDetails({
         <h2 className="text-[1.5rem] font-bold leading-tight break-words">{venue.branchName}</h2>
         <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm text-[#6d675f]">
           <span>{venue.area}</span>
-          {onCenterMap && <button type="button" onClick={onCenterMap} aria-label="Show on map" className="flex min-h-11 items-center gap-1.5 text-[#14532d] font-semibold rounded-md focus-visible:outline-2"><MapPin className="w-4 h-4" aria-hidden="true"/>Show on map</button>}
+          {onCenterMap && <button type="button" onClick={onCenterMap} aria-label={t("Show on map", "Lihat di peta")} className="flex min-h-11 items-center gap-1.5 text-[#14532d] font-semibold rounded-md focus-visible:outline-2"><MapPin className="w-4 h-4" aria-hidden="true"/>{t("Show on map", "Lihat di peta")}</button>}
         </div>
-        {mapPeek && <button type="button" onClick={onExpandDetails} className="md:hidden min-h-11 text-sm font-semibold text-[#14532d] text-left">See classes and reviews</button>}
+        {mapPeek && <button type="button" onClick={onExpandDetails} className="md:hidden min-h-11 text-sm font-semibold text-[#14532d] text-left">{t("See classes and reviews", "Lihat kelas dan ulasan")}</button>}
       </div>
 
       {/* Classes: one list, one source line. The first thing a parent scans. */}
-      <section className="pb-4 border-b border-[#e7e0d4] flex flex-col gap-2" aria-label="Classes by age">
-        <h3 className="font-bold text-[1rem] text-[#221d18]">Classes by age</h3>
+      <section className="pb-4 border-b border-[#e7e0d4] flex flex-col gap-2" aria-label={t("Classes by age", "Kelas menurut usia")}>
+        <h3 className="font-bold text-[1rem] text-[#221d18]">{t("Classes by age", "Kelas menurut usia")}</h3>
         {pending ? (
-          <span className="text-[1rem] text-[#6d675f]">{AGES_BEING_RECHECKED}</span>
+          <span className="text-[1rem] text-[#6d675f]">{t(AGES_BEING_RECHECKED, "Usia dan biaya sedang dicek ulang.")}</span>
         ) : classRows.length === 0 && !branchAge ? (
           <span className="text-[1rem] text-[#6d675f]">
             {decided.confidence === "general"
-              ? `Ages not published. ${CONFIRM_BY_PHONE}`
-              : `${decided.confidence === "brand" ? "Brand" : "Listed"} ages: ${formatDecidedRange(decided.minMonths, decided.maxMonths)}. ${CONFIRM_BY_PHONE}`}
+              ? `${t("Ages not published", "Usia tidak dipublikasikan")}. ${confirmPhone}`
+              : `${decided.confidence === "brand" ? t("Brand", "Usia dari merek") : t("Listed", "Usia tercantum")}${lang === "id" ? ": " : " ages: "}${ageText(formatDecidedRange(decided.minMonths, decided.maxMonths))}. ${confirmPhone}`}
           </span>
         ) : (
           <>
-            {branchAge && <p className="text-[1rem] font-medium text-[#221d18]">Branch statement: {formatAgeRange(branchAge)}</p>}
+            {branchAge && <p className="text-[1rem] font-medium text-[#221d18]">{t("Branch statement", "Kata cabang")}: {ageText(formatAgeRange(branchAge))}</p>}
             <ul className="flex flex-col divide-y divide-[#efe9de]">
               {(allClasses ? classRows : classRows.slice(0, 4)).map(({ p, verified }) => (
                 <li key={p.name} className="flex items-baseline justify-between gap-4 py-1.5 text-[1rem] leading-6">
                   <span className="min-w-0">{p.name}</span>
                   <span className="shrink-0 text-[#4a443c] tabular-nums flex items-center gap-1">
-                    {verified && <ShieldCheck aria-label="Confirmed for this branch" className="w-3.5 h-3.5 text-[#14532d]" />}
-                    {formatAgeRange(p.age)}
+                    {verified && <ShieldCheck aria-label={t("Confirmed for this branch", "Terkonfirmasi untuk cabang ini")} className="w-3.5 h-3.5 text-[#14532d]" />}
+                    {ageText(formatAgeRange(p.age))}
                   </span>
                 </li>
               ))}
             </ul>
-            {classRows.length > 4 && <button type="button" onClick={() => setAllClasses((v) => !v)} aria-expanded={allClasses} className="min-h-11 self-start text-sm font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{allClasses ? "Show fewer" : `Show all ${classRows.length} classes`}</button>}
+            {classRows.length > 4 && <button type="button" onClick={() => setAllClasses((v) => !v)} aria-expanded={allClasses} className="min-h-11 self-start text-sm font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{allClasses ? t("Show fewer", "Tampilkan lebih sedikit") : t(`Show all ${classRows.length} classes`, `Lihat semua ${classRows.length} kelas`)}</button>}
             {(classSources.length > 0 || mixedVerification) && (
               <p className="text-[0.875rem] text-[#6d675f]">
-                {noneVerified && <>Not confirmed for this branch. </>}
-                {mixedVerification && <>Check mark: confirmed for this branch. Other ages are provider-listed; {CONFIRM_BY_PHONE.toLowerCase()} </>}
-                {classSources.length > 0 && <>Ages from {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{s.host}</a></span>)}{classCheckedAt && `, read ${formatCheckedDate(classCheckedAt)}`}.</>}
+                {noneVerified && <>{t("Not confirmed for this branch. ", "Belum terkonfirmasi untuk cabang ini. ")}</>}
+                {mixedVerification && <>{t("Check mark: confirmed for this branch. Other ages are provider-listed; ", "Tanda centang: terkonfirmasi untuk cabang ini. Usia lainnya dari pihak penyedia; ")}{confirmPhone.toLowerCase()} </>}
+                {classSources.length > 0 && <>{t("Ages from", "Usia dari")} {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{s.host}</a></span>)}{classCheckedAt && `${t(", read ", ", dibaca ")}${fmtDate(classCheckedAt)}`}.</>}
               </p>
             )}
           </>
@@ -206,11 +213,11 @@ export default function VenueDetails({
 
       {estimates.length > 0 && !pending && (
         <div className="py-3 border-b border-[#e7e0d4] flex flex-col gap-3">
-          <span className="font-bold">Estimated ages</span>
+          <span className="font-bold">{t("Estimated ages", "Perkiraan usia")}</span>
           {estimates.map(estimate => {
             return <div key={estimate.name} className="flex flex-col gap-1 text-[0.9375rem]">
-              <span className="font-semibold">{estimate.name}: {estimate.minMonths} to {estimate.maxMonths} months</span>
-              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-block py-3 -my-3">Source {i + 1}</a>)}</div>
+              <span className="font-semibold">{estimate.name}: {estimate.minMonths} {t("to", "sampai")} {estimate.maxMonths} {t("months", "bulan")}</span>
+              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-block py-3 -my-3">{t("Source", "Sumber")} {i + 1}</a>)}</div>
             </div>;
           })}
         </div>
@@ -223,11 +230,11 @@ export default function VenueDetails({
         if (!notes.length) return null;
         const ageConflict = kind === "age-conflict";
         return <section key={kind} className={ageConflict ? "rounded-xl bg-[#fff8e8] border border-[#ead9ae] p-3.5 flex flex-col gap-2" : "py-2 flex flex-col gap-2"} data-testid={ageConflict ? "age-conflicts" : "program-notes"}>
-          <span className="font-bold text-[#221d18]">{ageConflict ? "Age details to confirm" : kind === "parent-review" ? "Parent review note" : "Class details to check"}</span>
+          <span className="font-bold text-[#221d18]">{ageConflict ? t("Age details to confirm", "Usia yang perlu dicek") : kind === "parent-review" ? t("Parent review note", "Catatan ulasan orang tua") : t("Class details to check", "Detail kelas yang perlu dicek")}</span>
           {notes.map(program => <div key={program.name} className={`text-[0.875rem] ${ageConflict ? "text-[#665026]" : "text-[#6d675f]"}`}>
             <p><strong>{program.name}:</strong> {program.note}</p>
-            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-block py-3 -my-3">Program source</a>}
-            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{program.noteLabel || "Other source"}</a>}
+            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-block py-3 -my-3">{t("Program source", "Sumber program")}</a>}
+            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{program.noteLabel || t("Other source", "Sumber lain")}</a>}
           </div>)}
         </section>;
       })}
@@ -238,13 +245,13 @@ export default function VenueDetails({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-bold text-[1rem] text-[#221d18] flex items-center gap-2">
               <Star className="w-4.5 h-4.5 text-[#f59e0b] fill-[#f59e0b]" />
-              Branch reviews
+              {t("Branch reviews", "Ulasan cabang")}
             </span>
             {venue.reviews.rating !== null && (
               <span className="text-[1rem] font-bold text-[#221d18]">
                 {venue.reviews.rating.toFixed(1)}
                 {venue.reviews.reviewCount !== null && (
-                  <span className="text-[#6d675f] font-medium">{` (${venue.reviews.reviewCount})`}{venue.reviews.reviewCount < 10 && " · few ratings"}</span>
+                  <span className="text-[#6d675f] font-medium">{` (${venue.reviews.reviewCount})`}{venue.reviews.reviewCount < 10 && t(" · few ratings", " · sedikit penilaian")}</span>
                 )}
               </span>
             )}
@@ -253,6 +260,7 @@ export default function VenueDetails({
             // Review trend restored 2026-11-22 at Derryl's request: one compact
             // data row, shown only when the trend is evidence-backed (no fallback prose).
             const verdict = trendVerdict(venue.reviews);
+            const trendCompare = (r: NonNullable<Venue["reviews"]>, en: string) => { const ev = r.trendEvidence; return lang === "id" && ev && ev.method === "maps-window-3m-3m" ? `3 bulan terakhir: rata-rata ${ev.newerAvg!.toFixed(1)} (${ev.newerHalf} ulasan) vs 3 bulan sebelumnya: rata-rata ${ev.olderAvg!.toFixed(1)} (${ev.olderHalf} ulasan)` : en; };
             if (!verdict.trend) return null;
             const badge = {
               improving: "bg-[#dcfce7] text-[#166534]",
@@ -260,13 +268,13 @@ export default function VenueDetails({
               worsening: "bg-[#fee2e2] text-[#b91c1c]",
               mixed: "bg-[#fef3c7] text-[#92400e]",
             }[verdict.trend];
-            const label = verdict.trend.charAt(0).toUpperCase() + verdict.trend.slice(1);
+            const label = ({ improving: t("Improving", "Membaik"), steady: t("Steady", "Stabil"), worsening: t("Worsening", "Memburuk"), mixed: t("Mixed", "Campuran") })[verdict.trend];
             return (
               <div className="flex flex-wrap items-center gap-2 text-[0.9375rem]">
-                <span className="font-semibold text-[#221d18]">Trend:</span>
+                <span className="font-semibold text-[#221d18]">{t("Trend", "Tren")}:</span>
                 <span className={`text-sm font-semibold px-1.5 py-0.5 rounded-md ${badge}`}>{label}</span>
                 {verdict.comparisonText && (
-                  <span className="text-[#4a443c]">{verdict.comparisonText}</span>
+                  <span className="text-[#4a443c]">{trendCompare(venue.reviews, verdict.comparisonText)}</span>
                 )}
               </div>
             );
@@ -276,33 +284,33 @@ export default function VenueDetails({
             <>
               {venue.reviews.praiseThemes.length > 0 && (
                 <div className="text-[0.9375rem] text-[#4a443c]">
-                  <span className="font-semibold text-[#221d18]">Praised: </span>
-                  {venue.reviews.praiseThemes.join("; ")}
+                  <span className="font-semibold text-[#221d18]">{t("Praised", "Dipuji")}: </span>
+                  {venue.reviews.praiseThemes.map((x) => praiseTagText(x, lang)).filter(Boolean).join("; ")}
                 </div>
               )}
               {venue.reviews.praiseTagsReadAt && venue.reviews.praiseThemes.length > 0 && (
-                <div className="text-[0.9375rem] text-[#6d675f]">{praiseTagCaption(formatCheckedDate(venue.reviews.praiseTagsReadAt), "en")}</div>
+                <div className="text-[0.9375rem] text-[#6d675f]">{praiseTagCaption(fmtDate(venue.reviews.praiseTagsReadAt), lang)}</div>
               )}
               {venue.reviews.complaintThemes.length > 0 && (
                 <div className="text-[0.9375rem] text-[#4a443c]">
                   <span className="font-semibold text-[#221d18]">
                     {venue.reviews.lowRatedCount != null
-                      ? `Concerns (from ${venue.reviews.lowRatedCount} ${venue.reviews.lowRatedCount === 1 ? "review" : "reviews"} rated 3 stars or lower): `
-                      : "Concerns: "}
+                      ? t(`Concerns (from ${venue.reviews.lowRatedCount} ${venue.reviews.lowRatedCount === 1 ? "review" : "reviews"} rated 3 stars or lower): `, `Keluhan (dari ${venue.reviews.lowRatedCount} ulasan bintang 3 ke bawah): `)
+                      : t("Concerns: ", "Keluhan: ")}
                   </span>
-                  {venue.reviews.complaintThemes.join("; ")}
+                  {venue.reviews.complaintThemes.map((x) => (lang === "id" ? concernTopicsId[x] || "lihat sumber" : x)).join("; ")}
                 </div>
               )}
             </>
           )}
           {venue.reviews.ratingReadAt && venue.reviews.checkedAt !== venue.reviews.ratingReadAt && (
             <span className="text-[0.9375rem] text-[#6d675f]">
-              Rating and count read {formatCheckedDate(venue.reviews.ratingReadAt)}.{(venue.reviews.complaintThemes.length > 0 || (venue.reviews.praiseThemes.length > 0 && !venue.reviews.praiseTagsReadAt)) && ` ${venue.reviews.praiseThemes.length > 0 && !venue.reviews.praiseTagsReadAt ? "Themes" : "Concerns"} above are from the ${formatCheckedDate(venue.reviews.checkedAt)} sample and may not match the current rating.`}
+              {t("Rating and count read ", "Nilai dan jumlah dibaca ")}{fmtDate(venue.reviews.ratingReadAt)}.{(venue.reviews.complaintThemes.length > 0 || (venue.reviews.praiseThemes.length > 0 && !venue.reviews.praiseTagsReadAt)) && (lang === "id" ? ` ${venue.reviews.praiseThemes.length > 0 && !venue.reviews.praiseTagsReadAt ? "Topik" : "Keluhan"} di atas dari sampel ${fmtDate(venue.reviews.checkedAt)} dan bisa berbeda dengan nilai sekarang.` : ` ${venue.reviews.praiseThemes.length > 0 && !venue.reviews.praiseTagsReadAt ? "Themes" : "Concerns"} above are from the ${fmtDate(venue.reviews.checkedAt)} sample and may not match the current rating.`)}
             </span>
           )}
           {venue.reviews.latestReview?.date && (
             <span className="text-[0.9375rem] text-[#6d675f]">
-              Latest review: {venue.reviews.latestReview.approximate ? formatIsoMonth(venue.reviews.latestReview.date) : formatCheckedDate(venue.reviews.latestReview.date)}{venue.reviews.checkedAt && `, checked ${formatCheckedDate(venue.reviews.checkedAt)}`}.
+              {t("Latest review", "Ulasan terbaru")}: {venue.reviews.latestReview.approximate ? monthText(venue.reviews.latestReview.date, lang) : fmtDate(venue.reviews.latestReview.date)}{venue.reviews.checkedAt && `${t(", checked ", ", dicek ")}${fmtDate(venue.reviews.checkedAt)}`}.
             </span>
           )}
           {venue.reviews.sourceUrl && (
@@ -315,13 +323,13 @@ export default function VenueDetails({
 
       <div className="flex flex-nowrap items-center justify-between gap-1 py-1">
         <OfficialLinks venue={venue}/>
-        <button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("map-explora-compare",{detail:venue.id}))} className="min-h-12 px-3 text-base font-semibold text-[#14532d] rounded-md focus-visible:outline-2">Compare this place</button>
+        <button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("map-explora-compare",{detail:venue.id}))} className="min-h-12 px-3 text-base font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{t("Compare this place", "Bandingkan tempat ini")}</button>
       </div>
-      <details className="border-b border-[#e7e0d4] pb-3"><summary className="min-h-11 cursor-pointer text-sm text-[#6d675f] flex items-center justify-between">Address and travel details<ChevronDown className="w-4 h-4"/></summary><p className="text-sm leading-6">{publicLocation(venue).address}</p></details>
+      <details className="border-b border-[#e7e0d4] pb-3"><summary className="min-h-11 cursor-pointer text-sm text-[#6d675f] flex items-center justify-between">{t("Address and travel details", "Alamat dan info perjalanan")}<ChevronDown className="w-4 h-4"/></summary><p className="text-sm leading-6">{publicLocation(venue).address}</p></details>
 
       {/* One travel-note panel retains every location disclaimer without repeated alerts. */}
       {(publicLocation(venue).notice || venue.caution) && <section className="py-2 flex flex-col gap-2 text-[0.9375rem] text-[#6d675f]">
-        <h3 className="font-semibold text-[#4a443c]">Before you travel</h3>
+        <h3 className="font-semibold text-[#4a443c]">{t("Before you travel", "Sebelum berangkat")}</h3>
         {publicLocation(venue).notice && <p>{publicLocation(venue).notice}</p>}
         {venue.caution && <p>{venue.caution}</p>}
       </section>}
@@ -330,7 +338,7 @@ export default function VenueDetails({
       {/* Standing rule 2026-11-20: the approximate-location warning stays,
           one short line below the content, never on top. */}
       {!canRouteVenue(venue) && (
-        <p className="text-[0.9375rem] text-[#6d675f]">Approximate location. Confirm the venue before travelling.</p>
+        <p className="text-[0.9375rem] text-[#6d675f]">{t("Approximate location. Confirm the venue before travelling.", "Lokasi perkiraan. Pastikan tempatnya sebelum berangkat.")}</p>
       )}
 
       {venue.cardNote && (
@@ -343,7 +351,7 @@ export default function VenueDetails({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Banknote aria-hidden="true" className="w-5 h-5 text-[#6d675f]" />
-              <span className="font-bold text-[1rem] text-[#221d18]">Price</span>
+              <span className="font-bold text-[1rem] text-[#221d18]">{t("Price", "Harga")}</span>
             </div>
           </div>
           {venue.priceListings.map((pl) => (
@@ -351,35 +359,35 @@ export default function VenueDetails({
               <span className="text-[1rem] text-[#221d18]">
                 <span className="font-bold">{formatIdr(pl.amountIdr)}{pl.amountIdrMax ? `\u2013${formatIdr(pl.amountIdrMax).replace(/^Rp\s*/, "")}` : ""}</span> {pl.unit}
                 {pl.listPriceIdr ? (
-                  <span className="text-[#6d675f]"> (list price <s>{formatIdr(pl.listPriceIdr)}</s>)</span>
+                  <span className="text-[#6d675f]"> ({t("list price", "harga normal")} <s>{formatIdr(pl.listPriceIdr)}</s>)</span>
                 ) : null}
               </span>
-              <span className="text-[0.9375rem] text-[#4a443c]">{pl.label}{pl.sourceKind === "official" ? "" : " (partner listing)"}</span>
+              <span className="text-[0.9375rem] text-[#4a443c]">{pl.label}{pl.sourceKind === "official" ? "" : t(" (partner listing)", " (daftar mitra)")}</span>
               {pl.note && pl.note.split("; ").slice(0, 2).map((row, ri) => (
                 <span key={ri} className="text-[0.875rem] text-[#6d675f]">{row}</span>
               ))}
               {pl.schedule && <span className="text-[0.9375rem] text-[#4a443c]">{pl.schedule}</span>}
               <span className="text-[0.875rem] text-[#6d675f]">
-                From{" "}
+                {t("From", "Dari")}{" "}
                 <a href={pl.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] font-semibold">
                   {pl.source}
                 </a>
-                , read {formatCheckedDate(pl.checkedAt)}
+                {t(", read ", ", dibaca ")}{fmtDate(pl.checkedAt)}
               </span>
             </div>
           ))}
         </div>
       )}
 
-      {venue.distance ? <p className="text-sm text-[#6d675f]">Straight-line distance: {venue.distance} km</p> : null}
+      {venue.distance ? <p className="text-sm text-[#6d675f]">{t("Straight-line distance", "Jarak garis lurus")}: {venue.distance} km</p> : null}
 
       {/* Phone */}
-      {venue.phone && venue.phoneScope === "shared-enquiry" && <p className="text-[0.875rem] text-[#6d675f]">Chain enquiry line, not this branch</p>}
+      {venue.phone && venue.phoneScope === "shared-enquiry" && <p className="text-[0.875rem] text-[#6d675f]">{t("Chain enquiry line, not this branch", "Nomor pusat, bukan cabang ini")}</p>}
       {venue.phone && (
         <div className="flex items-center gap-1.5 text-[1rem] text-[#4a443c]">
           <Phone aria-hidden="true" className="w-4 h-4 text-[#6d675f] shrink-0" />
           {phoneHref(venue.phone) ? (
-            <a href={phoneHref(venue.phone)!} className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold" aria-label={`Call ${venue.chain || venue.branchName}: ${venue.phone}`}>
+            <a href={phoneHref(venue.phone)!} className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold" aria-label={`${t("Call", "Telepon")} ${venue.chain || venue.branchName}: ${venue.phone}`}>
               {venue.phone}
             </a>
           ) : <span>{venue.phone}</span>}
@@ -392,16 +400,8 @@ export default function VenueDetails({
           <span className="block text-[0.875rem] text-[#6d675f]">
             {hoursLang === "id" ? "Dari" : "From"}{" "}
             <a href={venue.openingHours.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold">{venue.openingHours.source === "google-maps" ? "Google Maps" : hoursLang === "id" ? "situs resmi" : "official site"}</a>
-            {hoursLang === "id" ? ", dibaca " : ", read "}{formatCheckedDate(venue.openingHours.checkedAt)}. {hoursCaption(venue.openingHours.source, hoursLang)}
+            {hoursLang === "id" ? ", dibaca " : ", read "}{fmtDate(venue.openingHours.checkedAt)}. {hoursCaption(venue.openingHours.source, hoursLang)}
           </span>
-          <button
-            type="button"
-            onClick={() => setHoursLang(hoursLang === "id" ? "en" : "id")}
-            lang={hoursLang === "id" ? "en" : "id"}
-            className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold text-[0.875rem]"
-          >
-            {hoursLang === "id" ? "Show hours in English" : "Tampilkan jam dalam Bahasa"}
-          </button>
         </p>
       )}
 
@@ -413,15 +413,15 @@ export default function VenueDetails({
           className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-11 py-2 transition-colors"
         >
           <ChevronDown className={`w-4 h-4 transition-transform ${whyOpen ? "rotate-180" : ""}`} />
-          <span>Why we list this place</span>
+          <span>{t("Why we list this place", "Kenapa tempat ini ada di daftar")}</span>
         </button>
         {whyOpen && (
           <div className="flex flex-col gap-1.5 pb-2 text-[1rem] text-[#4a443c]">
-            {term && <span>Term: {term}</span>}
+            {term && <span>{t("Term", "Periode")}: {term}</span>}
             {!isDeadSourceUrl(venue.sourceUrl) && (
               <span className="text-[#6d675f]">
-                Source: {venue.sourceUrl} -{" "}
-                {venue.lastCheckedAt ? `checked ${venue.lastCheckedAt}` : "not yet verified"}
+                {t("Source", "Sumber")}: {venue.sourceUrl} -{" "}
+                {venue.lastCheckedAt ? `${t("checked", "dicek")} ${venue.lastCheckedAt}` : t("not yet verified", "belum diverifikasi")}
               </span>
             )}
           </div>
@@ -436,20 +436,20 @@ export default function VenueDetails({
           className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-11 py-2 transition-colors"
         >
           <Flag className="w-4 h-4" />
-          <span>Report a problem with this place</span>
+          <span>{t("Report a problem with this place", "Laporkan masalah di tempat ini")}</span>
         </button>
         {reportOpen && (
           <div className="flex flex-col gap-2 pb-2">
             {reportSaved ? (
               <p className="text-[0.9375rem] text-[#6d675f]">
-                Saved on this device for your next data pass. Nothing was sent.
+                {t("Saved on this device for your next data pass. Nothing was sent.", "Tersimpan di perangkat ini. Tidak ada yang dikirim.")}
               </p>
             ) : (
               <>
                 <textarea
                   value={reportText}
                   onChange={(e) => setReportText(e.target.value)}
-                  placeholder="e.g. branch closed, wrong address, class not offered"
+                  placeholder={t("e.g. branch closed, wrong address, class not offered", "mis. cabang tutup, alamat salah, kelas tidak ada")}
                   rows={2}
                   className="w-full bg-white border border-[#e7e0d4] rounded-2xl p-3 text-[1rem] text-[#221d18] placeholder-[#6d675f] focus:outline-none focus:border-[#1a7a4a]"
                 />
@@ -458,7 +458,7 @@ export default function VenueDetails({
                   onClick={saveReport}
                   className="self-start px-4 py-2.5 rounded-full bg-white hover:bg-[#fbf9f5] border border-[#e7e0d4] text-[0.9375rem] font-semibold text-[#221d18] transition-colors"
                 >
-                  Save note on this device
+                  {t("Save note on this device", "Simpan catatan di perangkat ini")}
                 </button>
               </>
             )}

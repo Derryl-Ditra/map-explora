@@ -1,3 +1,4 @@
+import { localizeAge } from "./ageLocalize";
 import type { Venue } from "../types/venue";
 import { isVerifiedAgeClaim, verifiedPrograms } from "./ageMatch";
 import { estimatedPrograms } from "../data/age-estimates";
@@ -110,12 +111,15 @@ export const AGES_BEING_RECHECKED = "Ages and fees are being re-checked.";
 export const CONFIRM_BY_PHONE = "Confirm by phone first.";
 
 // Card-safe one-line summary of the decided range for non-verified venues.
-export function decidedAgeSummary(v: Venue): string {
-  if (v.pendingReverification) return AGES_BEING_RECHECKED;
+export function decidedAgeSummary(v: Venue, lang: 'en' | 'id' = 'en'): string {
+  const confirm = lang === 'id' ? 'Konfirmasi dulu lewat telepon.' : CONFIRM_BY_PHONE;
+  if (v.pendingReverification) return lang === 'id' ? 'Usia dan biaya sedang dicek ulang.' : AGES_BEING_RECHECKED;
   const d = decidedAgeRange(v);
-  if (d.confidence === "general") return `Ages not published. ${CONFIRM_BY_PHONE}`;
-  const label = d.confidence === "brand" ? "Ages from brand site" : "Ages from provider listing";
-  return `${label}: ${formatUnder5Range(d.minMonths, d.maxMonths)}. ${CONFIRM_BY_PHONE}`;
+  if (d.confidence === "general") return `${lang === 'id' ? 'Usia tidak dipublikasikan' : 'Ages not published'}. ${confirm}`;
+  const label = d.confidence === "brand"
+    ? (lang === 'id' ? 'Usia dari situs merek' : 'Ages from brand site')
+    : (lang === 'id' ? 'Usia dari listing penyedia' : 'Ages from provider listing');
+  return `${label}: ${localizeAge(formatUnder5Range(d.minMonths, d.maxMonths), lang)}. ${confirm}`;
 }
 
 // QC on PR #106: the "Brand program ages" card section is reserved for true

@@ -1,7 +1,7 @@
 import type { Venue } from '@/types/venue';
 import { trendVerdict } from '@/utils/reviewPulse';
 import { praiseTagText, praiseTagCaption } from '@/utils/praiseTags';
-const topics:Record<string,string>={'staff/service':'staf dan layanan','communication':'komunikasi','schedule conflicts':'jadwal bentrok','cleanliness':'kebersihan','coach quality/favoritism':'cara melatih atau perlakuan berbeda','safety':'keamanan','facilities/equipment':'fasilitas dan alat','price/value':'biaya dan manfaat','crowding/space':'kepadatan dan ruang'};
+export const topics:Record<string,string>={'staff/service':'staf dan layanan','communication':'komunikasi','schedule conflicts':'jadwal bentrok','cleanliness':'kebersihan','coach quality/favoritism':'cara melatih atau perlakuan berbeda','safety':'keamanan','facilities/equipment':'fasilitas dan alat','price/value':'biaya dan manfaat','crowding/space':'kepadatan dan ruang'};
 export default function ReviewSnapshot({venue:v,lang}:{venue:Venue;lang:'en'|'id'}) {
  const t=(en:string,id:string)=>lang==='id'?id:en;
  const r=v.reviews;
