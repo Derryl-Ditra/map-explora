@@ -11,6 +11,7 @@ const library = () => import(/* webpackIgnore: true */ `${base}${vendor.entry}`)
 });
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Venue } from "@/types/venue";
+import { homeText, type HomeLang } from "@/utils/homeLang";
 import { getMapStyle } from "./vectorStyle";
 import region from "@/data/map-region.json";
 
@@ -24,6 +25,7 @@ interface VectorMapProps {
   centerPlaceTick?: number;
   recenterTick?: number;
   fitTick?: number; // bump to frame all currently matching venues (area/activity filter)
+  lang?: HomeLang;
 }
 
 // Read after layout so a collapsed mobile sheet and hidden desktop sidebar
@@ -93,6 +95,7 @@ export default function VectorMap({
   recenterTick,
   centerPlaceTick,
   fitTick,
+  lang = "en",
 }: VectorMapProps) {
   const [mapStatus, setMapStatus] = useState<"loading" | "ready" | "error">("loading");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -566,7 +569,7 @@ export default function VectorMap({
       {mapStatus !== "ready" && (
         <div role={mapStatus === "error" ? "alert" : "status"} className="absolute inset-0 flex items-center justify-center pointer-events-none bg-[#f6f3ec]" style={{ backgroundColor: "#f6f3ec", color: "#51483d" }}>
           <div className="text-center px-6 pb-64">
-            {mapStatus === "loading" ? <><span className="inline-block w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin" /><p>Loading map. You can browse the place list.</p></> : <p>Map could not load. You can still browse places and open Directions.</p>}
+            {mapStatus === "loading" ? <><span className="inline-block w-6 h-6 border-2 border-current border-t-transparent rounded-full animate-spin" /><p>{homeText(lang, "loadingMap")}</p></> : <p>{homeText(lang, "mapError")}</p>}
           </div>
         </div>
       )}
