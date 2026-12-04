@@ -5,7 +5,10 @@ import {AGE_BANDS, type AgeBandId} from '@/utils/ageBands';
 import { VenueFilterState } from "@/types/venue";
 import { MapPin, LayoutGrid, ChevronDown, RotateCcw } from "lucide-react";
 
+import { homeText, type HomeLang } from "@/utils/homeLang";
+
 interface FilterBarProps {
+  lang: HomeLang;
   filters: VenueFilterState;
   onUpdateFilter: <K extends keyof VenueFilterState>(
     key: K,
@@ -22,8 +25,8 @@ interface FilterBarProps {
 }
 
 // Display-only shortening; the underlying data value is unchanged.
-function areaDisplay(a: string): string {
-  return a === "Jabodetabek (unclassified)" ? "Unclassified" : a;
+function areaDisplay(a: string, lang: HomeLang): string {
+  return a === "Jabodetabek (unclassified)" ? (lang === "id" ? "Belum terklasifikasi" : "Unclassified") : a;
 }
 
 function Chip({
@@ -89,6 +92,7 @@ type Group = "area" | "activity";
 
 // Native age dropdown and compact area/activity controls keep results visible.
 export default function FilterBar({
+  lang,
   filters,
   onUpdateFilter,
   onResetFilters,
@@ -118,20 +122,20 @@ export default function FilterBar({
     <div className="w-full shrink-0 flex flex-col gap-2.5">
       {/* Summary row: results stay visible; filters open on demand */}
       <div className="flex flex-wrap items-center gap-2">
-        <select ref={ageSelect} aria-label="Child age range" value={filters.ageBand??''} onChange={e=>onUpdateFilter('ageBand',(e.target.value||null) as AgeBandId|null)} className={`max-w-full min-h-11 rounded-full border px-3.5 text-[0.9375rem] ${filters.ageBand?'bg-[#1a7a4a] text-white border-[#1a7a4a] font-bold':'bg-white text-[#4a443c] border-[#e7e0d4]'}`}>
-          <option value="">Any age</option>{AGE_BANDS.map(b=><option key={b.id} value={b.id}>{b.label} · {b.stage}</option>)}
+        <select ref={ageSelect} aria-label={homeText(lang,"childAge")} value={filters.ageBand??''} onChange={e=>onUpdateFilter('ageBand',(e.target.value||null) as AgeBandId|null)} className={`max-w-full min-h-11 rounded-full border px-3.5 text-[0.9375rem] ${filters.ageBand?'bg-[#1a7a4a] text-white border-[#1a7a4a] font-bold':'bg-white text-[#4a443c] border-[#e7e0d4]'}`}>
+          <option value="">{homeText(lang,"anyAge")}</option>{AGE_BANDS.map(b=><option key={b.id} value={b.id}>{b.label} · {b.stage}</option>)}
         </select>
         <SummaryButton open={open} toggle={toggle}
           group="area"
           active={filters.area !== "ALL"}
-          label={filters.area === "ALL" ? "All areas" : areaDisplay(filters.area)}
+          label={filters.area === "ALL" ? homeText(lang,"allAreas") : areaDisplay(filters.area, lang)}
         >
           <MapPin className={`w-4 h-4 ${filters.area !== "ALL" || open === "area" ? "text-white" : "text-[#1a7a4a]"}`} />
         </SummaryButton>
         <SummaryButton open={open} toggle={toggle}
           group="activity"
           active={filters.category !== "ALL"}
-          label={filters.category === "ALL" ? "All activities" : filters.category}
+          label={filters.category === "ALL" ? homeText(lang,"allActivities") : filters.category}
         >
           <LayoutGrid className={`w-4 h-4 ${filters.category !== "ALL" || open === "activity" ? "text-white" : "text-[#1a7a4a]"}`} />
         </SummaryButton>
@@ -163,7 +167,7 @@ export default function FilterBar({
               active={filters.area === a}
               onClick={() => { onUpdateFilter("area", a); setOpen(null); }}
             >
-              <span>{areaDisplay(a)}</span>
+              <span>{areaDisplay(a, lang)}</span>
             </Chip>
           ))}
         </div>

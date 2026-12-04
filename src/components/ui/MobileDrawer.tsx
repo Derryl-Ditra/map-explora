@@ -14,7 +14,10 @@ import FilterBar from "./FilterBar";
 import VenueDetails from "./VenueDetails";
 import { Search, MapPin, HelpCircle, ShieldCheck, Navigation, ArrowLeft, Share2, ExternalLink, Phone, X } from "lucide-react";
 
+import { homeText, type HomeLang } from "@/utils/homeLang";
+
 interface MobileDrawerProps {
+  lang: HomeLang;
   desktopCollapsed: boolean;
   mapPeek: boolean;
   onExpandDetails: () => void;
@@ -81,12 +84,13 @@ function FitPill({ fit }: { fit: "confirmed" | "unconfirmed" | null }) {
 function VenueCard({
   venue,
   fit,
-  onSelect, ageBand,
+  onSelect, ageBand, lang,
 }: {
   venue: Venue;
   ageBand?: AgeBandId | null;
   fit: "confirmed" | "unconfirmed" | null;
   onSelect: () => void;
+  lang: HomeLang;
 }) {
   return (
     <button
@@ -105,11 +109,11 @@ function VenueCard({
         <FitPill fit={fit} />
       </div>
 
-      {ageBand && fit==='confirmed' && <span className="text-sm text-[#14532d]">Verified ages: {matchingAgeRanges(venue,ageBand).join('; ')}</span>}
+      {ageBand && fit==='confirmed' && <span className="text-sm text-[#14532d]">{homeText(lang,"verifiedAges")}: {matchingAgeRanges(venue,ageBand).join('; ')}</span>}
       {!(ageBand && fit === 'confirmed') && (
-        <span className="text-[0.875rem] text-[#4a443c]">{cardAgeSummary(venue)}</span>
+        <span className="text-[0.875rem] text-[#4a443c]">{cardAgeSummary(venue, lang)}</span>
       )}
-      <span className="text-[0.875rem] text-[#4a443c]">{cardRatingSummary(venue)}</span>
+      <span className="text-[0.875rem] text-[#4a443c]">{cardRatingSummary(venue, lang)}</span>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[0.9375rem] text-[#6d675f] line-clamp-2 min-w-0">
           {venueCategories(venue).join(", ")}
@@ -124,6 +128,7 @@ function VenueCard({
 
 // Mobile has two explicit modes. The detail action returns directly to the map.
 export default function MobileDrawer({
+  lang,
   desktopCollapsed, onHideSidebar, mapPeek, onExpandDetails, onCenterMap,
   confirmed,
   unconfirmed,
@@ -197,7 +202,7 @@ export default function MobileDrawer({
           </span>
         </div>
         <span className="text-[0.9375rem] font-semibold text-[#6d675f] whitespace-nowrap">
-          {total} {total === 1 ? "place" : "places"}
+          {total} {homeText(lang, total === 1 ? "place" : "places")}
         </span>
       </div>
     </div>
@@ -207,7 +212,7 @@ export default function MobileDrawer({
     <aside
       id="places-sidebar"
       ref={sheet}
-      aria-label="Under-5 class places and filters"
+      aria-label={homeText(lang,"placesFilters")}
       style={isDesktop ? undefined : (mapPeek ? { height: "min(302px, 50dvh)" } : { height: "97dvh" })}
       className={`
         fixed z-[1000] flex-col transition-transform duration-200 motion-reduce:transition-none
@@ -220,8 +225,8 @@ export default function MobileDrawer({
         ${mobileHidden ? "hidden" : "flex"} ${desktopCollapsed ? "md:hidden" : "md:flex"}
       `}
     >
-      {<button ref={handle} type="button" aria-label={showDetails ? "Close place and return to map" : "Close list and return to map"} onClick={onDismissToMap} className="md:hidden h-11 shrink-0 flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"><span className="w-10 h-1 rounded-full bg-[#aaa297]" /></button>}
-      {!activeVenue && <div className="hidden md:flex justify-end px-4 pt-2"><button type="button" onClick={onHideSidebar} className="min-h-11 px-3 text-[#14532d] text-sm">Hide sidebar</button></div>}
+      {<button ref={handle} type="button" aria-label={showDetails ? homeText(lang,"closePlace") : homeText(lang,"closeList")} onClick={onDismissToMap} className="md:hidden h-11 shrink-0 flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"><span className="w-10 h-1 rounded-full bg-[#aaa297]" /></button>}
+      {!activeVenue && <div className="hidden md:flex justify-end px-4 pt-2"><button type="button" onClick={onHideSidebar} className="min-h-11 px-3 text-[#14532d] text-sm">{homeText(lang,"hideSidebar")}</button></div>}
       {!activeVenue && header}
 
 
@@ -238,19 +243,19 @@ export default function MobileDrawer({
           />
         ) : (
           <>
-            {!locationDenied && <button type="button" onClick={onLocate} disabled={isLocating} className="md:hidden shrink-0 min-h-12 rounded-xl bg-[#1a7a4a] text-white font-semibold py-2 px-3 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a]"><span className="block">{isLocating ? "Finding your location..." : hasActualLocation ? "Center on my location" : "Use my location"}</span><span className="block text-xs font-normal">{hasActualLocation ? "Location available" : "Find classes near you"}</span></button>}
+            {!locationDenied && <button type="button" onClick={onLocate} disabled={isLocating} className="md:hidden shrink-0 min-h-12 rounded-xl bg-[#1a7a4a] text-white font-semibold py-2 px-3 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a]"><span className="block">{isLocating ? homeText(lang,"locating") : hasActualLocation ? homeText(lang,"centerLocation") : homeText(lang,"useLocation")}</span><span className="block text-xs font-normal">{hasActualLocation ? homeText(lang,"locationOn") : homeText(lang,"findNear")}</span></button>}
             {locationNotice && <div role="status" className="flex items-center gap-1 rounded-xl border border-[#e7e0d4] bg-white py-1.5 pl-3 pr-1 text-sm text-[#4a443c]">
               <LocationNotice message={locationNotice} denied={locationDenied} />
-              <button type="button" aria-label="Dismiss location notice" onClick={onDismissLocationNotice} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><X className="h-4 w-4" /></button>
+              <button type="button" aria-label={homeText(lang,"dismissNotice")} onClick={onDismissLocationNotice} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><X className="h-4 w-4" /></button>
             </div>}
-            <Link href="/for/class-costs-jakarta/" className="-mb-1 self-start min-h-11 flex items-center text-sm font-semibold text-[#1a7a4a] underline underline-offset-2">What classes cost</Link>
+            <Link href="/for/class-costs-jakarta/" className="-mb-1 self-start min-h-11 flex items-center text-sm font-semibold text-[#1a7a4a] underline underline-offset-2">{homeText(lang,"whatCost")}</Link>
             {/* Search Input */}
             <div className="relative w-full shrink-0">
               <Search className="w-4.5 h-4.5 text-[#6d675f] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 aria-label="Search class, brand, area, or street"
-                placeholder="Search class, brand, area, or street"
+                placeholder={homeText(lang,"search")}
                 value={filters.searchQuery}
                 
                 onChange={(e) => handleFilter("searchQuery", e.target.value)}
@@ -260,6 +265,7 @@ export default function MobileDrawer({
 
             {/* Filters */}
             <FilterBar
+              lang={lang}
               key={ageOpenTick ?? 0}
               filters={filters}
               onUpdateFilter={handleFilter}
@@ -275,16 +281,16 @@ export default function MobileDrawer({
                 <div className="py-8 text-center text-[1rem] text-[#6d675f] flex flex-col items-center gap-2">
                   <MapPin className="w-7 h-7 text-[#d8d0c2]" />
                   {categories.length === 0 ? (
-                    <span>The class dataset is being verified and will appear here soon.</span>
+                    <span>{homeText(lang,"datasetSoon")}</span>
                   ) : (
-                    <span>{ageActive ? "No places match this age here. Try a wider age or area." : "No places match your active filters."}</span>
+                    <span>{ageActive ? homeText(lang,"noAgeMatch") : homeText(lang,"noMatch")}</span>
                   )}
 
                 </div>
               ) : (
                 <>
                   {ageActive && confirmed.length === 0 && (
-                    <span className="text-[1rem] font-semibold text-[#14532d]">No confirmed age overlap yet</span>
+                    <span className="text-[1rem] font-semibold text-[#14532d]">{homeText(lang,"noAgeOverlap")}</span>
                   )}
                   {confirmed.map((venue) => (
                     <VenueCard
@@ -292,13 +298,14 @@ export default function MobileDrawer({
                       venue={venue}
                       ageBand={filters.ageBand}
                       fit={ageActive ? "confirmed" : null}
+                      lang={lang}
                       onSelect={() => { listScrollRef.current = detailsScrollRef.current?.scrollTop ?? 0; onSelectFromList(venue); }}
                     />
                   ))}
                   {ageActive && unconfirmed.length > 0 && (
                     <span className="text-[1rem] font-semibold text-[#92400e] flex items-center gap-1.5 pt-2">
                       <HelpCircle className="w-4 h-4" />
-                      <span>{confirmed.length === 0 ? "Ask these branches directly" : "Age not confirmed, check with the branch"}: {unconfirmed.length}</span>
+                      <span>{confirmed.length === 0 ? homeText(lang,"askBranches") : homeText(lang,"ageNotConfirmed")}: {unconfirmed.length}</span>
                     </span>
                   )}
                   {ageActive &&
@@ -307,6 +314,7 @@ export default function MobileDrawer({
                         key={venue.id}
                         venue={venue}
                         fit="unconfirmed"
+                        lang={lang}
                         onSelect={() => { listScrollRef.current = detailsScrollRef.current?.scrollTop ?? 0; onSelectFromList(venue); }}
                       />
                     ))}
@@ -327,19 +335,19 @@ export default function MobileDrawer({
         )}
       </div>
       {!showDetails && (
-        <nav aria-label="Browse views" className="md:hidden shrink-0 border-t border-[#e7e0d4] bg-[#f6f2ec] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
-          <button type="button" onClick={() => onSetMobileView("map")} className="w-full min-h-12 rounded-full bg-[#1a7a4a] text-white font-bold">Map</button>
+        <nav aria-label={homeText(lang,"browseViews")} className="md:hidden shrink-0 border-t border-[#e7e0d4] bg-[#f6f2ec] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+          <button type="button" onClick={() => onSetMobileView("map")} className="w-full min-h-12 rounded-full bg-[#1a7a4a] text-white font-bold">{homeText(lang,"mapLabel")}</button>
         </nav>
       )}
       {activeVenue && showDetails && (
-        <nav aria-label="Place actions" className=" shrink-0 border-t border-[#e7e0d4] bg-[#f6f2ec] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
+        <nav aria-label={homeText(lang,"placeActions")} className=" shrink-0 border-t border-[#e7e0d4] bg-[#f6f2ec] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
           <button type="button" onClick={onDismissToMap} aria-label="Back to map" className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight">
-            <ArrowLeft aria-hidden="true" className="w-4 h-4" /><span>Map</span>
+            <ArrowLeft aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"mapLabel")}</span>
           </button>
-          <a href={buildMapsLink(activeVenue)} target="_blank" rel="noopener noreferrer" className="min-h-12 min-w-0 flex items-center justify-center gap-1.5 px-2 rounded-full bg-[#1a7a4a] text-white hover:bg-[#145c38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-bold text-[1rem]" aria-label={!canRouteVenue(activeVenue) ? "Search in Google Maps" : "Directions in Google Maps"}>
-            <Navigation className="w-4 h-4" />{!canRouteVenue(activeVenue) ? "Search Maps" : "Directions"}<ExternalLink className="w-3.5 h-3.5" />
+          <a href={buildMapsLink(activeVenue)} target="_blank" rel="noopener noreferrer" className="min-h-12 min-w-0 flex items-center justify-center gap-1.5 px-2 rounded-full bg-[#1a7a4a] text-white hover:bg-[#145c38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-bold text-[1rem]" aria-label={!canRouteVenue(activeVenue) ? homeText(lang,"searchMaps") : homeText(lang,"directionsMaps")}>
+            <Navigation className="w-4 h-4" />{!canRouteVenue(activeVenue) ? homeText(lang,"searchMaps") : homeText(lang,"directions")}<ExternalLink className="w-3.5 h-3.5" />
           </a>
-          {activeVenue.phone ? <a href={`tel:${activeVenue.phone.replace(/[^+0-9]/g, "")}`} aria-label={`Call ${activeVenue.branchName}`} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Phone aria-hidden="true" className="w-4 h-4" /><span>Call</span></a> : <span aria-hidden="true" />}
+          {activeVenue.phone ? <a href={`tel:${activeVenue.phone.replace(/[^+0-9]/g, "")}`} aria-label={`Call ${activeVenue.branchName}`} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Phone aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"call")}</span></a> : <span aria-hidden="true" />}
           <button type="button" onClick={onOpenShare} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Share2 aria-hidden="true" className="w-4 h-4" /><span>Share</span></button>
         </nav>
       )}
