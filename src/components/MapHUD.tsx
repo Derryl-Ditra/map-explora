@@ -15,7 +15,8 @@ import MobileDrawer from "./ui/MobileDrawer";
 import ShareCard from "./ui/ShareCard";
 import {ageBandLabel} from '@/utils/ageBands';
 import { useAppNavigation } from "@/hooks/useAppNavigation";
-import { HelpCircle, Baby, Crosshair, Loader2, X } from "lucide-react";
+import { HelpCircle, Baby, Crosshair, Loader2, X, Globe } from "lucide-react";
+import { readHomeLang, persistHomeLang, homeText, type HomeLang } from "@/utils/homeLang";
 
 // Dynamic import for the map (client-only)
 const VectorMap = dynamic(() => import("./map/VectorMap"), {
@@ -23,7 +24,7 @@ const VectorMap = dynamic(() => import("./map/VectorMap"), {
   loading: () => (
     <div className="h-full w-full bg-[#f6f2ec] flex flex-col items-center justify-center gap-3 text-[#6d675f]">
       <Loader2 className="w-8 h-8 text-[#1a7a4a] animate-spin" />
-      <span className="text-sm font-semibold">Loading the map...</span>
+      <span className="text-sm font-semibold">{homeText(readHomeLang(typeof window!=="undefined"?window.location.search:""), "loading")}</span>
     </div>
   ),
 });
@@ -45,6 +46,10 @@ const compareVenues = comparisonInventory(VENUES);
 
 export default function MapHUD({initialCompare=false, compareLang="en"}:{initialCompare?:boolean;compareLang?:"en"|"id"}) {
   const [comparisonOpen,setComparisonOpen]=useState(initialCompare);
+  const [homeLang,setHomeLang]=useState<HomeLang>("en");
+  useEffect(()=>{const l=readHomeLang(window.location.search);setHomeLang(l);document.documentElement.lang=l;},[]);
+  const switchLang=(l:HomeLang)=>{setHomeLang(l);persistHomeLang(l);document.documentElement.lang=l;const u=new URL(location.href);u.searchParams.set("shareLang",l);history.replaceState(history.state,"",u);};
+  const ht=(k:Parameters<typeof homeText>[1])=>homeText(homeLang,k);
   const [comparisonLanguage,setComparisonLanguage]=useState(compareLang);
   const comparisonOrigin=useRef(false);
   const compareTrigger=useRef<HTMLElement|null>(null);
@@ -149,7 +154,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
 
   return (
     <><div inert={comparisonOpen} className="relative h-dvh w-screen bg-[#f6f2ec] overflow-hidden flex flex-col font-sans select-none">
-      <h1 className="sr-only">Map Explora - Under-5 baby, toddler and preschool classes in Jakarta and Jabodetabek</h1>
+      <h1 className="sr-only">{ht("homeTitle")}</h1>
 
       {/* Location permission notice: above the sheet on phones (never over
           Back/venue names), top-center on desktop. Dismissible, auto-hides. */}
@@ -182,6 +187,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
           recenterTick={recenterTick}
           fitTick={fitTick}
           centerPlaceTick={centerPlaceTick}
+          lang={homeLang}
         />
       </div>
 
@@ -200,7 +206,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
             type="button"
             onClick={handleLocate}
             disabled={isLocating}
-            aria-label={hasActualLocation ? "Center on my location" : "Use my location"} title={hasActualLocation ? "Center on my location" : "Use my location"}
+            aria-label={hasActualLocation ? ht("centerLocation") : ht("useLocation")} title={hasActualLocation ? ht("centerLocation") : ht("useLocation")}
             className="w-12 h-12 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#4a443c] hover:text-[#221d18] flex items-center justify-center gap-2 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#1a7a4a]"
           >
             {isLocating ? (
@@ -224,40 +230,49 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
               ) : (
                 <Crosshair className="w-4 h-4 text-[#1a7a4a]" />
               )}
-              Use my location
+              {ht("useLocation")}
             </button>
           )
         )}
 
+        <div role="group" aria-label={ht("langSwitch")} className="flex rounded-full bg-white border border-[#e7e0d4] shadow-md overflow-hidden">
+          {(["en","id"] as const).map((l) => (
+            <button key={l} type="button" aria-pressed={homeLang===l} onClick={() => switchLang(l)} className={`min-h-12 px-4 text-[1rem] font-bold transition-colors ${homeLang===l ? "bg-[#1a7a4a] text-white" : "text-[#4a443c] hover:text-[#221d18]"}`}>
+              {l === "en" ? "EN" : "ID"}
+            </button>
+          ))}
+        </div>
+
         <div ref={helpMenu} className="relative" onKeyDown={(event) => { if(event.key === "Escape") { event.stopPropagation(); setHelpOpen(false); helpButton.current?.focus(); } }}>
-          <button ref={helpButton} type="button" aria-label="Guides and information" aria-expanded={helpOpen} aria-controls="map-help-menu" onClick={() => setHelpOpen(open => !open)} className="w-12 h-12 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#4a443c] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#1a7a4a]">
+          <button ref={helpButton} type="button" aria-label={ht("guidesMenu")} aria-expanded={helpOpen} aria-controls="map-help-menu" onClick={() => setHelpOpen(open => !open)} className="w-12 h-12 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#4a443c] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#1a7a4a]">
             <HelpCircle className="w-5 h-5" />
           </button>
-          {helpOpen && <nav id="map-help-menu" aria-label="Additional information" className="absolute right-0 top-14 w-56 rounded-2xl border border-[#e7e0d4] bg-[#f6f2ec] p-2 shadow-lg text-[#14532d] text-sm font-semibold">
-            <Link href="/activities/" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">Class guides</Link>
-            <Link href="/venues.json" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">Sources and public data</Link>
-            <Link href="/contact/" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">Contact</Link>
+          {helpOpen && <nav id="map-help-menu" aria-label={ht("helpMenuNav")} className="absolute right-0 top-14 w-56 rounded-2xl border border-[#e7e0d4] bg-[#f6f2ec] p-2 shadow-lg text-[#14532d] text-sm font-semibold">
+            <Link href="/activities/" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">{ht("classGuides")}</Link>
+            <Link href="/venues.json" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">{ht("sourcesData")}</Link>
+            <Link href="/contact/" className="flex min-h-12 items-center rounded-xl px-3 hover:bg-white focus-visible:outline-2">{ht("contact")}</Link>
           </nav>}
         </div>
       </div>
 
-      {desktopCollapsed && <button ref={showSidebarButton} type="button" aria-controls="places-sidebar" aria-expanded={false} onClick={() => setDesktopCollapsed(false)} className="hidden md:flex absolute top-16 left-6 z-[500] min-h-12 px-4 items-center rounded-full bg-[#f6f2ec] border border-[#e7e0d4] shadow-md text-[#14532d] font-bold">Show sidebar</button>}
+      {desktopCollapsed && <button ref={showSidebarButton} type="button" aria-controls="places-sidebar" aria-expanded={false} onClick={() => setDesktopCollapsed(false)} className="hidden md:flex absolute top-16 left-6 z-[500] min-h-12 px-4 items-center rounded-full bg-[#f6f2ec] border border-[#e7e0d4] shadow-md text-[#14532d] font-bold">{ht("showSidebar")}</button>}
 
       {/* Phone: one Age pill on the map, so a child's age is one tap away. */}
       {((!activeVenue && mobileView === "map") || (isDesktop && desktopCollapsed)) && (
         <button
           type="button"
           onClick={() => { if (isDesktop) setDesktopCollapsed(false); handleSetView("list"); setAgeOpenTick((t) => t + 1); }}
-          aria-label="Set your child's age"
+          aria-label={ht("setAge")}
           className={`${desktopCollapsed ? "md:flex md:top-32 md:left-6" : "md:hidden"} absolute top-4 left-4 z-[500] min-h-12 px-4 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#14532d] text-[1rem] font-bold flex items-center gap-2 active:scale-95`}
         >
           <Baby className="w-4 h-4 text-[#1a7a4a]" />
-          {filters.ageBand === null ? "Age" : ageBandLabel(filters.ageBand)}
+          {filters.ageBand === null ? ht("age") : ageBandLabel(filters.ageBand)}
         </button>
       )}
 
       {/* Mobile-Native Bottom Sheet / Desktop Floating HUD */}
       <MobileDrawer
+        lang={homeLang}
         desktopCollapsed={desktopCollapsed}
         mapPeek={mapPeek}
         onExpandDetails={() => setPeekKey(null)}
@@ -299,7 +314,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
               event.preventDefault(); handleSetView("list");
             }
           }} className="touch-manipulation md:hidden absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-4 right-4 z-[500] min-h-14 rounded-2xl bg-[#f6f2ec] border border-[#e7e0d4] shadow-md text-[#1a7a4a] font-bold">
-          List · {confirmed.length} {confirmed.length === 1 ? "place" : "places"}
+          {ht("list")} · {confirmed.length} {confirmed.length === 1 ? ht("place") : ht("places")}
         </button>
       )}
 
