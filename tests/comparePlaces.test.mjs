@@ -11,7 +11,7 @@ test('comparison inventory is exactly the public non-government inventory, witho
  const before=JSON.stringify(VENUES);
  assert.deepEqual(visible.map(v=>v.id).sort(),placePageInventory(VENUES).map(v=>v.id).sort());
  // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped (ages/fees failed verification); shown 171 -> 167, total 183 -> 179.
- assert.equal(visible.length,167);assert.equal(JSON.stringify(VENUES),before);
+ assert.equal(visible.length,168);assert.equal(JSON.stringify(VENUES),before); // 2026-12-04: Sparks Cinere added (owner yes), 167 -> 168.
  const v=visible[0];
  for(const change of [{operatingStatus:{state:'maps-listed'}},{chain:'RPTRA'},{website:'https://example.go.id/'}])assert.equal(comparisonInventory([{...v,...change}]).length,0);
 });
@@ -30,7 +30,7 @@ test('coverage uses actual sourced price and rating records, not candidates',()=
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page (priced 21 -> 23).
  // 2026-11-22 round I: kiddiegym-bogor-siliwangi priced via the official school-fees page (priced 23 -> 24).
- assert.deepEqual(coverage(VENUES),{visible:167,priced:38,reviewed:161}); // 2026-11-28: Membumi prices hidden until re-read (priced 39 -> 38). Earlier: 2026-11-25 PR #125 audit fix: dropped 4 HK venues (4 priced, 3 reviewed); visible 171 -> 167, priced 43 -> 39, reviewed 164 -> 161.
+ assert.deepEqual(coverage(VENUES),{visible:168,priced:38,reviewed:161}); // 2026-12-04: Sparks Cinere added without price or Maps listing (visible 167 -> 168). Earlier: // 2026-11-28: Membumi prices hidden until re-read (priced 39 -> 38). Earlier: 2026-11-25 PR #125 audit fix: dropped 4 HK venues (4 priced, 3 reviewed); visible 171 -> 167, priced 43 -> 39, reviewed 164 -> 161.
  const noPrice=visible.find(v=>!v.priceListings);assert.ok(noPrice);
  assert.equal(coverage([noPrice]).priced,0);
 });

@@ -11,8 +11,8 @@ const ids=['kiddies88-maspen-cimuning','kiddies88-waterland-transyogi','kiddies8
 
 test('Nov18 adds exactly four reviewed branches without changing the previous inventory',()=>{
  assert.deepEqual(KIDDIES88_20261118.map(v=>v.id),ids);
- assert.equal(VENUES.length,179); // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
- assert.equal(VENUES.filter(isShownToUsers).length,167); // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
+ assert.equal(VENUES.length,180); // 2026-12-04: Sparks Cinere added, 179 -> 180. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
+ assert.equal(VENUES.filter(isShownToUsers).length,168); // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
  assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,52);
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page.
