@@ -5740,6 +5740,89 @@ export const VENUES: Venue[] = [
   }
  },
  {
+  "id": "sparks-sports-academy-cinere",
+  "chain": "Sparks Sports Academy",
+  "branchName": "Cinere",
+  "categories": [
+   "Gym & Movement",
+   "Sensory"
+  ],
+  "address": "Jl. Cinere Raya No.1, Pangkalan Jati, Kec. Cinere, Kota Depok, Jawa Barat 16514",
+  "area": "Depok",
+  "city": "Depok",
+  "lat": -6.3236039,
+  "lng": 106.7837332,
+  "coordinateSource": "provider-address",
+  "programs": [
+   {
+    "name": "Baby Sensory (Sensory & Phonics)",
+    "offering": "unknown",
+    "age": {
+     "minMonths": null,
+     "maxMonths": null,
+     "providerAgeUrl": "https://academy.sparks-edu.com/kelas-sensori-bayi/depok/",
+     "sourceCheckedAt": "2026-12-04",
+     "level": "brand",
+     "verification": "unknown"
+    },
+    "note": "DO NOT exact-age-match: branch evidence confirms only the class CATEGORY. Sub-levels (Crawler 6-11mo 'Limited Locations', Baby 12-23mo, Tiny 24-35mo) not published per branch."
+   },
+   {
+    "name": "Gymnastics",
+    "offering": "offered",
+    "age": {
+     "minMonths": 12,
+     "maxMonths": 84,
+     "providerAgeUrl": "https://academy.sparks-edu.com/kelas-gymnastic-anak/",
+     "sourceCheckedAt": "2026-12-04",
+     "level": "brand",
+     "verification": "provider-confirmed"
+    },
+    "note": "Official class page (checked 2026-12-04): gymnastics for ages 1-7 years (12-84 months), brand level. Multi Sports and Dance stay listed-unconfirmed; the site has no dedicated age page for them."
+   },
+   {
+    "name": "Multi Sports",
+    "offering": "unknown",
+    "age": {
+     "minMonths": 24,
+     "maxMonths": 48,
+     "providerAgeUrl": "https://academy.sparks-edu.com/depok/",
+     "sourceCheckedAt": "2026-12-04",
+     "level": "brand",
+     "verification": "listed-unconfirmed"
+    },
+    "note": "upper-bound inclusivity at 48 months ambiguous"
+   },
+   {
+    "name": "Dance",
+    "offering": "unknown",
+    "age": {
+     "minMonths": 12,
+     "maxMonths": 84,
+     "providerAgeUrl": "https://academy.sparks-edu.com/depok/",
+     "sourceCheckedAt": "2026-12-04",
+     "level": "brand",
+     "verification": "listed-unconfirmed"
+    },
+    "note": "12 Bulan - 7 Tahun"
+   }
+  ],
+  "website": "https://academy.sparks-edu.com/depok/",
+  "instagram": "https://www.instagram.com/sparks_sportsacademy/",
+  "tiktok": "https://www.tiktok.com/@sparkssportsacademy",
+  "sourceUrl": "https://academy.sparks-edu.com/depok/",
+  "lastCheckedAt": "2026-12-04",
+  "phone": "081390006606",
+  "phoneScope": "shared-enquiry",
+  "fitStatus": "branch-candidate-live-undated",
+  "notes": "Official Depok city page lists 'Sparks Sports Academy - Cinere' with this street address (page undated; read 2026-12-04; owner approved adding the branch 2026-12-04). The page prints the address with a duplicated 'Kota Depok, Jawa Barat' (typo dropped here). No Google Maps place listing found for this branch (searched 2026-12-04): coordinates are the Maps address pin for the official street address, not a branch place pin, and no Maps reviews are recorded. Booking routes: WhatsApp +62 813-9000-6606 (all schedule CTAs) and a Loket organizer page https://loket.com/o/lkt-dWhw (no current events listed). No per-branch time schedule published online.",
+  "operatingStatus": {
+   "state": "official-listed",
+   "source": "https://academy.sparks-edu.com/depok/",
+   "checkedAt": "2026-12-04"
+  }
+ },
+ {
   "id": "sparks-sports-academy-sunter",
   "chain": "Sparks Sports Academy",
   "branchName": "Sunter",
