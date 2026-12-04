@@ -15,8 +15,9 @@ import MobileDrawer from "./ui/MobileDrawer";
 import ShareCard from "./ui/ShareCard";
 import {ageBandLabel} from '@/utils/ageBands';
 import { useAppNavigation } from "@/hooks/useAppNavigation";
-import { HelpCircle, Baby, Crosshair, Loader2, X, Globe } from "lucide-react";
-import { readHomeLang, persistHomeLang, homeText, type HomeLang } from "@/utils/homeLang";
+import { HelpCircle, Baby, Crosshair, Loader2, X } from "lucide-react";
+import { readHomeLang, useHomeLang, syncHtmlLang, homeText, localizeAge } from "@/utils/homeLang";
+import LangSwitch from "./ui/LangSwitch";
 
 // Dynamic import for the map (client-only)
 const VectorMap = dynamic(() => import("./map/VectorMap"), {
@@ -46,9 +47,8 @@ const compareVenues = comparisonInventory(VENUES);
 
 export default function MapHUD({initialCompare=false, compareLang="en"}:{initialCompare?:boolean;compareLang?:"en"|"id"}) {
   const [comparisonOpen,setComparisonOpen]=useState(initialCompare);
-  const [homeLang,setHomeLang]=useState<HomeLang>("en");
-  useEffect(()=>{const l=readHomeLang(window.location.search);setHomeLang(l);document.documentElement.lang=l;},[]);
-  const switchLang=(l:HomeLang)=>{setHomeLang(l);persistHomeLang(l);document.documentElement.lang=l;const u=new URL(location.href);u.searchParams.set("shareLang",l);history.replaceState(history.state,"",u);};
+  const homeLang=useHomeLang();
+  useEffect(()=>{syncHtmlLang(homeLang);},[homeLang]);
   const ht=(k:Parameters<typeof homeText>[1])=>homeText(homeLang,k);
   const [comparisonLanguage,setComparisonLanguage]=useState(compareLang);
   const comparisonOrigin=useRef(false);
@@ -196,7 +196,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
         {/* Screen readers get the locate state; the visible control below
             carries the same meaning as an icon or short label. */}
         <span aria-live="polite" className="sr-only">
-          {isLocating ? "Finding your location..." : hasActualLocation ? "Location available" : ""}
+          {isLocating ? ht("locatingSr") : hasActualLocation ? ht("locationAvail") : ""}
         </span>
         {isDesktop || hasActualLocation ? (
           /* Desktop stays icon-only. On phones the labeled pill below
@@ -235,13 +235,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
           )
         )}
 
-        <div role="group" aria-label={ht("langSwitch")} className="flex rounded-full bg-white border border-[#e7e0d4] shadow-md overflow-hidden">
-          {(["en","id"] as const).map((l) => (
-            <button key={l} type="button" aria-pressed={homeLang===l} onClick={() => switchLang(l)} className={`min-h-12 px-4 text-[1rem] font-bold transition-colors ${homeLang===l ? "bg-[#1a7a4a] text-white" : "text-[#4a443c] hover:text-[#221d18]"}`}>
-              {l === "en" ? "EN" : "ID"}
-            </button>
-          ))}
-        </div>
+        <LangSwitch lang={homeLang} />
 
         <div ref={helpMenu} className="relative" onKeyDown={(event) => { if(event.key === "Escape") { event.stopPropagation(); setHelpOpen(false); helpButton.current?.focus(); } }}>
           <button ref={helpButton} type="button" aria-label={ht("guidesMenu")} aria-expanded={helpOpen} aria-controls="map-help-menu" onClick={() => setHelpOpen(open => !open)} className="w-12 h-12 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#4a443c] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-[#1a7a4a]">
@@ -266,7 +260,7 @@ export default function MapHUD({initialCompare=false, compareLang="en"}:{initial
           className={`${desktopCollapsed ? "md:flex md:top-32 md:left-6" : "md:hidden"} absolute top-4 left-4 z-[500] min-h-12 px-4 rounded-full bg-white border border-[#e7e0d4] shadow-md text-[#14532d] text-[1rem] font-bold flex items-center gap-2 active:scale-95`}
         >
           <Baby className="w-4 h-4 text-[#1a7a4a]" />
-          {filters.ageBand === null ? ht("age") : ageBandLabel(filters.ageBand)}
+          {filters.ageBand === null ? ht("age") : localizeAge(ageBandLabel(filters.ageBand), homeLang)}
         </button>
       )}
 
