@@ -113,6 +113,7 @@ export const PLACE_SHORT_CODES: Record<string,string> = {
  "sparks-sports-academy-bintaro-utown": "rP3",
  "sparks-sports-academy-bsd-tangerang": "2Fi",
  "sparks-sports-academy-cibinong": "g6E",
+ "sparks-sports-academy-cinere": "i3K",
  "sparks-sports-academy-cibubur": "nD8",
  "sparks-sports-academy-cikarang": "Y9q",
  "sparks-sports-academy-harapan-indah-bekasi": "Gw9",
