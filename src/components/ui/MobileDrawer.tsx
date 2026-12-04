@@ -14,7 +14,8 @@ import FilterBar from "./FilterBar";
 import VenueDetails from "./VenueDetails";
 import { Search, MapPin, HelpCircle, ShieldCheck, Navigation, ArrowLeft, Share2, ExternalLink, Phone, X } from "lucide-react";
 
-import { homeText, type HomeLang } from "@/utils/homeLang";
+import { homeText, localizeAge, type HomeLang } from "@/utils/homeLang";
+import LangSwitch from "./LangSwitch";
 
 interface MobileDrawerProps {
   lang: HomeLang;
@@ -109,7 +110,7 @@ function VenueCard({
         <FitPill fit={fit} />
       </div>
 
-      {ageBand && fit==='confirmed' && <span className="text-sm text-[#14532d]">{homeText(lang,"verifiedAges")}: {matchingAgeRanges(venue,ageBand).join('; ')}</span>}
+      {ageBand && fit==='confirmed' && <span className="text-sm text-[#14532d]">{homeText(lang,"verifiedAges")}: {matchingAgeRanges(venue,ageBand).map(r=>localizeAge(r,lang)).join('; ')}</span>}
       {!(ageBand && fit === 'confirmed') && (
         <span className="text-[0.875rem] text-[#4a443c]">{cardAgeSummary(venue, lang)}</span>
       )}
@@ -197,7 +198,7 @@ export default function MobileDrawer({
           <span className="flex text-[1rem] font-bold text-[#221d18] tracking-tight items-center gap-1.5">
             <span className="whitespace-nowrap">Map Explora</span>
             <span className="text-[0.8125rem] px-2 py-0.5 rounded-full bg-[#e3f2e8] text-[#14532d] font-bold whitespace-nowrap">
-              Under 5
+              {homeText(lang, "underFive")}
             </span>
           </span>
         </div>
@@ -248,13 +249,13 @@ export default function MobileDrawer({
               <LocationNotice message={locationNotice} denied={locationDenied} />
               <button type="button" aria-label={homeText(lang,"dismissNotice")} onClick={onDismissLocationNotice} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"><X className="h-4 w-4" /></button>
             </div>}
-            <Link href="/for/class-costs-jakarta/" className="-mb-1 self-start min-h-11 flex items-center text-sm font-semibold text-[#1a7a4a] underline underline-offset-2">{homeText(lang,"whatCost")}</Link>
+            <div className="-mb-1 flex items-center justify-between gap-3"><Link href="/for/class-costs-jakarta/" className="min-h-11 flex items-center text-sm font-semibold text-[#1a7a4a] underline underline-offset-2">{homeText(lang,"whatCost")}</Link><div className="md:hidden"><LangSwitch lang={lang} compact /></div></div>
             {/* Search Input */}
             <div className="relative w-full shrink-0">
               <Search className="w-4.5 h-4.5 text-[#6d675f] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                aria-label="Search class, brand, area, or street"
+                aria-label={homeText(lang,"search")}
                 placeholder={homeText(lang,"search")}
                 value={filters.searchQuery}
                 
@@ -348,7 +349,7 @@ export default function MobileDrawer({
             <Navigation className="w-4 h-4" />{!canRouteVenue(activeVenue) ? homeText(lang,"searchMaps") : homeText(lang,"directions")}<ExternalLink className="w-3.5 h-3.5" />
           </a>
           {activeVenue.phone ? <a href={`tel:${activeVenue.phone.replace(/[^+0-9]/g, "")}`} aria-label={`Call ${activeVenue.branchName}`} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Phone aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"call")}</span></a> : <span aria-hidden="true" />}
-          <button type="button" onClick={onOpenShare} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Share2 aria-hidden="true" className="w-4 h-4" /><span>Share</span></button>
+          <button type="button" onClick={onOpenShare} className="min-h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl border border-[#1a7a4a] bg-white text-[#1a7a4a] hover:bg-[#e3f2e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a] font-semibold text-xs leading-tight"><Share2 aria-hidden="true" className="w-4 h-4" /><span>{homeText(lang,"share")}</span></button>
         </nav>
       )}
     </aside>

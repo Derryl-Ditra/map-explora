@@ -5,7 +5,7 @@ import {AGE_BANDS, type AgeBandId} from '@/utils/ageBands';
 import { VenueFilterState } from "@/types/venue";
 import { MapPin, LayoutGrid, ChevronDown, RotateCcw } from "lucide-react";
 
-import { homeText, type HomeLang } from "@/utils/homeLang";
+import { homeText, localizeAge, BAND_STAGE_ID, type HomeLang } from "@/utils/homeLang";
 
 interface FilterBarProps {
   lang: HomeLang;
@@ -123,7 +123,7 @@ export default function FilterBar({
       {/* Summary row: results stay visible; filters open on demand */}
       <div className="flex flex-wrap items-center gap-2">
         <select ref={ageSelect} aria-label={homeText(lang,"childAge")} value={filters.ageBand??''} onChange={e=>onUpdateFilter('ageBand',(e.target.value||null) as AgeBandId|null)} className={`max-w-full min-h-11 rounded-full border px-3.5 text-[0.9375rem] ${filters.ageBand?'bg-[#1a7a4a] text-white border-[#1a7a4a] font-bold':'bg-white text-[#4a443c] border-[#e7e0d4]'}`}>
-          <option value="">{homeText(lang,"anyAge")}</option>{AGE_BANDS.map(b=><option key={b.id} value={b.id}>{b.label} · {b.stage}</option>)}
+          <option value="">{homeText(lang,"anyAge")}</option>{AGE_BANDS.map(b=><option key={b.id} value={b.id}>{localizeAge(b.label,lang)} · {lang==="id"?(BAND_STAGE_ID[b.stage]??b.stage):b.stage}</option>)}
         </select>
         <SummaryButton open={open} toggle={toggle}
           group="area"
