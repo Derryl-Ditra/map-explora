@@ -19,7 +19,6 @@ import {
   Phone,
   ShieldCheck,
   Flag,
-  Star,
   MapPin,
   ChevronDown,
   Banknote,
@@ -248,10 +247,7 @@ export default function VenueDetails({
       {venue.reviews && (
         <div className="pb-4 border-b border-[#e7e0d4] flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-[1rem] text-[#221d18] flex items-center gap-2">
-              <Star className="w-4.5 h-4.5 text-[#f59e0b] fill-[#f59e0b]" />
-              {t("Branch reviews", "Ulasan cabang")}
-            </span>
+            <span className="font-bold text-[1rem] text-[#221d18]">{t("Branch reviews", "Ulasan cabang")}</span>
             {/* Locked format (5 Dec 2026): star, number, count; unknown reads "Not recorded yet". */}
             {venue.reviews.rating !== null ? (
               <span className="text-[1rem] font-bold text-[#221d18]">
@@ -381,7 +377,7 @@ export default function VenueDetails({
               {pl.schedule && <span className="text-[0.9375rem] text-[#4a443c]">{pl.schedule}</span>}
               <span className="text-[0.875rem] text-[#6d675f]">
                 {t("From", "Dari")}{" "}
-                <a href={pl.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] font-semibold">
+                <a href={pl.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] font-semibold inline-flex items-center min-h-12 -my-3">
                   {pl.source}
                 </a>
                 {t(", read ", ", dibaca ")}{fmtDate(pl.checkedAt)}
@@ -433,7 +429,7 @@ export default function VenueDetails({
             {!isDeadSourceUrl(venue.sourceUrl) && (
               <span className="text-[#6d675f]">
                 {t("Source", "Sumber")}: {venue.sourceUrl} -{" "}
-                {venue.lastCheckedAt ? `${t("checked", "dicek")} ${venue.lastCheckedAt}` : t("not yet verified", "belum diverifikasi")}
+                {venue.lastCheckedAt ? `${t("checked", "dicek")} ${fmtDate(venue.lastCheckedAt)}` : t("not yet verified", "belum diverifikasi")}
               </span>
             )}
           </div>
