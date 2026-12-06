@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ReviewSnapshot from './ReviewSnapshot';
+import GlanceTiles from './ui/GlanceTiles';
 import {comparisonPath} from '@/utils/comparePlaces';
 import {buildMapsLink, canRouteVenue} from '@/utils/mapsLink';
 import type { Venue, VenueProgram } from '@/types/venue';
@@ -47,6 +48,8 @@ export default function PlacePage({venue:v,lang}:{venue:Venue;lang:PlaceLang}) {
  <nav className="place-nav" aria-label={t('Page navigation','Navigasi halaman')}><Link href={`/?shareLang=${lang}`}>Map Explora</Link><Link href={placePath(v,lang==='id'?'en':'id')} hrefLang={lang==='id'?'en':'id'}>{lang==='id'?'English':'Bahasa Indonesia'}</Link><a className="place-skip" href="#place-content">{t('Skip to content','Langsung ke isi')}</a></nav>
  <main id="place-content">
  <header className="place-header"><p className="place-eyebrow">{placeRegion(v.city,v.area)}</p><h1>{venueName(v)}</h1><div className="place-actions"><a className="place-primary" href={mapsAction} aria-label={dirAria}>{dirLabel}</a>{v.phone&&<a className="place-secondary" href={'tel:'+v.phone.replace(/[^+0-9]/g,'')}>{t('Call','Telepon')}</a>}<Link className="place-secondary" href={comparisonPath(lang,v.id)}>{t('Compare this place','Bandingkan tempat ini')}</Link><a className="place-secondary" href={placeMapUrl(v,lang)}>{t('On the map','Di peta')}</a></div></header>
+ {/* Answer first (design language v5, decided 5 Dec 2026): confirmed age, price and trial lead the page. Hidden while re-checked. */}
+ {!pending&&<GlanceTiles venue={v} lang={lang}/>}
  {v.caution&&<section className="place-warning"><h2>{t('Check before travelling','Sebelum berangkat')}</h2><p>{publicCaution(v.caution,lang)}</p></section>}
  <div className="place-columns"><div>
  <section className="place-section"><h2>{t('Classes and ages','Kelas dan usia')}</h2>
