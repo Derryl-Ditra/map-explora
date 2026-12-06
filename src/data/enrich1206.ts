@@ -35,6 +35,7 @@ export default function enrich1206(venues: Venue[]) {
     if (v)
       v.trialBooking = {
         text: "Free trial bookable on the official site.",
+        textId: "Coba gratis bisa dipesan di situs resmi.",
         sourceUrl: "https://www.rockstaracademy.com/freetrial",
         checkedAt: "2026-12-06",
       };
