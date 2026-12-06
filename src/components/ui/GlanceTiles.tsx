@@ -2,6 +2,7 @@ import type { Venue } from "@/types/venue";
 import { decidedAgeRange, formatUnder5Range } from "@/utils/decideAge";
 import { localizeAge } from "@/utils/ageLocalize";
 import { placeText } from "@/utils/placeLanguage";
+import { trialFacts } from "@/utils/trialFacts";
 import { ShieldCheck } from "lucide-react";
 
 type Lang = "en" | "id";
@@ -28,8 +29,13 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
   const decided = decidedAgeRange(venue);
   const ageKnown = decided.confidence !== "general";
   const ageVerified = decided.confidence === "verified";
-  const prices = venue.priceListings ?? [];
+  // "Price from" is the cheapest tuition or session price; one-off signup
+  // charges (registration, enrollment, joining, admin) never set the floor
+  // (review 2026-12-06: a registration fee read as the lowest price).
+  const NON_TUITION = /registr|enrol|join|admin/i;
+  const prices = (venue.priceListings ?? []).filter((p) => !NON_TUITION.test(`${p.unit} ${p.label}`));
   const cheapest = prices.length ? prices.reduce((a, b) => (b.amountIdr < a.amountIdr ? b : a)) : null;
+  const trial = trialFacts(venue, lang)[0] ?? null;
   return (
     <section className="glance-block" aria-label={t("At a glance", "Sekilas")}>
       <p className="glance-eyebrow">{t("At a glance", "Sekilas")}</p>
@@ -52,13 +58,13 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
             </span>
           )}
         </div>
-        <div className={`glance-tile glance-wide${venue.trialBooking ? "" : " glance-empty"}`}>
+        <div className={`glance-tile glance-wide${trial ? "" : " glance-empty"}`}>
           <span className="glance-k">{t("Trial and booking", "Coba gratis dan daftar")}</span>
-          <span className="glance-v">{venue.trialBooking ? (lang === "id" && venue.trialBooking.textId ? venue.trialBooking.textId : venue.trialBooking.text) : t("Not recorded yet", "Belum tercatat")}</span>
-          {venue.trialBooking && (
+          <span className="glance-v">{trial ? trial.text : t("Not recorded yet", "Belum tercatat")}</span>
+          {trial && (
             <span className="glance-n">
-              <a href={venue.trialBooking.sourceUrl}>{hostOf(venue.trialBooking.sourceUrl)}</a>
-              {` · ${t("read", "dibaca")} ${fmtDate(venue.trialBooking.checkedAt, lang)}`}
+              {trial.sourceUrl && <a href={trial.sourceUrl}>{hostOf(trial.sourceUrl)}</a>}
+              {trial.date ? `${trial.sourceUrl ? " · " : ""}${t("read", "dibaca")} ${fmtDate(trial.date, lang)}` : ""}
             </span>
           )}
         </div>
