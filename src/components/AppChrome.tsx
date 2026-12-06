@@ -11,7 +11,7 @@ export function AppTopBar({lang,otherHref,mapHref='/',guidesHref,skip}:{lang:L;o
  const other:L=lang==='en'?'id':'en';
  return <header className="app-bar">
   {skip&&<a className={skip.className||'app-skip'} href={skip.href}>{w(lang,'Skip to content','Langsung ke isi')}</a>}
-  <Link className="app-bar-logo" href={mapHref} aria-label={w(lang,'Map Explora, open the map','Map Explora, buka peta')}><AppLogo/><span>Map Explora</span></Link>
+  <Link className="app-bar-logo" href={mapHref}><AppLogo/><span>Map Explora</span></Link>
   <nav className="app-bar-links" aria-label={w(lang,'Page navigation','Navigasi halaman')}><Link href={mapHref}>{w(lang,'Map','Peta')}</Link><Link href={guidesHref}>{w(lang,'Class guides','Panduan kelas')}</Link></nav>
   <div className="app-lang" role="group" aria-label={w(lang,'Language','Bahasa')}>
    {(['en','id'] as L[]).map(l=>l===lang?<span key={l} className="app-lang-on" aria-current="true">{l.toUpperCase()}</span>:<Link key={l} href={otherHref} hrefLang={other} lang={other}>{l.toUpperCase()}</Link>)}
