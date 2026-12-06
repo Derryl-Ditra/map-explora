@@ -51,20 +51,20 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           <span className="glance-v">{ageKnown ? localizeAge(formatUnder5Range(decided.minMonths, decided.maxMonths), lang) : t("Not recorded yet", "Belum tercatat")}</span>
           {ageKnown && (
             <span className={`glance-n${ageVerified ? " glance-ok" : ""}`}>
-              {ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}
-              {ageSource && <>{" · "}{isDeadSourceUrl(ageSource) ? hostOf(ageSource) : <a href={ageSource}>{hostOf(ageSource)}</a>}</>}
-              {ageDate && <>{" · "}{t("read", "dibaca")} {fmtDate(ageDate, lang)}</>}
+              <span>{ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0 inline" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}</span>
+              {ageSource && (isDeadSourceUrl(ageSource) ? <span>{hostOf(ageSource)}</span> : <a href={ageSource}>{hostOf(ageSource)}</a>)}
+              {ageDate && <span>{t("read", "dibaca")} {fmtDate(ageDate, lang)}</span>}
             </span>
           )}
         </div>
         <div className={`glance-tile${cheapest ? "" : " glance-empty"}`}>
           <span className="glance-k">{t("Price from", "Harga mulai")}</span>
-          <span className="glance-v">{cheapest ? formatIdr(cheapest.amountIdr) : t("Not recorded yet", "Belum tercatat")}</span>
+          <span className="glance-v glance-num">{cheapest ? formatIdr(cheapest.amountIdr) : t("Not recorded yet", "Belum tercatat")}</span>
           {cheapest && (
             <span className="glance-n">
-              {placeText(cheapest.unit, lang, cheapest.unit)}{cheapest.listPriceIdr ? ` · ${t("promo", "promo")}` : ""}
-              {cheapest.sourceUrl && (isDeadSourceUrl(cheapest.sourceUrl) ? <>{" · "}{hostOf(cheapest.sourceUrl)}</> : <>{" · "}<a href={cheapest.sourceUrl}>{hostOf(cheapest.sourceUrl)}</a></>)}
-              {cheapest.checkedAt && <>{" · "}{t("read", "dibaca")} {fmtDate(cheapest.checkedAt, lang)}</>}
+              <span>{placeText(cheapest.unit, lang, cheapest.unit)}{cheapest.listPriceIdr ? ` · ${t("promo", "promo")}` : ""}</span>
+              {cheapest.sourceUrl && (isDeadSourceUrl(cheapest.sourceUrl) ? <span>{hostOf(cheapest.sourceUrl)}</span> : <a href={cheapest.sourceUrl}>{hostOf(cheapest.sourceUrl)}</a>)}
+              {cheapest.checkedAt && <span>{t("read", "dibaca")} {fmtDate(cheapest.checkedAt, lang)}</span>}
             </span>
           )}
         </div>
@@ -74,7 +74,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           {trial && (
             <span className="glance-n">
               {trial.sourceUrl && <a href={trial.sourceUrl}>{hostOf(trial.sourceUrl)}</a>}
-              {trial.date ? `${trial.sourceUrl ? " · " : ""}${t("read", "dibaca")} ${fmtDate(trial.date, lang)}` : ""}
+              {trial.date ? <span>{t("read", "dibaca")} {fmtDate(trial.date, lang)}</span> : ""}
             </span>
           )}
         </div>
