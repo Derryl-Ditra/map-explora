@@ -36,7 +36,7 @@ interface VenueDetailsProps {
 const REPORTS_KEY = "map-explora-venue-reports";
 
 function formatIdr(n: number): string {
-  return `Rp ${n.toLocaleString("id-ID")}`;
+  return `Rp\u00A0${n.toLocaleString("id-ID")}`;
 }
 
 function formatCheckedDate(iso: string, lang: "en" | "id" = "en"): string {
@@ -209,7 +209,7 @@ export default function VenueDetails({
               <p className="text-[0.875rem] text-[#6d675f]">
                 {noneVerified && <>{t("Not confirmed for this branch. ", "Belum terkonfirmasi untuk cabang ini. ")}</>}
                 {mixedVerification && <>{t("Check mark: confirmed for this branch. Other ages are provider-listed; ", "Tanda centang: terkonfirmasi untuk cabang ini. Usia lainnya dari pihak penyedia; ")}{confirmPhone.toLowerCase()} </>}
-                {classSources.length > 0 && <>{t("Ages from", "Usia dari")} {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{s.host}</a></span>)}{classCheckedAt && `${t(", read ", ", dibaca ")}${fmtDate(classCheckedAt)}`}.</>}
+                {classSources.length > 0 && <>{t("Ages from", "Usia dari")} {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-flex items-center min-h-12 -my-3">{s.host}</a></span>)}{classCheckedAt && `${t(", read ", ", dibaca ")}${fmtDate(classCheckedAt)}`}.</>}
               </p>
             )}
           </>
@@ -222,7 +222,7 @@ export default function VenueDetails({
           {estimates.map(estimate => {
             return <div key={estimate.name} className="flex flex-col gap-1 text-[0.9375rem]">
               <span className="font-semibold">{estimate.name}: {estimate.minMonths} {t("to", "sampai")} {estimate.maxMonths} {t("months", "bulan")}</span>
-              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-block py-3 -my-3">{t("Source", "Sumber")} {i + 1}</a>)}</div>
+              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-flex items-center min-h-12 -my-3">{t("Source", "Sumber")} {i + 1}</a>)}</div>
             </div>;
           })}
         </div>
@@ -238,8 +238,8 @@ export default function VenueDetails({
           <span className="font-bold text-[#221d18]">{ageConflict ? t("Age details to confirm", "Usia yang perlu dicek") : kind === "parent-review" ? t("Parent review note", "Catatan ulasan orang tua") : t("Class details to check", "Detail kelas yang perlu dicek")}</span>
           {notes.map(program => <div key={program.name} className={`text-[0.875rem] ${ageConflict ? "text-[#665026]" : "text-[#6d675f]"}`}>
             <p><strong>{program.name}:</strong> {program.note}</p>
-            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-block py-3 -my-3">{t("Program source", "Sumber program")}</a>}
-            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{program.noteLabel || t("Other source", "Sumber lain")}</a>}
+            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-flex items-center min-h-12 -my-3">{t("Program source", "Sumber program")}</a>}
+            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-flex items-center min-h-12 -my-3">{program.noteLabel || t("Other source", "Sumber lain")}</a>}
           </div>)}
         </section>;
       })}
