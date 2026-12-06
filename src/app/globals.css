@@ -182,4 +182,5 @@ html, body { max-width: 100%; overflow-x: clip; }
 .glance-n a { display: inline-flex; align-items: center; min-height: 48px; margin: -14px 0; }
 .glance-ok { color: var(--brand); font-weight: 700; }
 .glance-n a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.fee-old { margin-right: 8px; font-weight: 400; }
 .promo-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-s); background: var(--caution-bg); border: 1px solid var(--caution-line); color: var(--caution-ink); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 700; vertical-align: 1px; }
