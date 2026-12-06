@@ -5,9 +5,10 @@ export const topics:Record<string,string>={'staff/service':'staf dan layanan','c
 export default function ReviewSnapshot({venue:v,lang}:{venue:Venue;lang:'en'|'id'}) {
  const t=(en:string,id:string)=>lang==='id'?id:en;
  const r=v.reviews;
- if(!r)return <p>{t('Reviews not recorded.','Ulasan belum tercatat.')}</p>;
+ if(!r)return <p>{t('Not recorded yet','Belum tercatat')}</p>;
  return <div className="review-snapshot">
-  <strong>{r.rating!==null?`${r.rating.toFixed(1)}/5`:t('No rating','Belum ada nilai')}{r.reviewCount!==null?` (${r.reviewCount} ${t('ratings','penilaian')})`:''}</strong>{r.reviewCount!==null&&r.reviewCount<10&&' ' + t('· few ratings','· sedikit penilaian')}
+  {/* Locked format (5 Dec 2026): star, number, count; unknown reads "Not recorded yet". */}
+  <strong>{r.rating!==null?`★ ${r.rating.toFixed(1)}`:t('Not recorded yet','Belum tercatat')}{r.rating!==null&&r.reviewCount!==null?` (${r.reviewCount})`:''}</strong>{r.reviewCount!==null&&r.reviewCount<10&&' ' + t('· few ratings','· sedikit penilaian')}
   {' '}
   {/* Review trend restored 2026-11-22 at Derryl's request: one compact data row, only when evidence-backed. */}
   {(()=>{const vd=trendVerdict(r);if(!vd.trend)return null;
