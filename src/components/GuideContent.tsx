@@ -2,6 +2,7 @@ import FeeGuide from './FeeGuide';
 import FreeTrials from './FreeTrials';
 import { displayCity } from "../utils/placeLanguage";
 import Link from 'next/link';
+import {AppTopBar,AppBottomMap} from './AppChrome';
 import { placePageInventory, placePath } from '@/utils/placePages';
 import { publicLocation } from '@/utils/publicLocation';
 import { VENUES } from '@/data/venues';
@@ -13,7 +14,7 @@ import type { Venue } from '@/types/venue';
 const groups=buildAnswerGroups(VENUES);
 const words=(lang:Lang,en:string,id:string)=>lang==='id'?id:en;
 export function GuideShell({lang,path,children}:{lang:Lang;path:string;children:React.ReactNode}) {
- const p=prefix(lang);return <div className="guides" lang={lang}><header><Link href="/">{words(lang,'Open the map','Buka peta')}</Link><Link href={`${p}/activities/`}>{words(lang,'Class guides','Panduan kelas')}</Link><Link href={`${lang==='en'?'/id':''}${path}`} hrefLang={lang==='en'?'id':'en'}>{lang==='en'?'Bahasa Indonesia':'English'}</Link><a href="#guide-content">{words(lang,'Skip to content','Langsung ke isi')}</a></header><main id="guide-content">{children}</main><footer><p>{words(lang,'Source snapshots, not live availability. Confirm class ages, schedules, prices and cancellation rules with the branch before paying.','Informasi diambil dari sumber yang tercatat, bukan ketersediaan saat ini. Konfirmasi usia kelas, jadwal, biaya dan aturan pembatalan langsung ke cabang sebelum membayar.')}</p><Link href="/venues.json">{words(lang,'Public venue data','Data tempat')}</Link> · <Link href={`${p}/contact/`}>{words(lang,'Contact','Hubungi kami')}</Link> · <Link href="/sitemap.xml">Sitemap</Link></footer></div>;
+ const p=prefix(lang);return <div className="guides has-app-bottom" lang={lang}><AppTopBar lang={lang} otherHref={`${lang==='en'?'/id':''}${path}`} guidesHref={`${p}/activities/`} skip={{href:'#guide-content'}}/><main id="guide-content">{children}</main><footer><p>{words(lang,'Source snapshots, not live availability. Confirm class ages, schedules, prices and cancellation rules with the branch before paying.','Informasi diambil dari sumber yang tercatat, bukan ketersediaan saat ini. Konfirmasi usia kelas, jadwal, biaya dan aturan pembatalan langsung ke cabang sebelum membayar.')}</p><Link href="/venues.json">{words(lang,'Public venue data','Data tempat')}</Link> · <Link href={`${p}/contact/`}>{words(lang,'Contact','Hubungi kami')}</Link> · <Link href="/sitemap.xml">Sitemap</Link></footer><AppBottomMap lang={lang}/></div>;
 }
 function VenueRows({venues,lang,months}:{venues:Venue[];lang:Lang;months?:number}) {return <ul className="venue-list">{venues.map(v=>{const programs=verifiedPrograms(v).filter(p=>p.age.minMonths! <= 59).filter(p=>months===undefined || (p.age.minMonths!<=months && p.age.maxMonths!>=months));
  // 2026-11-25 copy cut: one compact row per place. Class evidence and the
