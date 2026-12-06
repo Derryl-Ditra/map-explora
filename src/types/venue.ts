@@ -126,6 +126,7 @@ export interface Venue {
   // plain-language summary + the exact page it was read on + the read date.
   // Source-backed only; keyword mentions in notes never populate this field.
   trialBooking?: { text: string; textId?: string; sourceUrl: string; checkedAt: string };
+  cardNoteSource?: string;
   reviews?: ReviewSummary; // absent until branch-specific review evidence is collected
   distance?: number; // km, calculated at runtime
   eta?: number; // minutes, calculated at runtime
