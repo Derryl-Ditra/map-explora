@@ -1,3 +1,4 @@
+import React from "react";
 import type { Venue } from "@/types/venue";
 import { decidedAgeRange, formatUnder5Range } from "@/utils/decideAge";
 import { localizeAge } from "@/utils/ageLocalize";
@@ -14,6 +15,13 @@ function formatIdr(n: number): string {
 
 function hostOf(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
+}
+
+// Hosts wrap after each dot (<wbr>), never mid-segment unless the segment
+// itself is too long for the tile (overflow-wrap:anywhere is the fallback).
+function hostEl(host: string) {
+  const segs = host.split(".");
+  return <span>{segs.map((seg, i) => <React.Fragment key={i}>{i > 0 ? <wbr /> : null}{i > 0 ? "." : ""}{seg}</React.Fragment>)}</span>;
 }
 
 function fmtDate(iso: string, lang: Lang): string {
@@ -52,18 +60,18 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           {ageKnown && (
             <span className={`glance-n${ageVerified ? " glance-ok" : ""}`}>
               <span>{ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0 inline" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}</span>
-              {ageSource && (isDeadSourceUrl(ageSource) ? <span>{hostOf(ageSource)}</span> : <a href={ageSource}>{hostOf(ageSource)}</a>)}
+              {ageSource && (isDeadSourceUrl(ageSource) ? <span>{hostEl(hostOf(ageSource))}</span> : <a href={ageSource}>{hostEl(hostOf(ageSource))}</a>)}
               {ageDate && <span>{t("read", "dibaca")} {fmtDate(ageDate, lang)}</span>}
             </span>
           )}
         </div>
         <div className={`glance-tile${cheapest ? "" : " glance-empty"}`}>
           <span className="glance-k">{t("Price from", "Harga mulai")}</span>
-          <span className="glance-v glance-num">{cheapest ? formatIdr(cheapest.amountIdr) : t("Not recorded yet", "Belum tercatat")}</span>
+          <span className={cheapest ? "glance-v glance-num" : "glance-v"}>{cheapest ? formatIdr(cheapest.amountIdr) : t("Not recorded yet", "Belum tercatat")}</span>
           {cheapest && (
             <span className="glance-n">
               <span>{placeText(cheapest.unit, lang, cheapest.unit)}{cheapest.listPriceIdr ? ` · ${t("promo", "promo")}` : ""}</span>
-              {cheapest.sourceUrl && (isDeadSourceUrl(cheapest.sourceUrl) ? <span>{hostOf(cheapest.sourceUrl)}</span> : <a href={cheapest.sourceUrl}>{hostOf(cheapest.sourceUrl)}</a>)}
+              {cheapest.sourceUrl && (isDeadSourceUrl(cheapest.sourceUrl) ? <span>{hostEl(hostOf(cheapest.sourceUrl))}</span> : <a href={cheapest.sourceUrl}>{hostEl(hostOf(cheapest.sourceUrl))}</a>)}
               {cheapest.checkedAt && <span>{t("read", "dibaca")} {fmtDate(cheapest.checkedAt, lang)}</span>}
             </span>
           )}
@@ -73,7 +81,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           <span className="glance-v">{trial ? trial.text : t("Not recorded yet", "Belum tercatat")}</span>
           {trial && (
             <span className="glance-n">
-              {trial.sourceUrl && <a href={trial.sourceUrl}>{hostOf(trial.sourceUrl)}</a>}
+              {trial.sourceUrl && <a href={trial.sourceUrl}>{hostEl(hostOf(trial.sourceUrl))}</a>}
               {trial.date ? <span>{t("read", "dibaca")} {fmtDate(trial.date, lang)}</span> : ""}
             </span>
           )}
