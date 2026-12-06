@@ -58,8 +58,8 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           <span className="glance-k">{t("Ages", "Usia")}</span>
           <span className="glance-v">{ageKnown ? localizeAge(formatUnder5Range(decided.minMonths, decided.maxMonths), lang) : t("Not recorded yet", "Belum tercatat")}</span>
           {ageKnown && (
-            <span className={`glance-n${ageVerified ? " glance-ok" : ""}`}>
-              <span>{ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0 inline" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}</span>
+            <span className="glance-n">
+              <span className={ageVerified ? "glance-ok" : undefined}>{ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0 inline" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}</span>
               {ageSource && (isDeadSourceUrl(ageSource) ? <span>{hostEl(hostOf(ageSource))}</span> : <a href={ageSource}>{hostEl(hostOf(ageSource))}</a>)}
               {ageDate && <span>{t("read", "dibaca")} {fmtDate(ageDate, lang)}</span>}
             </span>
