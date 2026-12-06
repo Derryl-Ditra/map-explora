@@ -122,6 +122,10 @@ export interface Venue {
     checkedAt: string; // ISO date the source was read
   };
   priceListings?: PriceListing[]; // sourced official/partner listings, never inferred tuition
+  // Trial class / booking info for THIS branch (owner-approved field, 2026-12-06):
+  // plain-language summary + the exact page it was read on + the read date.
+  // Source-backed only; keyword mentions in notes never populate this field.
+  trialBooking?: { text: string; sourceUrl: string; checkedAt: string };
   reviews?: ReviewSummary; // absent until branch-specific review evidence is collected
   distance?: number; // km, calculated at runtime
   eta?: number; // minutes, calculated at runtime
