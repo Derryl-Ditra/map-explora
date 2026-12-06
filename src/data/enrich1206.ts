@@ -1,9 +1,9 @@
 // 2026-12-06 trial/booking structured field, first population (owner-approved field, 2026-12-06).
 // Rockstar Academy: the official free-trial request page lists every branch (re-read
-// 2026-12-06). The field text states only what that page shows. The "11-week terms;
-// register before class, no same-day signup" sentence comes from the separate Rules &
-// Policies page (read 2026-11-24) and stays on the per-branch cardNote from enrich1124
-// until the components PR renders this field, so nothing visible is lost.
+// 2026-12-06). The field text states only what that page shows. The per-branch cardNote
+// from enrich1124 carries "11-week terms." from the official Term Overview page
+// (rockstaracademy.com/term, read 2026-12-06); the earlier same-day-registration clause
+// was dropped in review r5 because the Rules & Policies page dates conflict.
 import type { Venue } from "../types/venue";
 
 const IDS = [
