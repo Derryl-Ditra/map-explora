@@ -5,26 +5,15 @@ import {venueName, SITE_URL} from '@/utils/discovery';
 import {displayCity} from '@/utils/placeLanguage';
 import {type Lang, prefix} from '@/utils/bilingual';
 import type {Venue} from '@/types/venue';
+import {trialFacts} from '@/utils/trialFacts';
 
-const idr = new Intl.NumberFormat('id-ID');
+function fmtDate(iso: string, lang: Lang): string { const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); }
 
-// A trial fact is either a cardNote that itself mentions a trial (shown whole,
-// as stored) or a priceListings row whose own label says it is a trial. Trial
-// terms are never inferred from anything else (2026-11-30, owner pick 3 from
-// the 29 Nov brief: MacBase-style deals page, applied as a free-trials guide).
-function trialFacts(v: Venue): {text: string; date: string | null}[] {
-  const facts: {text: string; date: string | null}[] = [];
-  if (v.cardNote && /trial/i.test(v.cardNote)) facts.push({text: v.cardNote, date: v.lastCheckedAt});
-  for (const p of v.priceListings ?? [])
-    if (/trial/i.test(p.label))
-      facts.push({text: `${p.label}: Rp${idr.format(p.amountIdr)} ${p.unit} (${p.source})`, date: p.checkedAt});
-  return facts;
-}
 
 export default function FreeTrials({lang}: {lang: Lang}) {
   const t = (en: string, id: string) => (lang === 'id' ? id : en);
   const visible = placePageInventory(VENUES);
-  const withTrials = visible.filter((v) => trialFacts(v).length > 0);
+  const withTrials = visible.filter((v) => trialFacts(v, lang).length > 0);
   const brands = new Map<string, Venue[]>();
   for (const v of withTrials) {
     const key = v.chain || v.branchName;
@@ -54,7 +43,7 @@ export default function FreeTrials({lang}: {lang: Lang}) {
       {sections.map(([brand, list]) => {
         const facts: {text: string; date: string | null}[] = [];
         for (const v of list)
-          for (const f of trialFacts(v))
+          for (const f of trialFacts(v, lang))
             if (!facts.some((x) => x.text === f.text)) facts.push(f);
         const cities = [...new Set(list.map((v) => displayCity(v.city)))].sort(
           (x, y) =>
@@ -71,7 +60,7 @@ export default function FreeTrials({lang}: {lang: Lang}) {
               <p key={f.text}>
                 {f.text}{' '}
                 <small>
-                  {t('Read', 'Dibaca')}: {f.date ?? t('not dated', 'tanpa tanggal')}
+                  {t('Read', 'Dibaca')}: {f.date ? fmtDate(f.date, lang) : t('not dated', 'tanpa tanggal')}
                 </small>
               </p>
             ))}

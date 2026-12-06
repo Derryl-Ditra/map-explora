@@ -6,8 +6,8 @@ import type { Venue, VenueProgram } from "@/types/venue";
 //   used for class presence and weekly slots;
 // - each branch's Winter Term 2026 schedule PDF (19 Oct 2026 - 17 Jan 2027, updated
 //   16 Nov 2026), used for exact age bands from its printed class key;
-// - the official free-trial page (every branch listed) and Rules & Policies
-//   (term enrollment, registration rules).
+// - the official free-trial page (every branch listed) and Term Overview
+//   (rockstaracademy.com/term: "Each term has 11 weeks", read 2026-12-06).
 // Web age-key labels are rounded; exact month bands come from the branch PDF class
 // key where printed, and key-based ages keep that basis in their note. Swim levels
 // (Mom & Me pool levels, Stroke Development) carry no usable under-5 age band and
@@ -27,7 +27,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-aeon-mall-bsd-city");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/aeon-mall-bsd-city", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -295,7 +297,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-aeon-mall-sentul-city");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/aeon-mall-sentul-city", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -546,7 +550,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-aeon-mall-deltamas");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/aeon-mall-deltamas", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -814,7 +820,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-central-park-2");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/central-park-2", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -1067,7 +1075,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-gajah-mada-plaza");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/lippo-icon-gajah-mada-gajah-mada-plaza", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -1320,7 +1330,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-gandaria-city");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/gandaria-city", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -1571,7 +1583,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-grand-metropolitan-bekasi");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/grand-metropolitan-mall", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -1807,7 +1821,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-hampton-square");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/hampton-square", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -2075,7 +2091,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-kota-kasablanka");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/kota-kasablanka", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -2343,7 +2361,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-lippo-mall-kemang");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/lippo-mall-kemang-village", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -2611,7 +2631,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-lippo-mall-puri");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/lippo-mall-puri", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -2847,7 +2869,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-lippo-plaza-ekalokasari");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/lippo-plaza-ekalokasari", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -3115,7 +3139,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-living-world-alam-sutera");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/living-world", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -3366,7 +3392,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-lotte-mart-bintaro");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/lotte-mart-bintaro", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -3634,7 +3662,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-mall-of-indonesia");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/mall-of-indonesia", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -3885,7 +3915,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-pik-avenue");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/pik-avenue", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -4121,7 +4153,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-pesona-square");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/pesona-square", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -4389,7 +4423,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-pluit-village");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/pluit-village", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -4625,7 +4661,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-tsm-cibubur");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/trans-studio-cibubur", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));
@@ -4876,7 +4914,9 @@ export default function enrich1124(venues: Venue[]) {
   const v = venue(venues, "rockstar-academy-the-park-pejaten");
   v.lastCheckedAt = "2026-11-24";
   v.operatingStatus = { state: "official-listed", source: "https://www.rockstaracademy.com/schedules-and-locations/the-park-pejaten", checkedAt: "2026-11-24" };
-  v.cardNote = "11-week terms; register before class, no same-day signup. Free trial bookable on the official site.";
+  v.cardNote = "11-week terms.";
+  v.cardNoteSource = "https://rockstaracademy.com/term";
+  v.cardNoteDate = "2026-12-06";
   v.categories = ["Dance", "Gym & Movement", "Multi-Sport", "Preschool", "Swim"];
   const add = (p: VenueProgram) => {
     const i = v.programs.findIndex((x) => x.name === p.name || (p.name === "Baby Ballet" && x.name === "Baby (Ballet)"));

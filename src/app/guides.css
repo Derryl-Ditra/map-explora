@@ -9,3 +9,5 @@
 .guides .venue-list>li>h2 a,.guides .tap{display:inline-flex;align-items:center;min-height:44px}
 .guides header a,.guides .fee-item a,.guides .fee-guide>a{display:inline-flex;align-items:center;min-height:44px}
 .guides footer a{display:inline-flex;align-items:center;min-height:44px}
+/* 48px targets only on pages this PR touches (2026-12-06, review r4): the two fee guides. */
+.guides .fee-guide .links a,.guides .fee-guide .fee-item a{min-height:48px}

@@ -10,6 +10,7 @@ import { estimatedPrograms } from "@/data/age-estimates";
 
 import { useState } from "react";
 import { Venue, AgeClaim } from "@/types/venue";
+import GlanceTiles from "./GlanceTiles";
 import { isVerifiedAgeClaim, verifiedPrograms } from "@/utils/ageMatch";
 import { canRouteVenue } from "@/utils/mapsLink";
 import { decidedAgeRange, formatDecidedRange, formatDecidedMonths, formatUnder5Range, CONFIRM_BY_PHONE, isTrueBrandProgram, AGES_BEING_RECHECKED } from "@/utils/decideAge";
@@ -18,7 +19,6 @@ import {
   Phone,
   ShieldCheck,
   Flag,
-  Star,
   MapPin,
   ChevronDown,
   Banknote,
@@ -35,7 +35,7 @@ interface VenueDetailsProps {
 const REPORTS_KEY = "map-explora-venue-reports";
 
 function formatIdr(n: number): string {
-  return `Rp ${n.toLocaleString("id-ID")}`;
+  return `Rp\u00A0${n.toLocaleString("id-ID")}`;
 }
 
 function formatCheckedDate(iso: string, lang: "en" | "id" = "en"): string {
@@ -94,7 +94,7 @@ function OfficialLinks({ venue }: { venue: Venue }) {
           rel="noopener noreferrer"
           aria-label={`${LINK_LABEL[key]} (opens in a new tab)`}
           title={LINK_LABEL[key]}
-          className="w-11 h-11 inline-flex items-center justify-center rounded-md shrink-0 text-[#6d675f] hover:text-[#14532d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a]"
+          className="w-12 h-12 inline-flex items-center justify-center rounded-md shrink-0 text-[#6d675f] hover:text-[#14532d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a7a4a]"
         >
           <BrandIcon kind={key} />
         </a>
@@ -169,10 +169,14 @@ export default function VenueDetails({
         <h2 className="text-[1.5rem] font-bold leading-tight break-words">{venue.branchName}</h2>
         <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm text-[#6d675f]">
           <span>{venue.area}</span>
-          {onCenterMap && <button type="button" onClick={onCenterMap} aria-label={t("Show on map", "Lihat di peta")} className="flex min-h-11 items-center gap-1.5 text-[#14532d] font-semibold rounded-md focus-visible:outline-2"><MapPin className="w-4 h-4" aria-hidden="true"/>{t("Show on map", "Lihat di peta")}</button>}
+          {onCenterMap && <button type="button" onClick={onCenterMap} aria-label={t("Show on map", "Lihat di peta")} className="flex min-h-12 items-center gap-1.5 text-[#14532d] font-semibold rounded-md focus-visible:outline-2"><MapPin className="w-4 h-4" aria-hidden="true"/>{t("Show on map", "Lihat di peta")}</button>}
         </div>
-        {mapPeek && <button type="button" onClick={onExpandDetails} className="md:hidden min-h-11 text-sm font-semibold text-[#14532d] text-left">{t("See classes and reviews", "Lihat kelas dan ulasan")}</button>}
+        {mapPeek && <button type="button" onClick={onExpandDetails} className="md:hidden min-h-12 text-sm font-semibold text-[#14532d] text-left">{t("See classes and reviews", "Lihat kelas dan ulasan")}</button>}
       </div>
+
+      {/* Answer first (design language v5, decided 5 Dec 2026): confirmed age,
+          price and trial lead the card. Hidden while ages/fees are re-checked. */}
+      {!pending && <GlanceTiles venue={venue} lang={lang === "id" ? "id" : "en"} />}
 
       {/* Classes: one list, one source line. The first thing a parent scans. */}
       <section className="pb-4 border-b border-[#e7e0d4] flex flex-col gap-2" aria-label={t("Classes by age", "Kelas menurut usia")}>
@@ -199,12 +203,12 @@ export default function VenueDetails({
                 </li>
               ))}
             </ul>
-            {classRows.length > 4 && <button type="button" onClick={() => setAllClasses((v) => !v)} aria-expanded={allClasses} className="min-h-11 self-start text-sm font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{allClasses ? t("Show fewer", "Tampilkan lebih sedikit") : t(`Show all ${classRows.length} classes`, `Lihat semua ${classRows.length} kelas`)}</button>}
+            {classRows.length > 4 && <button type="button" onClick={() => setAllClasses((v) => !v)} aria-expanded={allClasses} className="min-h-12 self-start text-sm font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{allClasses ? t("Show fewer", "Tampilkan lebih sedikit") : t(`Show all ${classRows.length} classes`, `Lihat semua ${classRows.length} kelas`)}</button>}
             {(classSources.length > 0 || mixedVerification) && (
               <p className="text-[0.875rem] text-[#6d675f]">
                 {noneVerified && <>{t("Not confirmed for this branch. ", "Belum terkonfirmasi untuk cabang ini. ")}</>}
                 {mixedVerification && <>{t("Check mark: confirmed for this branch. Other ages are provider-listed; ", "Tanda centang: terkonfirmasi untuk cabang ini. Usia lainnya dari pihak penyedia; ")}{confirmPhone.toLowerCase()} </>}
-                {classSources.length > 0 && <>{t("Ages from", "Usia dari")} {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{s.host}</a></span>)}{classCheckedAt && `${t(", read ", ", dibaca ")}${fmtDate(classCheckedAt)}`}.</>}
+                {classSources.length > 0 && <>{t("Ages from", "Usia dari")} {classSources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-flex items-center min-h-12 -my-3">{s.host}</a></span>)}{classCheckedAt && `${t(", read ", ", dibaca ")}${fmtDate(classCheckedAt)}`}.</>}
               </p>
             )}
           </>
@@ -217,7 +221,7 @@ export default function VenueDetails({
           {estimates.map(estimate => {
             return <div key={estimate.name} className="flex flex-col gap-1 text-[0.9375rem]">
               <span className="font-semibold">{estimate.name}: {estimate.minMonths} {t("to", "sampai")} {estimate.maxMonths} {t("months", "bulan")}</span>
-              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-block py-3 -my-3">{t("Source", "Sumber")} {i + 1}</a>)}</div>
+              <div className="flex flex-wrap gap-3">{estimate.sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-[#1a7a4a] underline inline-flex items-center min-h-12 -my-3">{t("Source", "Sumber")} {i + 1}</a>)}</div>
             </div>;
           })}
         </div>
@@ -233,8 +237,8 @@ export default function VenueDetails({
           <span className="font-bold text-[#221d18]">{ageConflict ? t("Age details to confirm", "Usia yang perlu dicek") : kind === "parent-review" ? t("Parent review note", "Catatan ulasan orang tua") : t("Class details to check", "Detail kelas yang perlu dicek")}</span>
           {notes.map(program => <div key={program.name} className={`text-[0.875rem] ${ageConflict ? "text-[#665026]" : "text-[#6d675f]"}`}>
             <p><strong>{program.name}:</strong> {program.note}</p>
-            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-block py-3 -my-3">{t("Program source", "Sumber program")}</a>}
-            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-block py-3 -my-3">{program.noteLabel || t("Other source", "Sumber lain")}</a>}
+            {program.age.providerAgeUrl && !isDeadSourceUrl(program.age.providerAgeUrl) && <a href={program.age.providerAgeUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] mr-3 inline-flex items-center min-h-12 -my-3">{t("Program source", "Sumber program")}</a>}
+            {program.noteUrl && !isDeadSourceUrl(program.noteUrl) && <a href={program.noteUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] inline-flex items-center min-h-12 -my-3">{program.noteLabel || t("Other source", "Sumber lain")}</a>}
           </div>)}
         </section>;
       })}
@@ -243,17 +247,20 @@ export default function VenueDetails({
       {venue.reviews && (
         <div className="pb-4 border-b border-[#e7e0d4] flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-[1rem] text-[#221d18] flex items-center gap-2">
-              <Star className="w-4.5 h-4.5 text-[#f59e0b] fill-[#f59e0b]" />
-              {t("Branch reviews", "Ulasan cabang")}
-            </span>
-            {venue.reviews.rating !== null && (
+            <span className="font-bold text-[1rem] text-[#221d18]">{t("Branch reviews", "Ulasan cabang")}</span>
+            {/* Locked format (5 Dec 2026): star, number, count; unknown reads "Not recorded yet". */}
+            {venue.reviews.rating !== null ? (
               <span className="text-[1rem] font-bold text-[#221d18]">
-                {venue.reviews.rating.toFixed(1)}
+                ★ {venue.reviews.rating.toFixed(1)}
                 {venue.reviews.reviewCount !== null && (
-                  <span className="text-[#6d675f] font-medium">{` (${venue.reviews.reviewCount})`}{venue.reviews.reviewCount < 10 && t(" · few ratings", " · sedikit penilaian")}</span>
+                  <span className="text-[#6d675f] font-medium">{` (${venue.reviews.reviewCount})`}</span>
+                )}
+                {venue.reviews.reviewCount !== null && venue.reviews.reviewCount < 10 && (
+                  <span className="text-[#6d675f] font-medium">{t(" · few ratings", " · sedikit penilaian")}</span>
                 )}
               </span>
+            ) : (
+              <span className="text-[0.875rem] font-medium text-[#6d675f]">{t("Not recorded yet", "Belum tercatat")}</span>
             )}
           </div>
           {(() => {
@@ -314,7 +321,7 @@ export default function VenueDetails({
             </span>
           )}
           {venue.reviews.sourceUrl && (
-            <a href={venue.reviews.sourceUrl} target="_blank" rel="noopener noreferrer" className="self-start underline text-[#1a7a4a] font-medium min-h-11 inline-flex items-center">
+            <a href={venue.reviews.sourceUrl} target="_blank" rel="noopener noreferrer" className="self-start underline text-[#1a7a4a] font-medium min-h-12 inline-flex items-center">
               {venue.reviews.source}
             </a>
           )}
@@ -325,7 +332,7 @@ export default function VenueDetails({
         <OfficialLinks venue={venue}/>
         <button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("map-explora-compare",{detail:venue.id}))} className="min-h-12 px-3 text-base font-semibold text-[#14532d] rounded-md focus-visible:outline-2">{t("Compare this place", "Bandingkan tempat ini")}</button>
       </div>
-      <details className="border-b border-[#e7e0d4] pb-3"><summary className="min-h-11 cursor-pointer text-sm text-[#6d675f] flex items-center justify-between">{t("Address and travel details", "Alamat dan info perjalanan")}<ChevronDown className="w-4 h-4"/></summary><p className="text-sm leading-6">{publicLocation(venue).address}</p></details>
+      <details className="border-b border-[#e7e0d4] pb-3"><summary className="min-h-12 cursor-pointer text-sm text-[#6d675f] flex items-center justify-between">{t("Address and travel details", "Alamat dan info perjalanan")}<ChevronDown className="w-4 h-4"/></summary><p className="text-sm leading-6">{publicLocation(venue).address}</p></details>
 
       {/* One travel-note panel retains every location disclaimer without repeated alerts. */}
       {(publicLocation(venue).notice || venue.caution) && <section className="py-2 flex flex-col gap-2 text-[0.9375rem] text-[#6d675f]">
@@ -357,10 +364,11 @@ export default function VenueDetails({
           {venue.priceListings.map((pl) => (
             <div key={`${pl.label}-${pl.sourceUrl}`} className="flex flex-col gap-0.5">
               <span className="text-[1rem] text-[#221d18]">
-                <span className="font-bold">{formatIdr(pl.amountIdr)}{pl.amountIdrMax ? `\u2013${formatIdr(pl.amountIdrMax).replace(/^Rp\s*/, "")}` : ""}</span> {pl.unit}
-                {pl.listPriceIdr ? (
-                  <span className="text-[#6d675f]"> ({t("list price", "harga normal")} <s>{formatIdr(pl.listPriceIdr)}</s>)</span>
-                ) : null}
+                {/* Locked format (5 Dec 2026): promo prices carry the list price crossed out and a "promo" tag. */}
+                {pl.listPriceIdr ? <s className="text-[#6d675f] font-normal text-[0.875rem] mr-1.5">{formatIdr(pl.listPriceIdr)}</s> : null}
+                <span className="font-bold">{formatIdr(pl.amountIdr)}{pl.amountIdrMax ? `\u2013${formatIdr(pl.amountIdrMax).replace(/^Rp\s*/, "")}` : ""}</span>
+                {pl.listPriceIdr ? <span className="promo-tag">{t("promo", "promo")}</span> : null}
+                {` ${pl.unit}`}
               </span>
               <span className="text-[0.9375rem] text-[#4a443c]">{pl.label}{pl.sourceKind === "official" ? "" : t(" (partner listing)", " (daftar mitra)")}</span>
               {pl.note && pl.note.split("; ").slice(0, 2).map((row, ri) => (
@@ -369,7 +377,7 @@ export default function VenueDetails({
               {pl.schedule && <span className="text-[0.9375rem] text-[#4a443c]">{pl.schedule}</span>}
               <span className="text-[0.875rem] text-[#6d675f]">
                 {t("From", "Dari")}{" "}
-                <a href={pl.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] font-semibold">
+                <a href={pl.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#1a7a4a] font-semibold inline-flex items-center min-h-12 -my-3">
                   {pl.source}
                 </a>
                 {t(", read ", ", dibaca ")}{fmtDate(pl.checkedAt)}
@@ -387,7 +395,7 @@ export default function VenueDetails({
         <div className="flex items-center gap-1.5 text-[1rem] text-[#4a443c]">
           <Phone aria-hidden="true" className="w-4 h-4 text-[#6d675f] shrink-0" />
           {phoneHref(venue.phone) ? (
-            <a href={phoneHref(venue.phone)!} className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold" aria-label={`${t("Call", "Telepon")} ${venue.chain || venue.branchName}: ${venue.phone}`}>
+            <a href={phoneHref(venue.phone)!} className="inline-flex items-center min-h-12 underline text-[#1a7a4a] font-semibold" aria-label={`${t("Call", "Telepon")} ${venue.chain || venue.branchName}: ${venue.phone}`}>
               {venue.phone}
             </a>
           ) : <span>{venue.phone}</span>}
@@ -399,7 +407,7 @@ export default function VenueDetails({
           {hoursLabel(venue.openingHours.kind, hoursLang, venue.openingHours.source)}: {hoursLang === "id" ? hoursTextId(venue.openingHours.text) : venue.openingHours.text}
           <span className="block text-[0.875rem] text-[#6d675f]">
             {hoursLang === "id" ? "Dari" : "From"}{" "}
-            <a href={venue.openingHours.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 underline text-[#1a7a4a] font-semibold">{venue.openingHours.source === "google-maps" ? "Google Maps" : hoursLang === "id" ? "situs resmi" : "official site"}</a>
+            <a href={venue.openingHours.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-12 underline text-[#1a7a4a] font-semibold">{venue.openingHours.source === "google-maps" ? "Google Maps" : hoursLang === "id" ? "situs resmi" : "official site"}</a>
             {hoursLang === "id" ? ", dibaca " : ", read "}{fmtDate(venue.openingHours.checkedAt)}. {hoursCaption(venue.openingHours.source, hoursLang)}
           </span>
         </p>
@@ -410,7 +418,7 @@ export default function VenueDetails({
         <button
           type="button"
           onClick={() => setWhyOpen((v) => !v)}
-          className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-11 py-2 transition-colors"
+          className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-12 py-2 transition-colors"
         >
           <ChevronDown className={`w-4 h-4 transition-transform ${whyOpen ? "rotate-180" : ""}`} />
           <span>{t("Why we list this place", "Kenapa tempat ini ada di daftar")}</span>
@@ -421,7 +429,7 @@ export default function VenueDetails({
             {!isDeadSourceUrl(venue.sourceUrl) && (
               <span className="text-[#6d675f]">
                 {t("Source", "Sumber")}: {venue.sourceUrl} -{" "}
-                {venue.lastCheckedAt ? `${t("checked", "dicek")} ${venue.lastCheckedAt}` : t("not yet verified", "belum diverifikasi")}
+                {venue.lastCheckedAt ? `${t("checked", "dicek")} ${fmtDate(venue.lastCheckedAt)}` : t("not yet verified", "belum diverifikasi")}
               </span>
             )}
           </div>
@@ -433,7 +441,7 @@ export default function VenueDetails({
         <button
           type="button"
           onClick={() => { setReportOpen((v) => !v); setReportSaved(false); }}
-          className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-11 py-2 transition-colors"
+          className="flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#6d675f] hover:text-[#221d18] min-h-12 py-2 transition-colors"
         >
           <Flag className="w-4 h-4" />
           <span>{t("Report a problem with this place", "Laporkan masalah di tempat ini")}</span>
