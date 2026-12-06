@@ -18,7 +18,7 @@ function langOf(tb: NonNullable<Venue['trialBooking']>, lang: Lang): string { re
 function trialFacts(v: Venue, lang: Lang): {text: string; date: string | null}[] {
   const facts: {text: string; date: string | null}[] = [];
   if (v.trialBooking) facts.push({text: langOf(v.trialBooking, lang), date: v.trialBooking.checkedAt});
-  if (v.cardNote && /trial/i.test(v.cardNote)) facts.push({text: v.cardNote, date: v.lastCheckedAt});
+  if (v.cardNote && (v.trialBooking || /trial/i.test(v.cardNote))) facts.push({text: v.cardNote, date: v.lastCheckedAt});
   for (const p of v.priceListings ?? [])
     if (/trial/i.test(p.label))
       facts.push({text: `${p.label}: Rp${idr.format(p.amountIdr)} ${p.unit} (${p.source})`, date: p.checkedAt});
