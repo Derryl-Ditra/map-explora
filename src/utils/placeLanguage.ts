@@ -442,7 +442,7 @@ const translations: Record<string,string> = {
  "per registration bundle": "per paket pendaftaran",
 };
 export function placeText(text: string | undefined,lang: 'en'|'id',fallback=''): string {
- if(!text)return '';return lang==='en'?text:(translations[text] ?? fallback);
+ if(!text)return '';const out=lang==='en'?text:(translations[text] ?? fallback);return out.replace(/Rp (?=\d)/g,'Rp\u00A0');
 }
 // 2026-11-26 (owner decision on PR #128, option 2): regency records whose short
 // area label matches the regency name display under that short label, so
