@@ -14,7 +14,7 @@ export function trialFacts(v: Venue, lang: Lang): TrialFact[] {
   if (v.trialBooking)
     facts.push({ text: lang === "id" && v.trialBooking.textId ? v.trialBooking.textId : v.trialBooking.text, date: v.trialBooking.checkedAt ?? null, sourceUrl: v.trialBooking.sourceUrl });
   if (v.cardNote && (v.trialBooking || /trial/i.test(v.cardNote)))
-    facts.push({ text: v.cardNote, date: v.lastCheckedAt ?? null });
+    facts.push({ text: v.cardNote, date: v.lastCheckedAt ?? null, sourceUrl: v.cardNoteSource });
   for (const p of v.priceListings ?? [])
     if (/trial/i.test(p.label))
       facts.push({ text: `${p.label}: Rp${idr.format(p.amountIdr)} ${p.unit} (${p.source})`, date: p.checkedAt ?? null, sourceUrl: p.sourceUrl });
