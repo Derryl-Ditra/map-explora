@@ -13,3 +13,8 @@
 .compare-page{font-family:inherit}
 
 .compare-overlay:focus{outline:none}
+
+.compare-page .app-lang button{min-height:48px;min-width:48px;padding:0 14px;border:0;border-radius:0;background:transparent;color:#4a443c;font-weight:700;font-size:1rem}
+.compare-page .app-lang button.app-lang-on{background:#1a7a4a;color:#fff}
+@media(max-width:767px){.compare-page{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(min-width:768px){.compare-overlay .app-bottom{display:none}}
