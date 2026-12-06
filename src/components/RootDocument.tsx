@@ -7,7 +7,7 @@ import "@/app/globals.css";
 const base = process.env.NODE_ENV === "production" ? "/map-explora" : "";
 
 export const viewport: Viewport = {
-  themeColor: "#14B8A6",
+  themeColor: "#1a7a4a",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
