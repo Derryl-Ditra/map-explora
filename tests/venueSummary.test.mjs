@@ -26,7 +26,7 @@ test('card ages decide from the best available tier, always with confirm-by-phon
  assert.equal(cardAgeSummary({programs:[{...venue.programs[0],note:'ambiguous age boundary'}]}),'Ages from provider listing: 6-18 mo. Confirm by phone first.');
  assert.equal(cardAgeSummary({programs:[{...venue.programs[0],offering:'unknown'}]}),'Ages not published. Confirm by phone first.');
 });
-test('card rating includes source and sample count, not fabricated missing values',()=>{
+test('card rating shows star, number and sample count, not fabricated missing values',()=>{
  assert.equal(cardRatingSummary(venue),'★ 4.8 (123)');
  assert.equal(cardRatingSummary({}),'Not recorded yet');
  assert.equal(cardRatingSummary({reviews:{rating:null,reviewCount:0,source:'Google Maps'}}),'Not recorded yet');
