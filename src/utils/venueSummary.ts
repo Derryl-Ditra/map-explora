@@ -26,10 +26,10 @@ export function cardAgeSummary(venue: Venue, lang: 'en' | 'id' = 'en'): string {
 
 export function cardRatingSummary(venue: Venue, lang: 'en' | 'id' = 'en'): string {
   const review = venue.reviews;
-  if (!review || review.rating === null || !Number.isFinite(review.rating)) return lang === 'id' ? 'Nilai belum tersedia' : 'Rating not available';
+  // Locked format (5 Dec 2026): star, number, count; unknown reads "Not recorded yet".
+  if (!review || review.rating === null || !Number.isFinite(review.rating)) return lang === 'id' ? 'Belum tercatat' : 'Not recorded yet';
   const count = review.reviewCount;
-  const unit = lang === 'id' ? 'ulasan' : (count === 1 ? 'review' : 'reviews');
-  return `${review.source}: ${review.rating.toFixed(1)}/5${count !== null ? ` (${count} ${unit})` : ''}`;
+  return `★ ${review.rating.toFixed(1)}${count !== null ? ` (${count})` : ''}${count !== null && count < 10 ? (lang === 'id' ? ' · sedikit penilaian' : ' · few ratings') : ''}`;
 }
 
 export function phoneHref(phone?: string): string | null {
