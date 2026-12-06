@@ -14,10 +14,11 @@ const idr = new Intl.NumberFormat('id-ID');
 // trial. Trial terms are never inferred from anything else (2026-11-30,
 // owner pick 3 from the 29 Nov brief: MacBase-style deals page, applied as
 // a free-trials guide).
-function trialFacts(v: Venue): {text: string; date: string | null}[] {
+function langOf(tb: NonNullable<Venue['trialBooking']>, lang: Lang): string { return lang === 'id' && tb.textId ? tb.textId : tb.text; }
+function trialFacts(v: Venue, lang: Lang): {text: string; date: string | null}[] {
   const facts: {text: string; date: string | null}[] = [];
-  if (v.trialBooking) facts.push({text: v.trialBooking.text, date: v.trialBooking.checkedAt});
-  else if (v.cardNote && /trial/i.test(v.cardNote)) facts.push({text: v.cardNote, date: v.lastCheckedAt});
+  if (v.trialBooking) facts.push({text: langOf(v.trialBooking, lang), date: v.trialBooking.checkedAt});
+  if (v.cardNote && /trial/i.test(v.cardNote)) facts.push({text: v.cardNote, date: v.lastCheckedAt});
   for (const p of v.priceListings ?? [])
     if (/trial/i.test(p.label))
       facts.push({text: `${p.label}: Rp${idr.format(p.amountIdr)} ${p.unit} (${p.source})`, date: p.checkedAt});
@@ -27,7 +28,7 @@ function trialFacts(v: Venue): {text: string; date: string | null}[] {
 export default function FreeTrials({lang}: {lang: Lang}) {
   const t = (en: string, id: string) => (lang === 'id' ? id : en);
   const visible = placePageInventory(VENUES);
-  const withTrials = visible.filter((v) => trialFacts(v).length > 0);
+  const withTrials = visible.filter((v) => trialFacts(v, lang).length > 0);
   const brands = new Map<string, Venue[]>();
   for (const v of withTrials) {
     const key = v.chain || v.branchName;
@@ -57,7 +58,7 @@ export default function FreeTrials({lang}: {lang: Lang}) {
       {sections.map(([brand, list]) => {
         const facts: {text: string; date: string | null}[] = [];
         for (const v of list)
-          for (const f of trialFacts(v))
+          for (const f of trialFacts(v, lang))
             if (!facts.some((x) => x.text === f.text)) facts.push(f);
         const cities = [...new Set(list.map((v) => displayCity(v.city)))].sort(
           (x, y) =>
