@@ -54,11 +54,11 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
         </div>
         <div className={`glance-tile glance-wide${venue.trialBooking ? "" : " glance-empty"}`}>
           <span className="glance-k">{t("Trial and booking", "Coba gratis dan daftar")}</span>
-          <span className="glance-v">{venue.trialBooking ? venue.trialBooking.text : t("Not recorded yet", "Belum tercatat")}</span>
+          <span className="glance-v">{venue.trialBooking ? (lang === "id" && venue.trialBooking.textId ? venue.trialBooking.textId : venue.trialBooking.text) : t("Not recorded yet", "Belum tercatat")}</span>
           {venue.trialBooking && (
             <span className="glance-n">
-              <a href={venue.trialBooking.sourceUrl} target="_blank" rel="noopener noreferrer">{hostOf(venue.trialBooking.sourceUrl)}</a>
-              {t(", read ", ", dibaca ")}{fmtDate(venue.trialBooking.checkedAt, lang)}
+              <a href={venue.trialBooking.sourceUrl}>{hostOf(venue.trialBooking.sourceUrl)}</a>
+              {` · ${t("dibaca", "read")} ${fmtDate(venue.trialBooking.checkedAt, lang)}`}
             </span>
           )}
         </div>
