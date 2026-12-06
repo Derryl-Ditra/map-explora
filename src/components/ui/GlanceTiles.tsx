@@ -31,14 +31,15 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
   const ageKnown = decided.confidence !== "general";
   const ageVerified = decided.confidence === "verified";
   // "Price from" is the cheapest tuition or session price; one-off signup
-  // charges (registration, enrollment, joining, admin) and play tickets or
-  // pool admission never set the floor (review 2026-12-06, r3 and r4).
-  const NON_TUITION = /registr|enrol|join|admin|ticket|admission|public[- ]play|day pass|drop-in/i;
+  // charges (registration, enrollment, joining, admin), play tickets, pool
+  // admission, entry fees, playground passes and trial packages never set the
+  // floor (review 2026-12-06, r3-r5).
+  const NON_TUITION = /registr|enrol|join|admin|ticket|admission|public[- ]play|day pass|drop-in|trial|entry|playground/i;
   const prices = (venue.priceListings ?? []).filter((p) => !NON_TUITION.test(`${p.unit} ${p.label}`));
   const cheapest = prices.length ? prices.reduce((a, b) => (b.amountIdr < a.amountIdr ? b : a)) : null;
   const trial = trialFacts(venue, lang)[0] ?? null;
   const ageSrcs = [...(venue.branchAge ? [venue.branchAge] : []), ...venue.programs.filter((p) => p.offering !== "not-offered").map((p) => p.age)]
-    .filter((a) => a.providerAgeUrl && !isDeadSourceUrl(a.providerAgeUrl));
+    .filter((a) => a.providerAgeUrl);
   const ageSource = ageSrcs[0]?.providerAgeUrl ?? null;
   const ageDate = ageSrcs.map((a) => a.sourceCheckedAt).filter((d): d is string => !!d).sort().at(-1) ?? null;
   return (
@@ -51,7 +52,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           {ageKnown && (
             <span className={`glance-n${ageVerified ? " glance-ok" : ""}`}>
               {ageVerified ? (<><ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />{t("confirmed here", "terkonfirmasi di sini")}</>) : t("not confirmed for this branch", "belum dikonfirmasi untuk cabang ini")}
-              {ageSource && <>{" · "}<a href={ageSource}>{hostOf(ageSource)}</a></>}
+              {ageSource && <>{" · "}{isDeadSourceUrl(ageSource) ? hostOf(ageSource) : <a href={ageSource}>{hostOf(ageSource)}</a>}</>}
               {ageDate && <>{" · "}{t("read", "dibaca")} {fmtDate(ageDate, lang)}</>}
             </span>
           )}
@@ -62,7 +63,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           {cheapest && (
             <span className="glance-n">
               {placeText(cheapest.unit, lang, cheapest.unit)}{cheapest.listPriceIdr ? ` · ${t("promo", "promo")}` : ""}
-              {cheapest.sourceUrl && !isDeadSourceUrl(cheapest.sourceUrl) && <>{" · "}<a href={cheapest.sourceUrl}>{hostOf(cheapest.sourceUrl)}</a></>}
+              {cheapest.sourceUrl && (isDeadSourceUrl(cheapest.sourceUrl) ? <>{" · "}{hostOf(cheapest.sourceUrl)}</> : <>{" · "}<a href={cheapest.sourceUrl}>{hostOf(cheapest.sourceUrl)}</a></>)}
               {cheapest.checkedAt && <>{" · "}{t("read", "dibaca")} {fmtDate(cheapest.checkedAt, lang)}</>}
             </span>
           )}
