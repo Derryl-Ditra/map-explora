@@ -1,8 +1,9 @@
 // 2026-12-06 trial/booking structured field, first population (owner-approved field, 2026-12-06).
 // Rockstar Academy: the official free-trial request page lists every branch (re-read
-// 2026-11-24 together with the Rules & Policies page: 11-week terms, register before
-// class, no same-day signup). Migrated from the per-branch cardNote added in enrich1124;
-// the cardNote stays until the components PR renders this field, so nothing visible is lost.
+// 2026-12-06). The field text states only what that page shows. The "11-week terms;
+// register before class, no same-day signup" sentence comes from the separate Rules &
+// Policies page (read 2026-11-24) and stays on the per-branch cardNote from enrich1124
+// until the components PR renders this field, so nothing visible is lost.
 import type { Venue } from "../types/venue";
 
 const IDS = [
@@ -33,9 +34,9 @@ export default function enrich1206(venues: Venue[]) {
     const v = venues.find((x) => x.id === id);
     if (v)
       v.trialBooking = {
-        text: "Free trial bookable on the official site. 11-week terms; register before class, no same-day signup.",
+        text: "Free trial bookable on the official site.",
         sourceUrl: "https://www.rockstaracademy.com/freetrial",
-        checkedAt: "2026-11-24",
+        checkedAt: "2026-12-06",
       };
   }
 }
