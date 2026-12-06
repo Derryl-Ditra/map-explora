@@ -7,7 +7,7 @@ import { ShieldCheck } from "lucide-react";
 type Lang = "en" | "id";
 
 function formatIdr(n: number): string {
-  return `Rp ${n.toLocaleString("id-ID")}`;
+  return `Rp\u00A0${n.toLocaleString("id-ID")}`;
 }
 
 function hostOf(url: string): string {
