@@ -17,3 +17,5 @@
 .place-page.has-app-bottom,.guides.has-app-bottom{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(min-width:768px){.app-bar-links{display:flex}.app-bottom{display:none}.place-page.has-app-bottom{padding-bottom:56px}.guides.has-app-bottom{padding-bottom:1.25rem}.app-back{display:none}}
 @media(max-width:359px){.app-bottom{padding-left:12px;padding-right:12px;gap:6px}.app-bottom a,.app-bottom button{padding:0 10px;gap:4px}}
+/* Dec 5 mock: on mobile the bottom bar carries Directions and Call, so the page header and footer do not repeat them. */
+@media(max-width:767px){.place-page.has-app-bottom .place-header .place-primary,.place-page.has-app-bottom .place-header a[href^="tel:"],.place-page.has-app-bottom .place-footer{display:none}}
