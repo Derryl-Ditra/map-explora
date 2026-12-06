@@ -27,10 +27,11 @@ test('card ages decide from the best available tier, always with confirm-by-phon
  assert.equal(cardAgeSummary({programs:[{...venue.programs[0],offering:'unknown'}]}),'Ages not published. Confirm by phone first.');
 });
 test('card rating includes source and sample count, not fabricated missing values',()=>{
- assert.equal(cardRatingSummary(venue),'Google Maps: 4.8/5 (123 reviews)');
- assert.equal(cardRatingSummary({}),'Rating not available');
- assert.equal(cardRatingSummary({reviews:{rating:null,reviewCount:0,source:'Google Maps'}}),'Rating not available');
- assert.equal(cardRatingSummary({reviews:{rating:4,reviewCount:null,source:'Google Maps'}}),'Google Maps: 4.0/5');
+ assert.equal(cardRatingSummary(venue),'★ 4.8 (123)');
+ assert.equal(cardRatingSummary({}),'Not recorded yet');
+ assert.equal(cardRatingSummary({reviews:{rating:null,reviewCount:0,source:'Google Maps'}}),'Not recorded yet');
+ assert.equal(cardRatingSummary({reviews:{rating:4,reviewCount:null,source:'Google Maps'}}),'★ 4.0');
+ assert.equal(cardRatingSummary({reviews:{rating:5,reviewCount:3,source:'Google Maps'}}),'★ 5.0 (3) · few ratings');
 });
 test('phone links preserve digits and international prefix, reject non-number data',()=>{
  assert.equal(phoneHref('+62 21 39724242'),'tel:+622139724242');
