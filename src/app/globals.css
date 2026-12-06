@@ -170,7 +170,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Design language v5 components (decided 5 Dec 2026): answer-first tiles and
    the promo tag. Tile label/note use the caption step; the value size follows
    the approved mock (17/22, 15px for the empty state). */
-.glance-block { display: flex; flex-direction: column; gap: var(--s3); }
+.glance-block { display: flex; flex-direction: column; gap: var(--s3); margin: 20px 0 28px; }
 .glance-eyebrow { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
 .glance { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); }
 .glance-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--s3); display: flex; flex-direction: column; }
@@ -179,6 +179,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .glance-v { font-size: 17px; line-height: 22px; font-weight: 800; margin-top: var(--s1); }
 .glance-empty .glance-v { color: var(--ink-3); font-weight: 600; font-size: 15px; }
 .glance-n { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--ink-3); margin-top: 2px; }
+.glance-n a { display: inline-flex; align-items: center; min-height: 48px; margin: -14px 0; }
 .glance-ok { color: var(--brand); font-weight: 700; }
 .glance-n a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .promo-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-s); background: var(--caution-bg); border: 1px solid var(--caution-line); color: var(--caution-ink); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 700; vertical-align: 1px; }
