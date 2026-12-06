@@ -11,6 +11,7 @@ import {publicLocation} from '@/utils/publicLocation';
 import {publicCaution,publicProgramNote,placeText,displayCity} from '@/utils/placeLanguage';
 import {isVerifiedAgeClaim,verifiedPrograms} from '@/utils/ageMatch';
 import RecordedFees from './RecordedFees';
+import {trialFacts} from '@/utils/trialFacts';
 import ReviewSnapshot from './ReviewSnapshot';
 import './compare-places.css';
 const hostOfUrl=(url:string)=>{try{return new URL(url).hostname.replace(/^www\./,'');}catch{return url;}};
@@ -77,7 +78,7 @@ export default function ComparePlaces({venues,lang:initialLang,onBack,initialFix
  const rows=[
   {key:'ages',title:t('Classes and ages','Kelas dan usia'),summary:ageSummary,details:ageDetails,label:t('Age details','Rincian usia')},
   {key:'fees',title:t('Recorded fees','Biaya yang tercatat'),summary:feeSummary,details:(v:Venue)=><RecordedFees prices={v.priceListings} lang={lang}/>,label:t('Fee details','Rincian biaya')},
- {key:'trial',title:t('Trial and booking','Coba gratis dan daftar'),summary:(v:Venue)=>(v.trialBooking?<><p>{lang==='id'&&v.trialBooking.textId?v.trialBooking.textId:v.trialBooking.text}</p><small><a href={v.trialBooking.sourceUrl}>{hostOfUrl(v.trialBooking.sourceUrl)}</a> · {t('Read','Dibaca')} {fmtDate(v.trialBooking.checkedAt,lang)}</small></>:<p>{t('Not recorded yet','Belum tercatat')}</p>),details:(v:Venue)=>(v.trialBooking?<><p>{lang==='id'&&v.trialBooking.textId?v.trialBooking.textId:v.trialBooking.text}</p><a href={v.trialBooking.sourceUrl}>{hostOfUrl(v.trialBooking.sourceUrl)}</a><small>{t('Read','Dibaca')} {fmtDate(v.trialBooking.checkedAt,lang)}</small></>:<p>{t('Not recorded yet','Belum tercatat')}</p>),label:t('Trial and booking','Coba gratis dan daftar')},
+ {key:'trial',title:t('Trial and booking','Coba gratis dan daftar'),summary:(v:Venue)=>{const fs=trialFacts(v,lang);const f=fs[0];return f?<><p>{f.text}</p><small>{f.sourceUrl&&<a href={f.sourceUrl}>{hostOfUrl(f.sourceUrl)}</a>}{f.sourceUrl?' · ':''}{t('Read','Dibaca')} {f.date?fmtDate(f.date,lang):t('not dated','tanpa tanggal')}</small></>:<p>{t('Not recorded yet','Belum tercatat')}</p>;},details:(v:Venue)=>{const fs=trialFacts(v,lang);return fs.length?<>{fs.map((f,i)=><div key={i}><p>{f.text}</p>{f.sourceUrl&&<a href={f.sourceUrl}>{hostOfUrl(f.sourceUrl)}</a>}<small>{t('Read','Dibaca')} {f.date?fmtDate(f.date,lang):t('not dated','tanpa tanggal')}</small></div>)}</>:<p>{t('Not recorded yet','Belum tercatat')}</p>;},label:t('Trial and booking','Coba gratis dan daftar')},
   {key:'reviews',title:t('Online reviews','Ulasan daring'),summary:reviewSummary,details:(v:Venue)=><ReviewSnapshot venue={v} lang={lang}/>,label:t('Review details','Rincian ulasan')},
  ];
  return <div className="compare-overlay" tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('Compare places','Bandingkan tempat')} onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(picker!==null&&ready)restore();else back();}if(e.key==='Tab'){const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,summary')).filter(el=>el.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}}}>
