@@ -58,7 +58,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           {venue.trialBooking && (
             <span className="glance-n">
               <a href={venue.trialBooking.sourceUrl}>{hostOf(venue.trialBooking.sourceUrl)}</a>
-              {` · ${t("dibaca", "read")} ${fmtDate(venue.trialBooking.checkedAt, lang)}`}
+              {` · ${t("read", "dibaca")} ${fmtDate(venue.trialBooking.checkedAt, lang)}`}
             </span>
           )}
         </div>
