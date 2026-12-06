@@ -259,6 +259,9 @@ export default function VenueDetails({
                 {venue.reviews.reviewCount !== null && (
                   <span className="text-[#6d675f] font-medium">{` (${venue.reviews.reviewCount})`}</span>
                 )}
+                {venue.reviews.reviewCount !== null && venue.reviews.reviewCount < 10 && (
+                  <span className="text-[#6d675f] font-medium">{t(" · few ratings", " · sedikit penilaian")}</span>
+                )}
               </span>
             ) : (
               <span className="text-[0.875rem] font-medium text-[#6d675f]">{t("Not recorded yet", "Belum tercatat")}</span>
