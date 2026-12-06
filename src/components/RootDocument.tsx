@@ -1,6 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Analytics from "./Analytics";
 import "@/app/globals.css";
+
+// Design language decision (5 Dec 2026): load Plus Jakarta Sans for real.
+// Weights per the type scale in globals.css.
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 // Static export is served under /map-explora in production, so root-relative
 // asset paths must carry the base path explicitly.
@@ -60,7 +70,7 @@ export default function RootDocument({
   children: React.ReactNode; language: "en" | "id";
 }>) {
   return (
-    <html lang={language} className="h-full antialiased" suppressHydrationWarning>
+    <html lang={language} className={`h-full antialiased ${plusJakarta.variable}`} suppressHydrationWarning>
       {/* Shared document markup is rendered only by language root layouts. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>

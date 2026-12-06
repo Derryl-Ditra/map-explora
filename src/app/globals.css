@@ -7,12 +7,55 @@
   --color-primary: #1a7a4a;
   --color-border: #e7e0d4;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
   --background: #f6f2ec;
   --foreground: #221d18;
+
+  /* Map Explora design tokens (design language v5, decided 5 Dec 2026).
+     Variables only here; component adoption lands with the components PR. */
+  --bg: #f6f2ec;
+  --surface: #ffffff;
+  --sunken: #efe9de;
+  --line: #e7e0d4;
+  --line-2: #d8d0c2;
+  --ink: #221d18;
+  --ink-2: #4a443c;
+  --ink-3: #6d675f;
+  --brand: #1a7a4a;
+  --brand-press: #176b42;
+  --brand-ink: #14532d;
+  --brand-tint: #e3f2e8;
+  --caution-bg: #fff8e8;
+  --caution-line: #ead9ae;
+  --caution-ink: #665026;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 20px;
+  --r-pill: 999px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --fs-12: 0.75rem;
+  --lh-12: 1rem;
+  --fs-14: 0.875rem;
+  --lh-14: 1.25rem;
+  --fs-16: 1rem;
+  --lh-16: 1.5rem;
+  --fs-18: 1.125rem;
+  --lh-18: 1.5rem;
+  --fs-22: 1.375rem;
+  --lh-22: 1.75rem;
+  --fs-28: 1.75rem;
+  --lh-28: 2.125rem;
+  --e1: 0 1px 4px rgba(34, 29, 24, 0.18);
+  --e2: 0 -4px 24px rgba(34, 29, 24, 0.14);
 }
 
 html, body {
