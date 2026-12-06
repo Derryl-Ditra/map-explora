@@ -45,7 +45,7 @@ const STRINGS = {
   list: ["List", "Daftar"],
   place: ["place", "tempat"],
   places: ["places", "tempat"],
-  underFive: ["Under 5", "Di bawah 5 th"],
+  underFive: ["Under 5", "Di bawah 5 tahun"],
   locatingSr: ["Finding your location...", "Mencari lokasimu..."],
   locationAvail: ["Location available", "Lokasi tersedia"],
   anyAge: ["Any age", "Semua usia"],
