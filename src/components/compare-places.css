@@ -13,3 +13,12 @@
 .compare-page{font-family:inherit}
 
 .compare-overlay:focus{outline:none}
+
+.compare-page .app-lang button{min-height:48px;min-width:48px;padding:0 14px;border:0;border-radius:0;background:transparent;color:#4a443c;font-weight:700;font-size:1rem}
+.compare-page .app-lang button.app-lang-on{background:#1a7a4a;color:#fff}
+@media(max-width:767px){.compare-page{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(min-width:768px){.compare-overlay .app-bottom{display:none}}
+
+.compare-nav .app-bar-logo{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;margin-right:auto}
+.compare-nav .app-bar-links button,.compare-nav .app-bar-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font:inherit;font-weight:600;color:#14532d;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
+@media(max-width:359px){.compare-nav .app-bar-logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.compare-nav .app-bar-logo{margin:0 auto;min-width:48px;justify-content:center}}
