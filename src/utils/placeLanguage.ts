@@ -442,7 +442,8 @@ const translations: Record<string,string> = {
  "per registration bundle": "per paket pendaftaran",
  "Baby Sensory class, limited promo": "Kelas Baby Sensory, promo terbatas",
  "Multi Sports class, limited promo": "Kelas Multi Sports, promo terbatas",
- "Limited promo, page shows the promo quota as taken": "Promo terbatas, halaman menampilkan kuota promo sudah diambil",
+ "Dance class, limited promo": "Kelas Dance, promo terbatas",
+ "Limited promo, page shows 91% of the promo quota taken": "Promo terbatas, halaman menampilkan 91% kuota promo sudah diambil",
  "Branch is listed on the official class page": "Cabang tercantum di halaman kelas resmi",
 };
 export function placeText(text: string | undefined,lang: 'en'|'id',fallback=''): string {
