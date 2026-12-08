@@ -440,6 +440,10 @@ const translations: Record<string,string> = {
  "per entry": "per tiket masuk",
  "per registration": "per pendaftaran",
  "per registration bundle": "per paket pendaftaran",
+ "Baby Sensory class, limited promo": "Kelas Baby Sensory, promo terbatas",
+ "Multi Sports class, limited promo": "Kelas Multi Sports, promo terbatas",
+ "Limited promo, no end date stated": "Promo terbatas, tanpa tanggal berakhir",
+ "Branch is listed on the official class page": "Cabang tercantum di halaman kelas resmi",
 };
 export function placeText(text: string | undefined,lang: 'en'|'id',fallback=''): string {
  if(!text)return '';const out=lang==='en'?text:(translations[text] ?? fallback);return out.replace(/Rp (?=\d)/g,'Rp\u00A0').replace(/(?<=\d),(?=\d)/g,',\u2060').replace(/(?<=\d)\.(?=\d)/g,'.\u2060');
