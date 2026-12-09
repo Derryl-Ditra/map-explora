@@ -33,24 +33,23 @@ test('Dec10 English 1 centre pages: trial line and Small Stars band per branch',
 
 test('Dec10 Small Stars ages are branch-level only where the centre page states them',()=>{
  const branch=eng1.filter(x=>verifiedPrograms(x).length>0);
- assert.equal(branch.length,31); // Kota Harapan Indah's page gives the trial answer but no program list
+ assert.equal(branch.length,32); // every centre page carries the program FAQ, Kota Harapan Indah included
  for(const x of branch){
   const p=verifiedPrograms(x).find(q=>q.name==='Small Stars');
   assert.ok(p,`${x.id} Small Stars verified`);
   assert.equal(p.age.level,'branch');
   assert.equal(p.age.verification,'provider-confirmed');
   assert.equal(p.age.minMonths,36);
-  assert.equal(p.age.maxMonths,60); // centre page: Small Stars 3-5 tahun
+  assert.equal(p.age.maxMonths,71); // conflicting ages on the page (card 3-6, FAQ 3-5): safe union 36-71
   assert.equal(p.age.sourceCheckedAt,'2026-12-10');
   assert.match(p.age.providerAgeUrl,/^https:\/\/english1\.co\.id\/school\//);
   assert.equal(p.age.bestAvailable,undefined); // brand fallback no longer applies
   assert.equal(p.note,undefined); // the old "branch has not published its own ages" note is gone
  }
  const hi=v('english-1-harapan-indah');
- assert.equal(verifiedPrograms(hi).length,0);
- const ss=hi.programs.find(q=>q.name==='Small Stars');
- assert.equal(ss.age.level,'brand');
- assert.equal(ss.age.maxMonths,71);
+ const hss=verifiedPrograms(hi).find(q=>q.name==='Small Stars');
+ assert.ok(hss,'Kota Harapan Indah is branch-level like the others');
+ assert.equal(hss.age.maxMonths,71);
 });
 
 test('Dec10 leaves other chains untouched',()=>{
