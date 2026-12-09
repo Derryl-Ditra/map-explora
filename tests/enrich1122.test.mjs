@@ -69,7 +69,8 @@ test('Kiddiegym Bogor replaces the vague 6-48 lump with named official classes',
 test('brand-level general data fills no-age branches and never confirms a match', () => {
   const chains = {
     'I Can Read': ['I Can Read Discovery', 30, 83],
-    'English 1': ['Small Stars', 36, 71],
+    // 2026-12-10: English 1 left this map - its centre pages state the Small Stars band per
+    // branch (enrich1210), so those rows are branch-level evidence, not brand fallback.
     Aquababies: ['Baby Swim', 0, 35],
     'Music Wonderworld': ['Music class (baby and toddler)', 6, 47],
   };
