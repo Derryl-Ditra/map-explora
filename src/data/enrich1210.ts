@@ -49,9 +49,10 @@ const PAGES: Record<string, string> = {
   "english-1-tebet": "https://english1.co.id/school/jakarta/tebet/",
 };
 
-// Centres whose page states the Small Stars band: all but Kota Harapan Indah, whose page
-// gives the trial answer but no program list.
-const NO_PROGRAM_LIST = new Set(["english-1-harapan-indah"]);
+// Age band: the centre pages disagree with themselves. The program card and the site-wide
+// footer say "Small Stars (3-6 tahun)"; the per-centre FAQ says "Small Stars (3-5 tahun)".
+// Owner's rule for conflicting ages: publish the safe union, so 36-71 months, and keep the
+// conflict visible here rather than picking one number.
 
 export default function enrich1210(venues: Venue[]) {
   for (const [id, pageUrl] of Object.entries(PAGES)) {
@@ -68,12 +69,11 @@ export default function enrich1210(venues: Venue[]) {
     // trial fact in both languages, and the prices section already says no price is published,
     // so the note is dropped rather than reworded into new public prose.
     delete v.cardNote;
-    if (NO_PROGRAM_LIST.has(id)) continue;
     const p = v.programs.find((x) => x.name === "Small Stars");
     if (!p) continue;
     p.age = {
       minMonths: 36,
-      maxMonths: 60,
+      maxMonths: 71,
       level: "branch",
       verification: "provider-confirmed",
       providerAgeUrl: pageUrl,
