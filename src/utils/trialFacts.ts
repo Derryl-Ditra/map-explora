@@ -13,7 +13,12 @@ export function trialFacts(v: Venue, lang: Lang): TrialFact[] {
   const facts: TrialFact[] = [];
   if (v.trialBooking)
     facts.push({ text: lang === "id" && v.trialBooking.textId ? v.trialBooking.textId : v.trialBooking.text, date: v.trialBooking.checkedAt ?? null, sourceUrl: v.trialBooking.sourceUrl });
-  if (v.cardNote && (v.trialBooking || /trial/i.test(v.cardNote)))
+  // PROPOSAL, 2026-12-10, needs the owner's yes before this goes anywhere near main:
+  // a card note only joins the trial block when it itself says trial. Today a card note that
+  // says nothing about trials (for example Sparks Sports' "Classes vary by branch; book via
+  // WhatsApp. No fees published.") is pulled into the trial block as soon as a structured
+  // trialBooking line exists, which reads as a second trial claim, especially on the ID page.
+  if (v.cardNote && /trial/i.test(v.cardNote))
     facts.push({ text: v.cardNote, date: v.cardNoteDate ?? v.lastCheckedAt ?? null, sourceUrl: v.cardNoteSource });
   for (const p of v.priceListings ?? [])
     if (/trial/i.test(p.label))
