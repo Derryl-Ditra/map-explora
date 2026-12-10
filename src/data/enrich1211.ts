@@ -20,8 +20,13 @@ export default function enrich1211(venues: Venue[]) {
       sourceKind: "official" as const,
       label: "Class package, 7 sessions (brand starting price)",
       amountIdr: 1700000,
-      unit: "per 7-session package",
-      note: "Brand FAQ (read 11 Dec 2026): starting package price, joining fee Rp 200.000. Per-location fees come from the admin on WhatsApp. No trial class is offered, an observation visit can be booked instead.",
+      // The upfront fee rides in the same unit string on purpose: the glance tile prints only the
+      // amount and this unit, so the fee has to sit beside the package price or the starting amount
+      // reads as the upfront total (review 2026-12-11). The wording avoids "joining"/"registration"
+      // because the tile filters non-tuition charges out of its "price from" floor; the provider's
+      // own term stays in the note and in the FAQ quote above.
+      unit: "per 7-session package, plus Rp 200.000 upfront fee",
+      note: "Brand FAQ (read 11 Dec 2026): the package price and the upfront joining fee are set at brand level. Per-location fees come from the admin on WhatsApp. No trial class is offered, an observation visit can be booked instead.",
       source: "aquatic-baby.com",
       sourceUrl: FAQ_URL,
       checkedAt: CHECKED,
