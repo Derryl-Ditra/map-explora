@@ -52,7 +52,7 @@ test('Nov20 Rockstar Grand Bekasi stays official-listed with the current-term PD
 test('Nov20 inventory counts move only on the BLS age upgrade',()=>{
  assert.equal(VENUES.length,180); // 2026-12-04: Sparks Cinere added, 179 -> 180. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
  assert.equal(VENUES.filter(isShownToUsers).length,168); // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
- assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,52);
+ assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,84); // 2026-12-10: English 1 centre pages carry the program FAQ per centre (enrich1210), 32 venues move brand -> branch; 52 -> 84.
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page.
  // 2026-11-22 round I: kiddiegym-bogor-siliwangi priced via the official school-fees page.

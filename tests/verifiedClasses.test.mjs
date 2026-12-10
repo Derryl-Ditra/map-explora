@@ -15,10 +15,10 @@ test('dataset impact stays explicit without deleting public places',()=>{
  assert.equal(shown.length,168); // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167, total 183 -> 179.
  // 2026-11-24: enrich1124 Rockstar depth batch lifts verified programs 150 -> 249 and month-59 coverage 3 -> 23 venues.
  // 2026-11-24: enrich1126 adds Kemang's Toddler/Nursery/K1-K2 classes (249 -> 252), and K1&K2 (48-71 mo) makes Kemang confirmed at 59 months (23 -> 24).
- assert.equal(shown.flatMap(verifiedPrograms).length,252);
- assert.equal(shown.filter(v=>!verifiedPrograms(v).length).length,117); // 2026-12-04: Sparks Cinere has only brand-level rows (no verified branch program); 116 -> 117. Earlier: // 2026-11-25 PR #125 audit fix: dropped 4 partner-listed venues with no verified programs; 120 -> 116.
- assert.equal(shown.filter(v=>!hasVerifiedAgeEvidence(v)).length,116); // 2026-12-04: Sparks Cinere has no verified branch evidence; 115 -> 116. Earlier: // 2026-11-25 PR #125 audit fix: dropped 4 venues without verified branch evidence; 119 -> 115.
- assert.equal(shown.filter(v=>venueConfirmedForAge(v,59)).length,24);
+ assert.equal(shown.flatMap(verifiedPrograms).length,284); // 2026-12-10: enrich1210 gives 32 English 1 branches a branch-level Small Stars claim (252 -> 284).
+ assert.equal(shown.filter(v=>!verifiedPrograms(v).length).length,85); // 2026-12-10: 32 English 1 branches gain a verified program (117 -> 85). // 2026-12-04: Sparks Cinere has only brand-level rows (no verified branch program); 116 -> 117. Earlier: // 2026-11-25 PR #125 audit fix: dropped 4 partner-listed venues with no verified programs; 120 -> 116.
+ assert.equal(shown.filter(v=>!hasVerifiedAgeEvidence(v)).length,84); // 2026-12-10: 32 English 1 branches gain branch-level age evidence (116 -> 84). // 2026-12-04: Sparks Cinere has no verified branch evidence; 115 -> 116. Earlier: // 2026-11-25 PR #125 audit fix: dropped 4 venues without verified branch evidence; 119 -> 115.
+ assert.equal(shown.filter(v=>venueConfirmedForAge(v,59)).length,56); // 2026-12-10: English 1 Small Stars 36-71 mo covers 59 (24 -> 56).
 });
 test('every confirmed place at all 60 stepper months has visible evidence covering that month',()=>{
  for(let m=0;m<60;m++)for(const v of shown){
