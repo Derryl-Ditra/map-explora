@@ -15,7 +15,13 @@ test('Dec11 Aquatic Baby: brand starting price recorded once per branch',()=>{
   const p=mine[0];
   assert.equal(p.sourceKind,'official');
   assert.equal(p.amountIdr,1700000);
-  assert.equal(p.unit,'per 7-session package');
+  assert.equal(p.unit,'per 7-session package, plus Rp 200.000 upfront fee');
+  // the fee has to sit beside the package amount, in the glance tile too, so it never reads as the
+  // upfront total (review 2026-12-11)
+  assert.match(p.unit,/Rp 200\.000/);
+  // the glance tile drops non-tuition charges from its "price from" floor, so the unit and label
+  // must not name the fee with a filtered word or the package price disappears from the tile
+  assert.doesNotMatch(`${p.unit} ${p.label}`,/registr|enrol|join|admin|ticket|admission|public[- ]play|day pass|drop-in|trial|entry|playground/i,`${v.id} price must stay eligible for the glance tile`);
   assert.equal(p.checkedAt,'2026-12-11');
   assert.match(p.label,/brand starting price/i);
   // the note must not read as this branch's exact fee
