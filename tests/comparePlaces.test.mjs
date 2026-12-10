@@ -30,7 +30,7 @@ test('coverage uses actual sourced price and rating records, not candidates',()=
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page (priced 21 -> 23).
  // 2026-11-22 round I: kiddiegym-bogor-siliwangi priced via the official school-fees page (priced 23 -> 24).
- assert.deepEqual(coverage(VENUES),{visible:168,priced:63,reviewed:161}); // 2026-12-08: Sparks Sports Academy per-branch promo prices (priced 38 -> 63). Earlier: // 2026-12-04: Sparks Cinere added without price or Maps listing (visible 167 -> 168). Earlier: // 2026-11-28: Membumi prices hidden until re-read (priced 39 -> 38). Earlier: 2026-11-25 PR #125 audit fix: dropped 4 HK venues (4 priced, 3 reviewed); visible 171 -> 167, priced 43 -> 39, reviewed 164 -> 161.
+ assert.deepEqual(coverage(VENUES),{visible:168,priced:65,reviewed:161}); // 2026-12-11: Aquatic Baby brand starting price on 2 branches (priced 63 -> 65). Earlier: 2026-12-08: Sparks Sports Academy per-branch promo prices (priced 38 -> 63). Earlier: // 2026-12-04: Sparks Cinere added without price or Maps listing (visible 167 -> 168). Earlier: // 2026-11-28: Membumi prices hidden until re-read (priced 39 -> 38). Earlier: 2026-11-25 PR #125 audit fix: dropped 4 HK venues (4 priced, 3 reviewed); visible 171 -> 167, priced 43 -> 39, reviewed 164 -> 161.
  const noPrice=visible.find(v=>!v.priceListings);assert.ok(noPrice);
  assert.equal(coverage([noPrice]).priced,0);
 });
