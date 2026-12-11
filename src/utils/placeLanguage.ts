@@ -445,6 +445,9 @@ const translations: Record<string,string> = {
  "Dance class, limited promo": "Kelas Dance, promo terbatas",
  "Limited promo, page shows 91% of the promo quota taken": "Promo terbatas, halaman menampilkan 91% kuota promo sudah diambil",
  "Branch is listed on the official class page": "Cabang tercantum di halaman kelas resmi",
+ "Class package, 7 sessions (brand starting price)": "Paket kelas, 7 sesi (harga awal tingkat brand)",
+ "per 7-session package, plus Rp 200.000 upfront fee": "per paket 7 sesi, ditambah biaya awal Rp 200.000",
+ "Brand FAQ (read 11 Dec 2026): the package price and the upfront joining fee are set at brand level. Per-location fees come from the admin on WhatsApp. No trial class is offered, an observation visit can be booked instead.": "FAQ brand (dibaca 11 Des 2026): harga paket dan biaya pendaftaran ditetapkan di tingkat brand. Biaya per lokasi ditanyakan ke admin lewat WhatsApp. Tidak ada kelas trial, sebagai gantinya bisa menjadwalkan observasi kelas.",
 };
 export function placeText(text: string | undefined,lang: 'en'|'id',fallback=''): string {
  if(!text)return '';const out=lang==='en'?text:(translations[text] ?? fallback);return out.replace(/Rp (?=\d)/g,'Rp\u00A0').replace(/(?<=\d),(?=\d)/g,',\u2060').replace(/(?<=\d)\.(?=\d)/g,'.\u2060');
