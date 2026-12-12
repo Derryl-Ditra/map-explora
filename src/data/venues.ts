@@ -9135,3 +9135,5 @@ import enrich1210 from "./enrich1210";
 enrich1210(VENUES);
 import enrich1211 from "./enrich1211";
 enrich1211(VENUES);
+import enrich1212 from "./enrich1212";
+enrich1212(VENUES);
