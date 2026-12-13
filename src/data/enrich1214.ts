@@ -49,6 +49,14 @@ export default function enrich1214(venues: Venue[]) {
       v.priceListings = kept;
     }
 
+    // The partner row's age claim is the same unverified partner data the audit failed: drop it too,
+    // so the glance tile's "confirmed here" link points at the provider's branch page rather than at
+    // a partner listing that could not be confirmed.
+    const keptPrograms = v.programs.filter((p) => p.age.providerAgeUrl !== PARTNER_URL);
+    if (keptPrograms.length !== v.programs.length) {
+      v.programs = keptPrograms;
+    }
+
     v.pendingReverification = undefined;
     v.lastCheckedAt = CHECKED;
   }
