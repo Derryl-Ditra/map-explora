@@ -77,7 +77,7 @@ export default function GlanceTiles({ venue, lang }: { venue: Venue; lang: Lang 
           )}
         </div>
         <div className={`glance-tile glance-wide${trial ? "" : " glance-empty"}`}>
-          <span className="glance-k">{t("Trial and booking", "Coba gratis dan daftar")}</span>
+          <span className="glance-k">{t("Trial and booking", "Trial dan pemesanan")}</span>
           <span className="glance-v">{trial ? trial.text : t("Not recorded yet", "Belum tercatat")}</span>
           {trial && (
             <span className="glance-n">
