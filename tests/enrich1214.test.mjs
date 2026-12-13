@@ -25,6 +25,8 @@ test('Dec14 SMARTKIDZ Kelapa Gading: provider-confirmed age, no published fee, f
  assert.equal(v.lastCheckedAt,'2026-12-14');
  assert.ok(!(v.priceListings||[]).some(x=>x.sourceUrl===PARTNER),'unconfirmed partner price row removed');
  assert.ok(!(v.priceListings||[]).some(x=>/registration|pendaftaran/i.test(x.label)),'no registration row left');
+ assert.ok(!(v.programs||[]).some(x=>x.age.providerAgeUrl===PARTNER),'unconfirmed partner age row removed so the confirmed link points at the provider');
+ assert.equal((v.programs||[]).length,1,'only the provider-confirmed program remains');
  assert.ok(vis.includes(v),'venue is visible');
 });
 
