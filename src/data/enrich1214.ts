@@ -1,0 +1,55 @@
+// 2026-12-14 SMARTKIDZ Kelapa Gading: the provider publishes no fee, and the only price row on
+// this venue came from a partner listing that the #125 audit already failed.
+//
+// What the provider's own pages say (all read 2026-12-14):
+//   - Branch page smartkidz.co.id/cabang/kelapa-gading: address matches this venue record and
+//     "Program untuk si kecil" lists one program, "Preschool 2-3 Tahun". No fee.
+//   - Program page smartkidz.co.id/program/preschool: ages 2-3 tahun. No fee.
+//   - Provider article smartkidz.co.id/artikel/cari-preschool-di-jurumudi: "Untuk jadwal, biaya,
+//     dan ketentuan pendaftaran Preschool Smartkidz ... sebaiknya tanyakan langsung kepada admin
+//     cabang", i.e. the provider directs fee questions to the branch.
+// The Happy Kamper row (Rp400.000 registration) could not be confirmed against the provider, so it
+// is removed rather than shown: no published fee is the honest record. Removing the last price row
+// also means the priced count drops by one, which the count guards record with this date.
+//
+// The venue's pendingReverification flag from the #125 audit is cleared here because the record now
+// rests on the provider's own branch page instead of partner data, and the audit's concern (partner
+// ages and prices that failed verification) is answered by dropping the unconfirmed price and
+// recording the provider-confirmed age.
+import type { Venue } from "../types/venue";
+
+const BRANCH_URL = "https://smartkidz.co.id/cabang/kelapa-gading";
+const PARTNER_URL = "https://happykamper.io/id/activities/biaya-pendaftaran";
+const CHECKED = "2026-12-14";
+
+export default function enrich1214(venues: Venue[]) {
+  for (const v of venues) {
+    if (v.id !== "smartkidz-kelapa-gading") continue;
+
+    if (!v.programs.some((p) => p.age.providerAgeUrl === BRANCH_URL)) {
+      v.programs = [
+        ...v.programs,
+        {
+          name: "Preschool",
+          offering: "offered",
+          age: {
+            minMonths: 24,
+            maxMonths: 36,
+            level: "branch",
+            verification: "provider-confirmed",
+            providerAgeUrl: BRANCH_URL,
+            sourceCheckedAt: CHECKED,
+          },
+        },
+      ];
+    }
+
+    const kept = (v.priceListings ?? []).filter((p) => p.sourceUrl !== PARTNER_URL);
+    if (kept.length !== (v.priceListings ?? []).length) {
+      v.priceListings = kept;
+    }
+
+    v.pendingReverification = undefined;
+    v.lastCheckedAt = CHECKED;
+  }
+}
