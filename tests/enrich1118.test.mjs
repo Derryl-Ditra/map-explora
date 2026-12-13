@@ -13,11 +13,11 @@ test('Nov18 adds exactly four reviewed branches without changing the previous in
  assert.deepEqual(KIDDIES88_20261118.map(v=>v.id),ids);
  assert.equal(VENUES.length,180); // 2026-12-04: Sparks Cinere added, 179 -> 180. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
  assert.equal(VENUES.filter(isShownToUsers).length,168); // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
- assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,84); // 2026-12-10: English 1 centre pages carry the program FAQ per centre (enrich1210), 32 venues move brand -> branch; 52 -> 84.
+ assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,85); // 2026-12-14: SMARTKIDZ Kelapa Gading branch page confirms preschool ages (84 -> 85). // 2026-12-10: English 1 centre pages carry the program FAQ per centre (enrich1210), 32 venues move brand -> branch; 52 -> 84.
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page.
  // 2026-11-22 round I: kiddiegym-bogor-siliwangi priced via the official school-fees page.
- assert.equal(VENUES.filter(isShownToUsers).filter(v=>v.priceListings?.length).length,65); // 2026-12-11: Aquatic Baby brand starting price on 2 branches; 63 -> 65. Earlier: 2026-12-08: Sparks Sports Academy per-branch promo prices; 38 -> 63. Earlier:  2026-11-28: Membumi prices hidden until re-read; 39 -> 38.  2026-11-25 PR #125 audit fix: dropped 4 priced HK venues; 43 -> 39.
+ assert.equal(VENUES.filter(isShownToUsers).filter(v=>v.priceListings?.length).length,64); // 2026-12-14: SMARTKIDZ Kelapa Gading unconfirmed partner price row removed, provider publishes no fee; 65 -> 64. Earlier: 2026-12-11: Aquatic Baby brand starting price on 2 branches; 63 -> 65. Earlier: 2026-12-08: Sparks Sports Academy per-branch promo prices; 38 -> 63. Earlier:  2026-11-28: Membumi prices hidden until re-read; 39 -> 38.  2026-11-25 PR #125 audit fix: dropped 4 priced HK venues; 43 -> 39.
  const old=structuredClone(VENUES.filter(v=>!ids.includes(v.id))),before=structuredClone(old);
  enrich(old);assert.deepEqual(old.slice(0,before.length),before);
  assert.equal(old.length,before.length+4);
