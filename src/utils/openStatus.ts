@@ -1,18 +1,16 @@
-// Trading status for a branch: is the venue still operating, and when was that last read?
+// Trading status for a branch: has the branch been reported closed, and when was that last read?
 //
-// Owner-approved field, 2026-12-14. Separate from operatingStatus, which records only where the
-// branch is listed (official page or partner plus Maps evidence) and never claims the branch is
-// trading today. This field answers the different question, with its own source and read date.
+// Owner decision, 2026-12-14: three states, each printed with the date it was read, and no state
+// ever claims a branch is open. A listing, an hours block or the absence of a closure notice is not
+// proof that a place is trading today, so the field never says so.
 //
-// Rules, deliberately narrow so nothing is inferred:
-//   closed  - the source page carries an explicit closure label for the branch.
-//   open    - the source page shows a live listing with an opening-hours block and no closure
-//             label. This is the same evidence rule operatingStatus "maps-listed" already uses.
-//             Absence of a closure label on its own is not enough.
-//   unclear - a check ran and the page settled neither. The page keeps the standing warning that
-//             a listing is not confirmation the branch is open today.
-// A record with no openStatus has not been checked yet; it must not be shown as open or closed.
-export type OpenState = "open" | "closed" | "unclear";
+//   closed            - the source page carries an explicit closure label for the branch.
+//   no-closure-label  - the source page was read and carries no closure label. That is all it means.
+//   unclear           - the page could not be read, or it answered with nothing usable.
+//
+// Separate from operatingStatus, which records only where the branch is listed. A venue with no
+// openStatus has not been checked yet and must not be shown as anything.
+export type OpenState = "closed" | "no-closure-label" | "unclear";
 export type OpenStatus = { state: OpenState; source: string; checkedAt: string; note?: string };
 type Lang = "en" | "id";
 
@@ -28,35 +26,31 @@ const CLOSED_MARKERS = [
   "tidak beroperasi lagi",
 ];
 
-// An hours block is the evidence that the listing is live: an explicit hours label, or a weekday
-// followed by a clock time. A weekday mentioned on its own is not enough: class schedules, blog
-// posts and FAQ pages mention Monday without saying the branch is open.
-const HOURS_LABEL = ["opening hours", "jam buka", "open 24 hours", "buka 24 jam", "jam operasional"];
-const HOURS_LINE = /(monday|tuesday|wednesday|thursday|friday|saturday|sunday|senin|selasa|rabu|kamis|jumat|sabtu|minggu)[^.\n]{0,40}\d{1,2}[:.]\d{2}/i;
+// A page that answered with almost nothing tells us nothing either way.
+const MIN_USABLE_CHARS = 200;
 
 export function classifyOpenStatus(text: string): { state: OpenState; evidence: string } {
-  const lower = text.toLowerCase();
+  const trimmed = (text ?? "").trim();
+  if (trimmed.length < MIN_USABLE_CHARS) return { state: "unclear", evidence: "page too short to read" };
+  const lower = trimmed.toLowerCase();
   const closed = CLOSED_MARKERS.find((m) => lower.includes(m));
   if (closed) return { state: "closed", evidence: closed };
-  const label = HOURS_LABEL.find((m) => lower.includes(m));
-  if (label) return { state: "open", evidence: label };
-  const line = text.match(HOURS_LINE);
-  if (line) return { state: "open", evidence: line[0].trim().slice(0, 60) };
-  return { state: "unclear", evidence: "" };
+  return { state: "no-closure-label", evidence: "" };
 }
 
-// One line per state on a place page. The date always travels with the claim.
+// One line per state on a place page. The date always travels with the claim, and no line says a
+// branch is open.
 export function openStatusLine(status: OpenStatus, lang: Lang): string {
   const date = status.checkedAt;
   if (status.state === "closed")
     return lang === "id"
       ? `Sumber melaporkan cabang ini tutup saat dibaca ${date}.`
       : `The source reports this branch closed when read on ${date}.`;
-  if (status.state === "open")
+  if (status.state === "no-closure-label")
     return lang === "id"
-      ? `Sumber mencantumkan jam buka saat dibaca ${date}. Bukan konfirmasi buka hari ini.`
-      : `The source lists opening hours, read on ${date}. Not confirmation it is open today.`;
+      ? `Tidak ada keterangan tutup di sumber saat dibaca ${date}. Bukan bukti tempat ini beroperasi hari ini.`
+      : `No closure notice on the source when read on ${date}. Not proof it is operating today.`;
   return lang === "id"
-    ? `Status buka belum bisa dipastikan saat dibaca ${date}.`
-    : `Whether it is open could not be confirmed when read on ${date}.`;
+    ? `Belum bisa dicek apakah cabang ini masih beroperasi. Sumber dibaca ${date}.`
+    : `Whether this branch still operates could not be checked. Source read ${date}.`;
 }
