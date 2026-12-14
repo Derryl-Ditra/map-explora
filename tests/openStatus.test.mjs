@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classifyOpenStatus, openStatusLine } from '../src/utils/openStatus.ts';
+import { classifyOpenStatus, openStatusLine, reportFileName } from '../src/utils/openStatus.ts';
 
 // Owner decision 2026-12-14: three states, each printed with its read date, and none of them ever
 // says a branch is open. These tests hold that line.
@@ -56,4 +56,21 @@ test('no venue carries an openStatus without a source and a read date', () => {
   }
   const type = readFileSync(new URL('../src/types/venue.ts', import.meta.url), 'utf8');
   assert.ok(type.includes('openStatus?:'), 'the venue type must declare openStatus');
+});
+
+test('a report is named by the Jakarta date, so a late-night run cannot overwrite the day before', () => {
+  // 02:14 WIB on 15 Dec is 19:14 UTC on 14 Dec: naming by UTC wrote report-2026-12-14.json.
+  const wib15 = Date.UTC(2026, 11, 14, 19, 14);
+  const wib14 = Date.UTC(2026, 11, 13, 19, 14);
+  assert.equal(reportFileName(wib15), 'report-2026-12-15T0214.json');
+  assert.equal(reportFileName(wib14), 'report-2026-12-14T0214.json');
+  assert.notEqual(reportFileName(wib15), reportFileName(wib14));
+});
+
+test('two runs on the same Jakarta day cannot collide either', () => {
+  const a = Date.UTC(2026, 11, 14, 18, 0); // 01:00 WIB on the 15th
+  const b = Date.UTC(2026, 11, 14, 18, 1); // 01:01 WIB on the 15th
+  assert.equal(reportFileName(a), 'report-2026-12-15T0100.json');
+  assert.equal(reportFileName(b), 'report-2026-12-15T0101.json');
+  assert.notEqual(reportFileName(a), reportFileName(b));
 });
