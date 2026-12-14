@@ -24,6 +24,7 @@ const limit = Number(flag('limit', '40'));
 const officialOnly = args.includes('--official-only');
 const ids = flag('ids', '') ? flag('ids', '').split(',') : null;
 const pauseMs = 3000;
+const NEEDS_BROWSER = /^https?:\/\/(www\.)?google\.[a-z.]+\/maps/i;
 
 const out = '.open-status';
 await mkdir(out, { recursive: true });
@@ -71,7 +72,12 @@ for (const target of batch) {
     });
     row.httpStatus = res.status;
     const text = await res.text();
-    if (!res.ok) {
+    if (NEEDS_BROWSER.test(target.url)) {
+      // A Google Maps page is rendered client-side. Plain fetch returns boilerplate, so a read here
+      // would be a false all-clear: record it as unclear and let a rendered check settle it.
+      row.state = 'unclear';
+      row.evidence = 'Maps page needs a rendered browser';
+    } else if (!res.ok) {
       row.state = 'unclear';
       row.evidence = `HTTP ${res.status}`;
     } else {
