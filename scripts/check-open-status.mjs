@@ -34,7 +34,7 @@ await build({
     contents: [
       "import {VENUES} from './src/data/venues';",
       "import {publicInventory} from './src/utils/discovery';",
-      "export {classifyOpenStatus} from './src/utils/openStatus';",
+      "export {classifyOpenStatus, reportFileName} from './src/utils/openStatus';",
       'export default publicInventory(VENUES).map((v) => ({',
       '  id: v.id,',
       "  name: v.chain ? `${v.chain} (${v.branchName})` : v.branchName,",
@@ -50,7 +50,7 @@ await build({
   outfile: bundle,
 });
 const mod = await import(pathToFileURL(`${process.cwd()}/${bundle}`).href);
-const { classifyOpenStatus } = mod;
+const { classifyOpenStatus, reportFileName } = mod;
 const all = mod.default.filter((t) => t.url);
 const pool = ids
   ? all.filter((t) => ids.includes(t.id))
@@ -101,7 +101,7 @@ const report = {
   notRead: skipped.map((t) => t.id),
   results,
 };
-const file = `${out}/report-${started.slice(0, 10)}.json`;
+const file = `${out}/${reportFileName(Date.now())}`;
 await writeFile(file, JSON.stringify(report, null, 1));
 
 const count = (s) => results.filter((r) => r.state === s).length;
