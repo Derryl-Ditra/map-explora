@@ -31,7 +31,7 @@ const CHECKED = "2026-12-14";
 
 export default function enrich1214(venues: Venue[]) {
   // Price re-read 2026-12-14. Only a row whose stored amount still matches the source page gets a
-  // new checkedAt. A row that no longer matches is left alone and reported, not silently re-dated.
+  // new checkedAt. A row that no longer matches is left alone, not silently re-dated.
   const PRICE_RECHECK: Array<[string, string, number]> = [
     ["swim-starter-kalideres", "coba-kelas-renang-anak-di-kalideres", 25000],
   ];
