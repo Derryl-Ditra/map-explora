@@ -16,6 +16,13 @@
 // rests on the provider's own branch page instead of partner data, and the audit's concern (partner
 // ages and prices that failed verification) is answered by dropping the unconfirmed price and
 // recording the provider-confirmed age.
+//
+// Second change in this file, 2026-12-14: The Swim Starter (Kalideres) swim trial price re-read.
+// Source happykamper.io/id/activities/coba-kelas-renang-anak-di-kalideres was read again today and
+// still shows "Harga mulai Rp 25.000" and the price option "Trial Class Rp 25.000", provider
+// THE SWIM STARTER, location Kecamatan Kalideres, ages 4-14. The stored partner row (Rp25.000,
+// per session) matches the source, so only its checkedAt moves to today. No amount, label, unit
+// or source changes, and the venue's lastCheckedAt stays as it was.
 import type { Venue } from "../types/venue";
 
 const BRANCH_URL = "https://smartkidz.co.id/cabang/kelapa-gading";
@@ -23,6 +30,19 @@ const PARTNER_URL = "https://happykamper.io/id/activities/biaya-pendaftaran";
 const CHECKED = "2026-12-14";
 
 export default function enrich1214(venues: Venue[]) {
+  // Price re-read 2026-12-14. Only a row whose stored amount still matches the source page gets a
+  // new checkedAt. A row that no longer matches is left alone, not silently re-dated.
+  const PRICE_RECHECK: Array<[string, string, number]> = [
+    ["swim-starter-kalideres", "coba-kelas-renang-anak-di-kalideres", 25000],
+  ];
+  for (const [id, urlPart, amount] of PRICE_RECHECK) {
+    const v = venues.find((x) => x.id === id);
+    if (!v?.priceListings) continue;
+    for (const p of v.priceListings) {
+      if (p.amountIdr === amount && p.sourceUrl.includes(urlPart)) p.checkedAt = CHECKED;
+    }
+  }
+
   for (const v of venues) {
     if (v.id !== "smartkidz-kelapa-gading") continue;
 
