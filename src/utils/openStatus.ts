@@ -54,3 +54,21 @@ export function openStatusLine(status: OpenStatus, lang: Lang): string {
     ? `Belum bisa dicek apakah cabang ini masih beroperasi. Sumber dibaca ${date}.`
     : `Whether this branch still operates could not be checked. Source read ${date}.`;
 }
+
+// Report files are named by the run's Jakarta date and time, never by UTC. A 02:00 WIB run on the
+// 15th happens at 19:00 UTC on the 14th, and naming the file by UTC overwrote the previous day's
+// report. The time is in the name too, so two runs can never collide even on the same day.
+export function reportFileName(nowMs: number): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date(nowMs));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const hour = get("hour") === "24" ? "00" : get("hour");
+  return `report-${get("year")}-${get("month")}-${get("day")}T${hour}${get("minute")}.json`;
+}
