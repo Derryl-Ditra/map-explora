@@ -71,9 +71,14 @@ for (const target of batch) {
     });
     row.httpStatus = res.status;
     const text = await res.text();
-    const verdict = classifyOpenStatus(text);
-    row.state = verdict.state;
-    row.evidence = verdict.evidence;
+    if (!res.ok) {
+      row.state = 'unclear';
+      row.evidence = `HTTP ${res.status}`;
+    } else {
+      const verdict = classifyOpenStatus(text);
+      row.state = verdict.state;
+      row.evidence = verdict.evidence;
+    }
   } catch (err) {
     row.error = String(err && err.message ? err.message : err);
   }
@@ -85,7 +90,7 @@ for (const target of batch) {
 const report = {
   started,
   finished: new Date().toISOString(),
-  rule: 'closed = a closure label on the page; open = a live listing with an hours block and no closure label; unclear = neither. A missing or unreadable page is never open and never closed.',
+  rule: 'closed = an explicit closure label on the page; no-closure-label = the page was read and carries no closure label; unclear = the page could not be read. No state claims a branch is open.',
   read: results.map((r) => r.id),
   notRead: skipped.map((t) => t.id),
   results,
@@ -95,5 +100,5 @@ await writeFile(file, JSON.stringify(report, null, 1));
 
 const count = (s) => results.filter((r) => r.state === s).length;
 console.log(`read ${results.length} of ${all.length} venues; not read this run: ${skipped.length}`);
-console.log(`open ${count('open')} / closed ${count('closed')} / unclear ${count('unclear')}`);
+console.log(`closed ${count('closed')} / no closure label ${count('no-closure-label')} / unclear ${count('unclear')}`);
 console.log(`report: ${file}`);
