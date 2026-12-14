@@ -121,6 +121,17 @@ export interface Venue {
     source?: string;
     checkedAt: string; // ISO date the source was read
   };
+  // Trading status: has the branch been reported closed, and when was that last read?
+  // Owner decision, 2026-12-14: three states, each shown with its read date, and none of them ever
+  // claims the branch is open. closed = the source carries a closure label; no-closure-label = the
+  // page was read and carries no closure label; unclear = the page could not be read. Absent means
+  // no check has run yet, and nothing may be shown.
+  openStatus?: {
+    state: "closed" | "no-closure-label" | "unclear";
+    source: string;
+    checkedAt: string; // ISO date the source was read
+    note?: string;
+  };
   priceListings?: PriceListing[]; // sourced official/partner listings, never inferred tuition
   // Trial class / booking info for THIS branch (owner-approved field, 2026-12-06):
   // plain-language summary + the exact page it was read on + the read date.

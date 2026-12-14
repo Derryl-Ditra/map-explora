@@ -60,3 +60,4 @@ map-explora-main/
 
 # Public-source candidate snapshots, never application inventory
 .harvest/
+.open-status

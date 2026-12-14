@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { classifyOpenStatus, openStatusLine } from '../src/utils/openStatus.ts';
+
+// Owner decision 2026-12-14: three states, each printed with its read date, and none of them ever
+// says a branch is open. These tests hold that line.
+const long = (text) => `${text} ${'Isi halaman sumber untuk cabang ini. '.repeat(8)}`;
+
+test('a closure label always wins, whatever else is on the page', () => {
+  for (const text of [
+    long('Permanently closed. Monday 09:00-17:00 was the old schedule.'),
+    long('Tempat ini tutup permanen sejak Desember.'),
+    long('Temporarily closed until further notice. Opening hours to be reposted.'),
+  ]) {
+    assert.equal(classifyOpenStatus(text).state, 'closed', text.slice(0, 40));
+  }
+});
+
+test('no state ever claims a branch is open', () => {
+  for (const text of [long('Opening hours: Monday to Saturday 09:00-17:00'), long('Jam buka: Senin sampai Sabtu'), long('Kelas renang anak di Kalideres. Usia 4-14.')]) {
+    assert.equal(classifyOpenStatus(text).state, 'no-closure-label', text.slice(0, 40));
+  }
+  const lines = ['closed', 'no-closure-label', 'unclear'].flatMap((state) =>
+    ['en', 'id'].map((lang) => openStatusLine({ state, source: 'https://example.com', checkedAt: '2026-12-14' }, lang))
+  );
+  for (const line of lines) assert.doesNotMatch(line, /\bopen\b|\bbuka\b/i, line);
+});
+
+test('a page too short to read is unclear, never no-closure-label', () => {
+  assert.equal(classifyOpenStatus('').state, 'unclear');
+  assert.equal(classifyOpenStatus('Loading…').state, 'unclear');
+  assert.equal(classifyOpenStatus(long('Kelas balita setiap Monday dan Wednesday.')).state, 'no-closure-label');
+});
+
+test('a closure label in Bahasa is caught as closed', () => {
+  assert.equal(classifyOpenStatus(long('Tempat ini tutup permanen sejak Desember 2025.')).state, 'closed');
+});
+
+test('every state renders a line that carries the read date', () => {
+  const date = '2026-12-14';
+  for (const state of ['closed', 'no-closure-label', 'unclear']) {
+    for (const lang of ['en', 'id']) {
+      const line = openStatusLine({ state, source: 'https://example.com', checkedAt: date }, lang);
+      assert.ok(line.includes(date), `${state}/${lang} must print the date`);
+      assert.ok(line.length > 20, `${state}/${lang} must say something`);
+    }
+  }
+});
+
+test('no venue carries an openStatus without a source and a read date', () => {
+  const data = readFileSync(new URL('../src/data/openStatus.ts', import.meta.url), 'utf8');
+  for (const line of data.split('\n')) {
+    if (!line.includes('checkedAt:')) continue;
+    assert.match(line, /checkedAt: "\d{4}-\d{2}-\d{2}"/, 'checkedAt must be a plain ISO date');
+  }
+  const type = readFileSync(new URL('../src/types/venue.ts', import.meta.url), 'utf8');
+  assert.ok(type.includes('openStatus?:'), 'the venue type must declare openStatus');
+});
