@@ -57,13 +57,14 @@ const ENTITIES: Record<string, string> = {
   hellip: "\u2026",
 };
 
-// A tag starts with a letter, a closing slash or a bang. A bare "<" in running text, as in
-// "usia < 5 tahun", is not a tag and must not swallow the text that follows it.
-const TAG = /<[/!a-zA-Z][^>]*>/g;
+// A tag starts with a letter, a closing slash or a bang, and its body cannot contain another "<".
+// A bare "<" in running text ("usia < 5 tahun") or a stray "<lima" with no closing bracket is not a
+// tag, and must not swallow the text that follows it.
+const TAG = /<[/!a-zA-Z][^<>]*>/g;
 
 // An unclosed script, style or template tag still hides everything after it, but only once its own
 // opening ">" has arrived. Without one there is no tag, and the rest of the page stays readable.
-const UNCLOSED_BLOCK = /<(script|style|template)\b[^>]*>[\s\S]*$/i;
+const UNCLOSED_BLOCK = /<(script|style|template)\b[^<>]*>[\s\S]*$/i;
 
 // The text a reader sees. Takes a raw response body (HTML) or plain text, and returns the visible
 // text with scripts, styles, template markup, comments, tags and entities resolved.
