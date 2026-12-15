@@ -29,8 +29,49 @@ const CLOSED_MARKERS = [
 // A page that answered with almost nothing tells us nothing either way.
 const MIN_USABLE_CHARS = 200;
 
+// Markup carries text no reader ever sees: inline scripts, styles, JSON blobs, translation tables
+// and comments. A storefront's own "temporarily_closed" translation key is not a statement about
+// this branch, so the label is matched against the text a reader would see.
+const INVISIBLE_BLOCKS = [
+  /<script\b[\s\S]*?<\/script\s*>/gi,
+  /<style\b[\s\S]*?<\/style\s*>/gi,
+  /<noscript\b[\s\S]*?<\/noscript\s*>/gi,
+  /<!--[\s\S]*?-->/g,
+];
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  rsquo: "\u2019",
+  lsquo: "\u2018",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  mdash: "\u2014",
+  ndash: "\u2013",
+  hellip: "\u2026",
+};
+
+// The text a reader sees, with markup, scripts and comments removed.
+export function visibleText(html: string): string {
+  let text = html ?? "";
+  for (const re of INVISIBLE_BLOCKS) text = text.replace(re, " ");
+  // An unclosed script or style tag would otherwise leak its contents into the text.
+  text = text.replace(/<(script|style|noscript)\b[\s\S]*$/i, " ");
+  text = text.replace(/<[^>]*>/g, " ");
+  text = text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (whole, name: string) => {
+    const key = name.toLowerCase();
+    const code = key.startsWith("#x") ? parseInt(key.slice(2), 16) : key.startsWith("#") ? parseInt(key.slice(1), 10) : NaN;
+    if (!Number.isNaN(code)) return String.fromCodePoint(code > 0 ? code : 32);
+    return ENTITIES[key] ?? " ";
+  });
+  return text.replace(/\s+/g, " ").trim();
+}
+
 export function classifyOpenStatus(text: string): { state: OpenState; evidence: string } {
-  const trimmed = (text ?? "").trim();
+  const trimmed = visibleText(text);
   if (trimmed.length < MIN_USABLE_CHARS) return { state: "unclear", evidence: "page too short to read" };
   const lower = trimmed.toLowerCase();
   const closed = CLOSED_MARKERS.find((m) => lower.includes(m));
