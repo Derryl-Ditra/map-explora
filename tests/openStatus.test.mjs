@@ -94,10 +94,17 @@ test('a page that is only a script shell is unclear, never no-closure-label', ()
   assert.equal(classifyOpenStatus(shell).state, 'unclear');
 });
 
-test('a bare less-than sign does not swallow the text after it', () => {
-  // The tag strip must not treat "usia < 5 tahun" as the start of a tag: everything up to the next
-  // ">" would disappear, closure notice included.
-  const page = `<p>Kelas untuk usia < 5 tahun dan <b>6-8 tahun</b>.</p><p>Temporarily closed until further notice.</p>${'<p>Jadwal kelas mingguan untuk balita di cabang ini.</p>'.repeat(6)}`;
+test('a bare less-than sign in the same paragraph does not swallow a closure notice', () => {
+  // The old tag strip /<[^>]*>/g ate everything from "< 5 tahun" to the next ">", closure notice
+  // included, so the notice has to share the paragraph with the bare "<" for this to guard the fix.
+  const filler = 'Jadwal kelas mingguan untuk balita di cabang ini, dengan pendamping. '.repeat(4);
+  const page = `<p>Kelas untuk usia < 5 tahun. Tempat ini tutup sementara sejak Desember. ${filler}</p>`;
+  assert.equal(classifyOpenStatus(page).state, 'closed');
+});
+
+test('a less-than followed by a letter does not open a tag without a closing bracket', () => {
+  const filler = 'Jadwal kelas mingguan untuk balita di cabang ini, dengan pendamping. '.repeat(4);
+  const page = `<p>Usia <lima tahun. Tempat ini tutup sementara. ${filler}</p>`;
   assert.equal(classifyOpenStatus(page).state, 'closed');
 });
 
