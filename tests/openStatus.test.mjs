@@ -74,3 +74,22 @@ test('two runs on the same Jakarta day cannot collide either', () => {
   assert.equal(reportFileName(b), 'report-2026-12-15T0101.json');
   assert.notEqual(reportFileName(a), reportFileName(b));
 });
+
+test('a closure label inside a script or translation table is not a closure label', () => {
+  // A real storefront page ships its own i18n dictionary with a "temporarily_closed" key. The
+  // reader never sees that string, so it must not turn a trading branch into a closed one.
+  const i18n = `<script>window.__I18N__ = {"temporarily_closed":"Temporarily closed","tutup_sementara":"Tutup sementara"};</script>`;
+  const visible = '<h1>Membumi Playspace</h1><p>Kelas Selasa Rp 185.000. Timetable December 2026.</p>';
+  const page = `<html><head>${i18n}<style>.a{content:"permanently closed"}</style></head><body>${visible}${'<p>Jadwal kelas mingguan untuk balita.</p>'.repeat(8)}</body></html>`;
+  assert.equal(classifyOpenStatus(page).state, 'no-closure-label');
+});
+
+test('a closure label in visible markup still counts as closed', () => {
+  const page = `<html><body><h1>Studio</h1><p>Temporarily closed until further notice.</p>${'<p>Jadwal kelas lama minggu lalu.</p>'.repeat(10)}</body></html>`;
+  assert.equal(classifyOpenStatus(page).state, 'closed');
+});
+
+test('a page that is only a script shell is unclear, never no-closure-label', () => {
+  const shell = `<html><body><div id="root"></div><script>${'console.log("boot");'.repeat(60)}</script></body></html>`;
+  assert.equal(classifyOpenStatus(shell).state, 'unclear');
+});
