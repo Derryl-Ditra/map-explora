@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { classifyOpenStatus, openStatusLine, reportFileName } from '../src/utils/openStatus.ts';
+import { classifyOpenStatus, openStatusLine, reportFileName, visibleText } from '../src/utils/openStatus.ts';
 
 // Owner decision 2026-12-14: three states, each printed with its read date, and none of them ever
 // says a branch is open. These tests hold that line.
@@ -92,4 +92,36 @@ test('a closure label in visible markup still counts as closed', () => {
 test('a page that is only a script shell is unclear, never no-closure-label', () => {
   const shell = `<html><body><div id="root"></div><script>${'console.log("boot");'.repeat(60)}</script></body></html>`;
   assert.equal(classifyOpenStatus(shell).state, 'unclear');
+});
+
+test('a bare less-than sign does not swallow the text after it', () => {
+  // The tag strip must not treat "usia < 5 tahun" as the start of a tag: everything up to the next
+  // ">" would disappear, closure notice included.
+  const page = `<p>Kelas untuk usia < 5 tahun dan <b>6-8 tahun</b>.</p><p>Temporarily closed until further notice.</p>${'<p>Jadwal kelas mingguan untuk balita di cabang ini.</p>'.repeat(6)}`;
+  assert.equal(classifyOpenStatus(page).state, 'closed');
+});
+
+test('a malformed numeric entity cannot throw out of the classifier', () => {
+  for (const entity of ['&#999999999;', '&#x110000;', '&#0;', '&#xD800;']) {
+    const page = `<p>Kelas ${entity} balita.</p>${'<p>Jadwal kelas mingguan untuk balita di cabang ini.</p>'.repeat(6)}`;
+    assert.doesNotThrow(() => classifyOpenStatus(page), entity);
+    assert.equal(classifyOpenStatus(page).state, 'no-closure-label', entity);
+  }
+});
+
+test('a closure notice inside noscript still counts, because a plain fetch is the non-JS reader', () => {
+  const page = `<p>Kelas balita.</p><noscript><p>Temporarily closed until further notice.</p></noscript>${'<p>Jadwal kelas mingguan untuk balita di cabang ini.</p>'.repeat(6)}`;
+  assert.equal(classifyOpenStatus(page).state, 'closed');
+});
+
+test('template content is not visible text', () => {
+  const page = `<p>Kelas balita.</p><template><p>Temporarily closed until further notice.</p></template>${'<p>Jadwal kelas mingguan untuk balita di cabang ini.</p>'.repeat(6)}`;
+  assert.equal(classifyOpenStatus(page).state, 'no-closure-label');
+});
+
+test('visibleText returns the text a reader sees', () => {
+  assert.equal(visibleText('<p>a &amp; b</p><script>var x = 1;</script>'), 'a & b');
+  assert.equal(visibleText('usia < 5 tahun'), 'usia < 5 tahun');
+  assert.equal(visibleText('<p>Halo</p><!-- Temporarily closed --><p>dunia</p>'), 'Halo dunia');
+  assert.equal(visibleText('<template>Temporarily closed</template>Kelas balita'), 'Kelas balita');
 });
