@@ -29,13 +29,16 @@ const CLOSED_MARKERS = [
 // A page that answered with almost nothing tells us nothing either way.
 const MIN_USABLE_CHARS = 200;
 
-// Markup carries text no reader ever sees: inline scripts, styles, JSON blobs, translation tables
-// and comments. A storefront's own "temporarily_closed" translation key is not a statement about
-// this branch, so the label is matched against the text a reader would see.
+// Markup carries text no reader ever sees: inline scripts, styles, JSON blobs, translation tables,
+// comments and template markup. A storefront's own "temporarily_closed" translation key is not a
+// statement about this branch, so the label is matched against the text a reader would see.
+//
+// noscript text is kept. This checker reads a plain fetch, which is exactly the non-JavaScript
+// reader, so what a browser shows in place of a script is visible text here.
 const INVISIBLE_BLOCKS = [
   /<script\b[\s\S]*?<\/script\s*>/gi,
   /<style\b[\s\S]*?<\/style\s*>/gi,
-  /<noscript\b[\s\S]*?<\/noscript\s*>/gi,
+  /<template\b[\s\S]*?<\/template\s*>/gi,
   /<!--[\s\S]*?-->/g,
 ];
 const ENTITIES: Record<string, string> = {
@@ -54,24 +57,34 @@ const ENTITIES: Record<string, string> = {
   hellip: "\u2026",
 };
 
-// The text a reader sees, with markup, scripts and comments removed.
+// A tag starts with a letter, a closing slash or a bang. A bare "<" in running text, as in
+// "usia < 5 tahun", is not a tag and must not swallow the text that follows it.
+const TAG = /<[/!a-zA-Z][^>]*>/g;
+
+// An unclosed script, style or template tag still hides everything after it, but only once its own
+// opening ">" has arrived. Without one there is no tag, and the rest of the page stays readable.
+const UNCLOSED_BLOCK = /<(script|style|template)\b[^>]*>[\s\S]*$/i;
+
+// The text a reader sees. Takes a raw response body (HTML) or plain text, and returns the visible
+// text with scripts, styles, template markup, comments, tags and entities resolved.
 export function visibleText(html: string): string {
   let text = html ?? "";
   for (const re of INVISIBLE_BLOCKS) text = text.replace(re, " ");
-  // An unclosed script or style tag would otherwise leak its contents into the text.
-  text = text.replace(/<(script|style|noscript)\b[\s\S]*$/i, " ");
-  text = text.replace(/<[^>]*>/g, " ");
+  text = text.replace(UNCLOSED_BLOCK, " ");
+  text = text.replace(TAG, " ");
   text = text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (whole, name: string) => {
     const key = name.toLowerCase();
     const code = key.startsWith("#x") ? parseInt(key.slice(2), 16) : key.startsWith("#") ? parseInt(key.slice(1), 10) : NaN;
-    if (!Number.isNaN(code)) return String.fromCodePoint(code > 0 ? code : 32);
+    if (!Number.isNaN(code)) return String.fromCodePoint(code > 0 && code <= 0x10ffff ? code : 32);
     return ENTITIES[key] ?? " ";
   });
   return text.replace(/\s+/g, " ").trim();
 }
 
-export function classifyOpenStatus(text: string): { state: OpenState; evidence: string } {
-  const trimmed = visibleText(text);
+// Takes the raw response body (HTML) or plain text; both are reduced to the text a reader sees
+// before any closure label is looked for.
+export function classifyOpenStatus(html: string): { state: OpenState; evidence: string } {
+  const trimmed = visibleText(html);
   if (trimmed.length < MIN_USABLE_CHARS) return { state: "unclear", evidence: "page too short to read" };
   const lower = trimmed.toLowerCase();
   const closed = CLOSED_MARKERS.find((m) => lower.includes(m));
