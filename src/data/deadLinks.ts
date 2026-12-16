@@ -7,6 +7,11 @@
 //   earlier run the same day), so every studiorenang.com link is hidden.
 //   2026-11-24: the site is back up but outlet pages (e.g. /outlet/003/)
 //   serve injected gambling spam; keep hidden until the site is clean again.
+//   2026-12-16: re-confirmed on /outlet/007/, which serves injected gambling
+//   spam links in the page body. The four studiorenang branches no longer carry
+//   this domain as their official source; they point at their Google Maps
+//   listing and are recorded maps-listed (enrich1216). The domain is not read as
+//   evidence for hours or closures while it stays compromised.
 // - gymnademics.id: NXDOMAIN, the domain no longer resolves.
 // thefuntasticgym.com/schedule/schedules-pondok-indah-mall-2/ returned 200
 // with live schedule content on re-check, so it is NOT hidden.

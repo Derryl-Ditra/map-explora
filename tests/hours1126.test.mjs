@@ -4,14 +4,20 @@ import {importTs} from './loadTs.mjs';
 const {VENUES}=await importTs('../src/data/venues.ts');
 const {isShownToUsers}=await importTs('../src/utils/visibility.ts');
 const withHours=VENUES.filter(v=>v.openingHours&&!v.openingHours.source);
-test('opening hours: 3 official branch-level captures, all visible venues, well-formed',()=>{
- assert.deepEqual(withHours.map(v=>v.id).sort(),['bumi-nusantara-montessori-bsd','golden-baby-school-jakarta-garden-city','kimi-friends-montessori-gading-serpong']);
+test('opening hours: 7 official branch-level captures, all visible venues, well-formed',()=>{
+ // 2026-12-16: four more official captures (three Rockstar branches and I Can Read Pluit) once the
+ // provider's own pages beat the Maps values, so the official set is no longer all from 2026-11-26.
+ assert.deepEqual(withHours.map(v=>v.id).sort(),['bumi-nusantara-montessori-bsd','golden-baby-school-jakarta-garden-city','i-can-read-pluit','kimi-friends-montessori-gading-serpong','rockstar-academy-lippo-mall-kemang','rockstar-academy-mall-of-indonesia','rockstar-academy-pesona-square']);
  for(const v of withHours){
   assert.ok(isShownToUsers(v));
-  assert.match(v.openingHours.text,/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[A-Za-z, -]* \d\d:\d\d-\d\d:\d\d$/);
+  // Same shape as the Maps rule below: weekday (range) plus hours or closed, comma-separated. The
+  // 2026-12-16 captures include a three-segment week, so the single-range form is no longer enough.
+  assert.match(v.openingHours.text,/^((Mon|Tue|Wed|Thu|Fri|Sat|Sun)(-(Mon|Tue|Wed|Thu|Fri|Sat|Sun))? (closed|\d\d:\d\d-\d\d:\d\d))(, (Mon|Tue|Wed|Thu|Fri|Sat|Sun)(-(Mon|Tue|Wed|Thu|Fri|Sat|Sun))? (closed|\d\d:\d\d-\d\d:\d\d))*$/);
   assert.match(v.openingHours.sourceUrl,/^https:\/\//);
-  assert.equal(v.openingHours.checkedAt,'2026-11-26');
+  assert.match(v.openingHours.checkedAt,/^2026-1[12]-\d\d$/);
  }
+ assert.deepEqual(withHours.filter(v=>v.openingHours.checkedAt==='2026-11-26').map(v=>v.id).sort(),['bumi-nusantara-montessori-bsd','golden-baby-school-jakarta-garden-city','kimi-friends-montessori-gading-serpong']);
+ assert.deepEqual(withHours.filter(v=>v.openingHours.checkedAt==='2026-12-16').map(v=>v.id).sort(),['i-can-read-pluit','rockstar-academy-lippo-mall-kemang','rockstar-academy-mall-of-indonesia','rockstar-academy-pesona-square']);
  assert.equal(VENUES.find(v=>v.id==='kimi-friends-montessori-gading-serpong').openingHours.text,'Mon-Sat 08:30-15:00');
 });
 
@@ -27,7 +33,7 @@ test('opening hours: Bahasa weekdays and school label',()=>{
 
 test('opening hours from Google Maps: labelled, dated, well-formed, never over official hours',()=>{
  const maps=VENUES.filter(v=>v.openingHours?.source==='google-maps');
- assert.ok(maps.length>=140);
+ assert.ok(maps.length>=136); // four branches moved to official hours on 2026-12-16
  for(const v of maps){
   assert.ok(isShownToUsers(v));
   assert.equal(v.openingHours.checkedAt,'2026-11-27');
