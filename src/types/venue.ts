@@ -88,6 +88,9 @@ export interface Venue {
   programs: VenueProgram[]; // eligibility is derived from these, never flattened
   website?: string; // official links only
   instagram?: string;
+  // Active-social verdict for the contact route (owner bar 2026-12-16: three posts in 60 days).
+  // The handle itself stays in instagram/tiktok; this records only what the last check found.
+  social?: { platform: "instagram" | "tiktok"; active: boolean; latestPost: string; checkedAt: string };
   tiktok?: string;
   phone?: string;
   phoneScope?: "shared-enquiry"; // omit for existing unspecified phone records
