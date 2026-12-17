@@ -21,6 +21,11 @@ const DEAD_PREFIXES: readonly string[] = [
   "https://studiorenang.com",
   "https://www.studiorenang.com",
   "https://gymnademics.id",
+  // 2026-12-17: unusable in a rendered browser as well as on a plain fetch (see enrich1217).
+  "https://icanread.co.id",
+  "https://www.icanread.co.id",
+  "https://outgrow.id",
+  "https://www.outgrow.id",
   "https://www.gymnademics.id",
 ];
 

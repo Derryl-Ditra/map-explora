@@ -28,6 +28,7 @@ import type { Venue } from "../types/venue";
 // later overlay files do not have to touch the generated venues.ts (it is over the editor size limit
 // and every hand edit there is a merge risk). Order is unchanged: enrich1216 still applies last.
 import enrich1216 from "./enrich1216";
+import enrich1217 from "./enrich1217";
 
 const BRANCH_URL = "https://smartkidz.co.id/cabang/kelapa-gading";
 const PARTNER_URL = "https://happykamper.io/id/activities/biaya-pendaftaran";
@@ -35,6 +36,7 @@ const CHECKED = "2026-12-14";
 
 export default function enrich1214(venues: Venue[]) {
   enrich1216(venues);
+  enrich1217(venues);
   // Price re-read 2026-12-14. Only a row whose stored amount still matches the source page gets a
   // new checkedAt. A row that no longer matches is left alone, not silently re-dated.
   const PRICE_RECHECK: Array<[string, string, number]> = [
