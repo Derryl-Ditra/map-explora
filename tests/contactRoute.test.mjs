@@ -36,6 +36,6 @@ test('the removed domains are gone from the data and social venues route to soci
   const sr = VENUES.find(v => v.id === 'studiorenang-meruya');
   assert.equal(contactRoute(sr).kind, 'tiktok');
   assert.equal(VENUES.find(v => v.id === 'i-can-read-pluit').social.latestPost, '2026-12-15');
-  assert.equal(VENUES.find(v => v.id === 'outgrow-alam-sutera').social.active, false);
+  assert.equal(VENUES.find(v => v.id === 'outgrow-alam-sutera').social.active, true);
   assert.equal(VENUES.find(v => v.id === 'gymnademics-bintaro').social, undefined);
 });

@@ -15,12 +15,14 @@
 // 2. Record the active-social verdict that decides the contact route. Bar: three posts in the last
 //    60 days on Instagram or TikTok; the latest post date travels with the verdict either way.
 //      - StudioRenang (brand handle @studiorenang): TikTok active, 12 posts inside the window, latest
-//        2026-12-14. Instagram latest post 2026-12-15; signed-out Instagram does not enumerate the
-//        grid, so the TikTok count is the one that settles it.
+//        2026-12-14. Instagram latest post 2026-12-15. Both platforms pass the bar; the route stays
+//        on TikTok, the platform already on the record.
 //      - I Can Read (brand handle @icanread_indonesia): Instagram active, posts at 2026-12-15,
 //        2026-12-01 and 2026-11-27, latest 2026-12-15.
-//      - Outgrow (@outgrow.id): inactive by the bar, one post inside the window (2026-12-13); the
-//        rest sit at 2026-10-05, 2026-09-18, 2026-08-15, 2026-03-09 and 2025-07-17.
+//      - Outgrow (@outgrow.id): active, latest post 2026-12-13. Corrected on 2026-12-17: the first
+//        read opened three posts and called it inactive on one date inside the window. Its full grid
+//        carries three dates inside the window (2026-12-13, 2026-12-05, 2026-11-26), so the bar is
+//        met. Method note in enrich1218.
 //      - Gymnademics: no Instagram or TikTok found, so no handle is recorded and the venue keeps no
 //        social route rather than a guessed one.
 import type { Venue } from "../types/venue";
@@ -31,7 +33,7 @@ const REMOVE_WEBSITE = ["i-can-read-", "gymnademics-", "studiorenang-", "outgrow
 const SOCIAL: Array<[string, "instagram" | "tiktok", boolean, string]> = [
   ["studiorenang-", "tiktok", true, "2026-12-14"],
   ["i-can-read-", "instagram", true, "2026-12-15"],
-  ["outgrow-", "instagram", false, "2026-12-13"],
+  ["outgrow-", "instagram", true, "2026-12-13"],
 ];
 
 export default function enrich1217(venues: Venue[]) {
