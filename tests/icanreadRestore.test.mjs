@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {importTs} from './loadTs.mjs';
+const {contactRoute}=await importTs('../src/utils/contactRoute.ts');
+const {VENUES}=await importTs('../src/data/venues.ts');
+const {publicInventory}=await importTs('../src/utils/discovery.ts');
+
+const rows = VENUES.filter(v => v.id.startsWith('i-can-read-'));
+
+test('every I Can Read row carries the restored finder URL', () => {
+  assert.equal(rows.length, 27);
+  for (const v of rows) assert.equal(v.website, 'https://icanread.co.id/location/', v.id);
+});
+
+test('the trial line is the provider trial page, dated, and labelled for the nearest centre', () => {
+  for (const v of rows) {
+    assert.equal(v.trialBooking.sourceUrl, 'https://icanread.co.id/trial/', v.id);
+    assert.equal(v.trialBooking.checkedAt, '2026-12-18', v.id);
+    assert.match(v.trialBooking.text, /nearest centre/i, v.id);
+    assert.ok(v.trialBooking.textId && v.trialBooking.textId.length > 20, v.id);
+  }
+});
+
+test('a restored branch routes to its website while its social account is not active', () => {
+  const v = VENUES.find(x => x.id === 'i-can-read-pluit');
+  assert.equal(v.social.active, true);
+  assert.equal(contactRoute(v).kind, 'instagram');
+  const quiet = VENUES.find(x => x.id === 'i-can-read-modernland');
+  assert.equal(contactRoute(quiet).kind, 'instagram');
+});
+
+test('the 24 public I Can Read branches all gain a website field', () => {
+  const pub = publicInventory(VENUES).filter(v => v.id.startsWith('i-can-read-'));
+  assert.equal(pub.length, 24);
+  for (const v of pub) assert.equal(v.website, 'https://icanread.co.id/location/', v.id);
+});
