@@ -4,7 +4,9 @@
 // 1. Remove website links that are actually unusable. Each was retried in a rendered browser on
 //    2026-12-16 and failed there too, not only on a plain fetch:
 //      - icanread.co.id: browser route answered with the provider's own proxy error, plain fetch
-//        timed out on every URL. Hostname resolves; not usable by us.
+//        timed out on every URL. Hostname resolves; not usable by us. Restored on 2026-12-18 in
+//        enrich1219: the domain answers again and the finder renders branch cards, so this list no
+//        longer decides the I Can Read website.
 //      - gymnademics.id: proxy error rendered, and the domain no longer resolves on a plain fetch.
 //      - studiorenang.com: proxy error rendered, and the outlet pages serve injected gambling spam
 //        (confirmed by hand on /outlet/007/). The domain is on the dead-link list.

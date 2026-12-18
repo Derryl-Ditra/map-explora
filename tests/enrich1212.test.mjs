@@ -23,5 +23,7 @@ test('Dec13 GymnAdemics: trial class line from the provider FAQ',()=>{
 
 test('Dec13 GymnAdemics: trial coverage moves 83 to 86 places',()=>{
  const withTrial=VENUES.filter(v=>v.trialBooking&&v.trialBooking.text).length;
- assert.equal(withTrial,86); // 2026-12-13: GymnAdemics 3 centres get the provider trial rule (83 -> 86).
+ // 2026-12-13: GymnAdemics 3 centres get the provider trial rule (83 -> 86).
+ // 2026-12-18: I Can Read 27 rows get the provider trial page (86 -> 113).
+ assert.equal(withTrial,113);
 });
