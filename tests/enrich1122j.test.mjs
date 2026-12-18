@@ -10,8 +10,8 @@ test('round J lifts latest-review and trend-evidence coverage', () => {
   const shown = VENUES.filter(isShownToUsers);
   assert.equal(Object.keys(REVIEW_PULSE_2026_11_22_J).length, 25);
   assert.equal(Object.values(REVIEW_PULSE_2026_11_22_J).filter(p => p.trendEvidence).length, 10);
-  assert.equal(shown.filter(v => v.reviews?.latestReview).length, 146);
-  assert.equal(shown.filter(v => v.reviews?.trendEvidence).length, 54);
+  assert.equal(shown.filter(v => v.reviews?.latestReview).length, 147); // 2026-12-18: Kalimalang became public and already carried its own latest-review month (146 -> 147).
+  assert.equal(shown.filter(v => v.reviews?.trendEvidence).length, 55); /* 2026-12-18: Kalimalang became public and carries its own trend evidence (54 -> 55). */
 });
 
 test('round J per-venue pins: latest-review month and window evidence', () => {
