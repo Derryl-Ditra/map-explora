@@ -31,7 +31,8 @@ test('no route at all returns null rather than a guess', () => {
 });
 
 test('the removed domains are gone from the data and social venues route to social', () => {
-  const gone = VENUES.filter(v => /^(i-can-read-|gymnademics-|studiorenang-|outgrow-)/.test(v.id));
+  // I Can Read is no longer in this list: its site answers again and was restored on 2026-12-18.
+  const gone = VENUES.filter(v => /^(gymnademics-|studiorenang-|outgrow-)/.test(v.id));
   for (const v of gone) assert.equal(v.website, undefined, v.id);
   const sr = VENUES.find(v => v.id === 'studiorenang-meruya');
   assert.equal(contactRoute(sr).kind, 'tiktok');
