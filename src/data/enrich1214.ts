@@ -26,12 +26,13 @@
 import type { Venue } from "../types/venue";
 // enrich1214 is the last overlay in the venues.ts chain, and it runs the later overlays at the end so
 // that they do not have to touch the generated venues.ts (it is over the editor size limit and every
-// hand edit there is a merge risk). Order: enrich1216, enrich1217, enrich1218, then enrich1219, so the
+// hand edit there is a merge risk). Order: enrich1216, enrich1217, enrich1218, enrich1219, then enrich1220, so the
 // newest dated read is the one that lands last.
 import enrich1216 from "./enrich1216";
 import enrich1217 from "./enrich1217";
 import enrich1218 from "./enrich1218";
 import enrich1219 from "./enrich1219";
+import enrich1220 from "./enrich1220";
 
 const BRANCH_URL = "https://smartkidz.co.id/cabang/kelapa-gading";
 const PARTNER_URL = "https://happykamper.io/id/activities/biaya-pendaftaran";
@@ -42,6 +43,7 @@ export default function enrich1214(venues: Venue[]) {
   enrich1217(venues);
   enrich1218(venues);
   enrich1219(venues);
+  enrich1220(venues);
   // Price re-read 2026-12-14. Only a row whose stored amount still matches the source page gets a
   // new checkedAt. A row that no longer matches is left alone, not silently re-dated.
   const PRICE_RECHECK: Array<[string, string, number]> = [
