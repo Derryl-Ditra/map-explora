@@ -8,7 +8,7 @@ const {publicInventory}=await importTs('../src/utils/discovery.ts');
 const rows = VENUES.filter(v => v.id.startsWith('i-can-read-'));
 
 test('every I Can Read row carries the restored finder URL', () => {
-  assert.equal(rows.length, 27);
+  assert.equal(rows.length, 31); // 2026-12-18: four new I Can Read branches added (27 -> 31).
   for (const v of rows) assert.equal(v.website, 'https://icanread.co.id/location/', v.id);
 });
 
@@ -31,6 +31,6 @@ test('a restored branch routes to its website while its social account is not ac
 
 test('the 24 public I Can Read branches all gain a website field', () => {
   const pub = publicInventory(VENUES).filter(v => v.id.startsWith('i-can-read-'));
-  assert.equal(pub.length, 24);
+  assert.equal(pub.length, 29); // 2026-12-18: five I Can Read branches in the public inventory (24 -> 29).
   for (const v of pub) assert.equal(v.website, 'https://icanread.co.id/location/', v.id);
 });

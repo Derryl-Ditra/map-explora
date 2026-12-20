@@ -178,4 +178,9 @@ export const PLACE_SHORT_CODES: Record<string,string> = {
  "cadenza-anima-kebon-jeruk": "3Am",
  "prelude-karawaci": "2Qb",
  "cultura-mandatum-bsd": "B8c",
+ "i-can-read-citra-2": "4Ez",
+ "i-can-read-kota-wisata": "6kS",
+ "i-can-read-sentul-city": "uB4",
+ "i-can-read-taman-mini": "V9e",
+ "i-can-read-kalimalang": "X9a",
 };
