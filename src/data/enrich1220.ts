@@ -28,6 +28,7 @@ const KALIMALANG_ADDRESS =
 const FINDER = "https://icanread.co.id/location/";
 const TRIAL = "https://icanread.co.id/trial/";
 const CHECKED = "2026-12-18";
+const CHECKED_SWAP = "2026-12-21";
 
 const notesFor = (address: string) =>
   `Official finder lists this branch at ${address.split(",")[0]}. Address read on the provider finder 2026-12-18; point geocoded from that address the same day. Discovery ages 2.5-7 years are brand-level, not branch-confirmed. Source: https://icanread.co.id/program/discovery/ Prices and schedules not verified.`;
@@ -49,6 +50,18 @@ export default function enrich1220(venues: Venue[]) {
     v.programs = JSON.parse(JSON.stringify(brandPrograms));
     v.social = { platform: "instagram", active: true, latestPost: "2026-12-15", checkedAt: "2026-12-17" };
     venues.push(v);
+  }
+
+  // 2026-12-21 source swap for the whole brand. Every I Can Read row pointed its operating status at
+  // icanread.asia/indonesia/english/LocateUs, which returns 200 but only a contact form and the words
+  // "LOCATE US": no branch list, nothing a reader can check, which is why all 24 public branches sat
+  // at "unclear". The finder at icanread.co.id/location/ renders each branch card with its address and
+  // contact route and carries no closure notice, so it is the source the checker should read. Only the
+  // source changes here; the state stays whatever the checker's report says it is.
+  for (const v of venues) {
+    if (!v.id.startsWith("i-can-read-")) continue;
+    if (!v.operatingStatus) continue;
+    v.operatingStatus = { ...v.operatingStatus, source: FINDER, checkedAt: CHECKED_SWAP };
   }
 
   const k = venues.find((x) => x.id === KALIMALANG_ID);
