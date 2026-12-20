@@ -6,8 +6,11 @@
 // carries no closure label; unclear = the page could not be read. None of them claims a branch is
 // open (owner decision, 2026-12-14).
 //
-// Coverage: 168 of 168 venues read. 0 closed, 123 no closure label,
-// 45 unclear (a page that refused or returned nothing usable, or a Maps listing that
+// Coverage: 173 of 173 venues read. 0 closed, 129 no closure label,
+// 44 unclear. 2026-12-21: the I Can Read rows were re-sourced from the LocateUs shell to the provider
+// finder and re-read, 29 rows in all including the five new branches, all 29 no closure label on a page
+// that renders the branch card; one row moved out of unclear, the other 23 already claimed no closure
+// label on a source that showed nothing, which is why the re-source matters more than the state count. (a page that refused or returned nothing usable, or a Maps listing that
 // needs a rendered check). 2026-12-14: 24 venues. 2026-12-15: 48 more, including 21 unclear because
 // rockstar-academy.co.id answers 403 to a plain fetch. 2026-12-16: the last 96, including 16 Maps
 // listings and 6 official pages that failed to answer.
@@ -86,30 +89,30 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "gymnademics-gading-serpong": { state: "unclear", source: "https://gymnademics.id/id/", checkedAt: "2026-12-16", note: "fetch failed" },
   "harahap-jagakarsa": { state: "unclear", source: "https://www.google.com/maps/search/?api=1&query=Harahap+Swimming+Club&query_place_id=ChIJsQL_LkvbGUsRpwWWS9q3SB0", checkedAt: "2026-12-16", note: "Maps page needs a rendered browser" },
   "highfive-preschool-graha-raya": { state: "no-closure-label", source: "https://highfivepreschool.com/admission", checkedAt: "2026-12-16" },
-  "i-can-read-alam-sutera": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-bintaro": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-bsd": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-bsd2": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-cikarang": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-cikupa": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-cinere": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-ciputat": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-gading-serpong": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-gajah-mada": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-galaxy": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-grandwisata": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-green-lake-city": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-karawaci": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-kelapa-gading": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-kemang": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-menteng": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-modernland": { state: "no-closure-label", source: "https://icanread.asia/indonesia/english/LocateUs", checkedAt: "2026-12-14" },
-  "i-can-read-permata-hijau": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-pluit": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-puri": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-summarecon-bekasi": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-sunter": { state: "no-closure-label", source: "http://www.icanread.asia/home/ajax_centre/18/4", checkedAt: "2026-12-15" },
-  "i-can-read-tebet": { state: "unclear", source: "https://icanread.co.id/location/", checkedAt: "2026-12-15" },
+  "i-can-read-alam-sutera": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-bintaro": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-bsd": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-bsd2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-cikarang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-cikupa": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-cinere": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-ciputat": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-gading-serpong": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-gajah-mada": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-galaxy": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-grandwisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-green-lake-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-karawaci": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-kelapa-gading": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-kemang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-menteng": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-modernland": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-permata-hijau": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-pluit": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-puri": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-summarecon-bekasi": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-tebet": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "kiddiegym-bogor-siliwangi": { state: "no-closure-label", source: "https://montessorischoolbogor.com/", checkedAt: "2026-12-14" },
   "kiddies88-havana-setiamekar": { state: "no-closure-label", source: "https://www.instagram.com/kiddies_88/p/DfXN1WrH2h_/", checkedAt: "2026-12-16" },
   "kiddies88-maspen-cimuning": { state: "no-closure-label", source: "https://www.instagram.com/kiddies_88/p/DfXN1WrH2h_/", checkedAt: "2026-12-16" },
@@ -184,4 +187,9 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "studiorenang-meruya": { state: "unclear", source: "https://studiorenang.com/outlet/010/", checkedAt: "2026-12-16", note: "fetch failed" },
   "swim-starter-kalideres": { state: "unclear", source: "https://www.google.com/maps/search/?api=1&query=The+Swim+Starter+Kalideres&query_place_id=ChIJDYY1n_T5aS4Re3JX-VJblks", checkedAt: "2026-12-16", note: "Maps page needs a rendered browser" },
   "the-funtastic-gym-pondok-indah": { state: "no-closure-label", source: "https://thefuntasticgym.com/our-locations/", checkedAt: "2026-12-16" },
+  "i-can-read-kalimalang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-citra-2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-kota-wisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-sentul-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-taman-mini": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
 };
