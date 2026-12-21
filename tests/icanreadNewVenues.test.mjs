@@ -18,7 +18,8 @@ test('each new branch carries a street address and a provider-address point', ()
     assert.ok(v, id);
     assert.match(v.address, /\d/, `${id} address carries a number`);
     assert.match(v.address, /Jakarta|Bogor|Bekasi|Tangerang|Depok/, `${id} address names its city or regency`);
-    assert.equal(v.coordinateSource, 'provider-address', id);
+    // 2026-12-21: Taman Mini's point moved to its Maps listing's own pin, which is better evidence than a geocode of the same printed address (enrich1223). The other four keep the geocoded provider point.
+    assert.equal(v.coordinateSource, id === 'i-can-read-taman-mini' ? 'maps-pin' : 'provider-address', id);
     assert.ok(Math.abs(v.lat + 6) < 1 && Math.abs(v.lng - 106) < 2, `${id} point is in Jabodetabek`);
     assert.equal(v.operatingStatus.state, 'official-listed', id);
     assert.equal(v.operatingStatus.source, 'https://icanread.co.id/location/', id);
