@@ -111,7 +111,7 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "i-can-read-pluit": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-puri": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-summarecon-bekasi": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
-  "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder branch list does not carry this branch" },
   "i-can-read-tebet": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "kiddiegym-bogor-siliwangi": { state: "no-closure-label", source: "https://montessorischoolbogor.com/", checkedAt: "2026-12-14" },
   "kiddies88-havana-setiamekar": { state: "no-closure-label", source: "https://www.instagram.com/kiddies_88/p/DfXN1WrH2h_/", checkedAt: "2026-12-16" },
@@ -191,5 +191,5 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "i-can-read-citra-2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kota-wisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-sentul-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
-  "i-can-read-taman-mini": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-taman-mini": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder branch list does not carry this branch" },
 };
