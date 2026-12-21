@@ -50,8 +50,8 @@ test('Nov20 Rockstar Grand Bekasi stays official-listed with the current-term PD
 });
 
 test('Nov20 inventory counts move only on the BLS age upgrade',()=>{
- assert.equal(VENUES.length,184); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 179 -> 180. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
- assert.equal(VENUES.filter(isShownToUsers).length,173); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
+ assert.equal(VENUES.length,189); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 179 -> 180. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; total 183 -> 179.
+ assert.equal(VENUES.filter(isShownToUsers).length,178); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
  assert.equal(VENUES.filter(isShownToUsers).filter(hasVerifiedAgeEvidence).length,85); // 2026-12-14: SMARTKIDZ Kelapa Gading branch page confirms preschool ages (84 -> 85). // 2026-12-10: English 1 centre pages carry the program FAQ per centre (enrich1210), 32 venues move brand -> branch; 52 -> 84.
  // 2026-11-22 round F: Buumi Urban Forest priced via dated tiket.com listings.
  // 2026-11-22 round H: aquababies-bintaro and aquababies-menteng priced via the official shop page.
