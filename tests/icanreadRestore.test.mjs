@@ -7,11 +7,9 @@ const {publicInventory}=await importTs('../src/utils/discovery.ts');
 
 const rows = VENUES.filter(v => v.id.startsWith('i-can-read-'));
 const FINDER = 'https://icanread.co.id/location/';
-const LOCATEUS = 'https://icanread.asia/indonesia/english/LocateUs';
-// 2026-12-22: the co.id finder renders 54 distinct branch cards (read end to end that day) and does not
-// carry Taman Palem; the provider's LocateUs page does, so that one row points there. Named per row
-// rather than as a set, so a row that quietly changes page fails here.
-const providerPage = (id) => (id === 'i-can-read-taman-palem' ? LOCATEUS : FINDER);
+// 2026-12-22: every one of these rows is printed on the co.id finder, which carries 58 branch cards over
+// 10 pages; Taman Palem is on page 10. One page for every row, asserted by equality, no exceptions.
+const providerPage = () => FINDER;
 // The trial line was read on the day each row's card was read. 2026-12-22: named per row, not a set of
 // acceptable values - the five branches added 2026-12-21 were read that day, Taman Palem on 2026-12-22,
 // and every row that predates them on 2026-12-18.
