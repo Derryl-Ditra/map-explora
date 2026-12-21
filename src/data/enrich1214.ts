@@ -34,6 +34,7 @@ import enrich1218 from "./enrich1218";
 import enrich1219 from "./enrich1219";
 import enrich1220 from "./enrich1220";
 import enrich1222 from "./enrich1222";
+import enrich1223 from "./enrich1223";
 
 const BRANCH_URL = "https://smartkidz.co.id/cabang/kelapa-gading";
 const PARTNER_URL = "https://happykamper.io/id/activities/biaya-pendaftaran";
@@ -46,6 +47,7 @@ export default function enrich1214(venues: Venue[]) {
   enrich1219(venues);
   enrich1220(venues);
   enrich1222(venues);
+  enrich1223(venues);
   // Price re-read 2026-12-14. Only a row whose stored amount still matches the source page gets a
   // new checkedAt. A row that no longer matches is left alone, not silently re-dated.
   const PRICE_RECHECK: Array<[string, string, number]> = [
