@@ -7,7 +7,7 @@ const {VENUES}=await importTs('../src/data/venues.ts');
 const byId = (id) => VENUES.find(v => v.id === id);
 
 test('every social verdict carries the date it was read', () => {
-  const dated = VENUES.filter(v => v.social && !['2026-12-16', '2026-12-17'].includes(v.social.checkedAt));
+  const dated = VENUES.filter(v => v.social && !['2026-12-16', '2026-12-17', '2026-12-21'].includes(v.social.checkedAt)); // 2026-12-21: morning-nest-preschool-bojongsari's Instagram was read on this date (holdout QC finding 2), so this sweep date joins the list.
   assert.deepEqual(dated.map(v => v.id), []);
 });
 
@@ -59,7 +59,7 @@ test('English 1 routes to Instagram, because its TikTok has two posts inside the
 });
 
 test('venues with no handle at all still route to a website or Maps, never to a guessed social', () => {
-  for (const id of ['gymnademics-bintaro', 'majiku-larangan', 'doki-doki-craft-pluit', 'morning-nest-preschool-bojongsari']) {
+  for (const id of ['gymnademics-bintaro', 'majiku-larangan', 'doki-doki-craft-pluit']) { // 2026-12-21: morning-nest-preschool-bojongsari moved out of this list because a verified handle was found for it (holdout QC finding 2).
     const v = byId(id);
     assert.equal(v.instagram, undefined, id);
     assert.equal(v.tiktok, undefined, id);
