@@ -8,25 +8,24 @@
 //     card's (Greenville), and both the address and the landline match (Taman Palem).
 // The point is the Maps place pin, so coordinateSource is "maps-pin", not a geocode.
 //
-// Which provider page carries the card matters, and there are two of them:
-//   - icanread.co.id/location/ is the current finder. Read end to end on 2026-12-22 through "Muat Lebih
-//     Banyak", it renders 54 distinct branch cards (58 article elements, four of them repeated) and it
-//     does NOT carry Taman Palem, Sunter or Taman Mini. Five of the six records below are sourced from it.
-//   - icanread.asia/indonesia/english/LocateUs is the provider's older list. It still renders a card for
-//     every branch, Taman Palem, Sunter and Taman Mini included, with address, landline, WhatsApp and
-//     email. Taman Palem below is sourced from it, and it is the page that keeps Sunter's and Taman
-//     Mini's own branch data alive.
+// Which provider page carries the card: the co.id finder, for all six. Read on 2026-12-22 its list
+// runs to 10 pages and 58 branch cards, page 10 being the last (page 11 is a 404). Taman Palem is on
+// page 10, and Sunter and Taman Mini are in the same list, so the finder carries every branch these
+// records cover. If the rendered list looks short, count the endpoint behind "Muat Lebih Banyak"
+// (wp-admin/admin-ajax.php?action=load_more_locations&posts_per_page=200), which returns the same 58
+// cards in one response. The provider's older LocateUs page (icanread.asia/indonesia/english/LocateUs)
+// also prints a card for every branch, with address, landline, WhatsApp and email.
 //
 // Two traps found while matching, both worth knowing before a future re-check:
 //   - Google carries a SECOND listing for "I CAN READ Pondok Indah" (Ruko Taman Hijau Baru No.1F)
 //     and for "I Can Read Bogor" (Jl. Raya Pajajaran No.67), both marked permanently closed. The
 //     live listing for each is the one whose phone equals the provider's card, and those are the
 //     ones used here. A search that picks the closed duplicate would be wrong.
-//   - Taman Palem is not on the co.id finder at all. A 2026-12-22 review reported its card as the last
-//     card on page 10 of that finder; the finder was read end to end again and stops at 54 cards, the
-//     last of them Batam and Bali. The card is on the LocateUs page, read 2026-12-22, and the Maps
-//     listing is live (5.0, 65 reviews, block, unit and landline matching the card), so the branch is
-//     added from those two sources.
+//   - The rendered finder list can look short. A read on 2026-12-22 that clicked "Muat Lebih Banyak"
+//     stopped at 54 distinct cards, with four cards repeated, and never showed Taman Palem, Sunter or
+//     Taman Mini, which is what a wrong "the finder does not carry it" note was written from. The
+//     paginated pages (/location/page/10/ is the last) and the endpoint behind that button both carry
+//     all 58, Taman Palem among them. Count the endpoint before concluding a card is missing.
 //
 // What is carried over from the existing I Can Read records: the brand programmes and their
 // brand-level ages, the brand Instagram handle and the trial line. What is branch-specific here:
@@ -179,15 +178,15 @@ export const ICANREAD_1221: ICanReadBranchRecord[] = [
    "English & Language",
    "Literacy"
   ],
-  "address": "Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, West Cengkareng, Cengkareng, West Jakarta City, Jakarta 11730, Indonesia",
+  "address": "Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat, Daerah Khusus Ibukota Jakarta 11510",
   "area": "Jakarta Barat",
   "city": "Jakarta Barat",
   "lat": -6.1397303,
   "lng": 106.7272173,
   "coordinateSource": "maps-pin",
-  "website": "https://icanread.asia/indonesia/english/LocateUs",
+  "website": "https://icanread.co.id/location/",
   "instagram": "https://www.instagram.com/icanread_indonesia/",
-  "sourceUrl": "https://icanread.asia/indonesia/english/LocateUs",
+  "sourceUrl": "https://icanread.co.id/location/",
   "lastCheckedAt": "2026-12-22",
   "fitStatus": "official-chain-program",
   "trialBooking": {
@@ -196,10 +195,10 @@ export const ICANREAD_1221: ICanReadBranchRecord[] = [
    "sourceUrl": "https://icanread.co.id/trial/",
    "checkedAt": "2026-12-22"
   },
-  "notes": "Provider LocateUs card read 2026-12-22: Ruko Boulevard Blok G2 No.11, Taman Palem Lestari, Jakarta Barat, landline (021) 5596 1521, WhatsApp 0852 1899 7107, palem@icanread.asia. The co.id finder's branch list does not carry this branch (its 54 cards were read end to end the same day); the LocateUs page does. The Google Maps listing (5.0, 65 reviews) at Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat 11730 carries the same block, unit and landline, so the point is that listing's pin. Discovery ages 2.5-7 years are brand-level, not branch-confirmed. Prices and schedules not verified.",
+  "notes": "Provider finder card read 2026-12-22, on page 10 of 10: Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat 11510, WhatsApp +6285218997107, taman-palem@icanread.asia. The Google Maps listing (5.0, 65 reviews) at the same block and unit, phone +62 21 55961521, carries the same Google place id the card embeds (0x2e69f7fe315ab0e9:0x7fddd66d26bc47c9), so the point is that listing's pin; Maps prints postcode 11730 for the address the card prints as 11510. Discovery ages 2.5-7 years are brand-level, not branch-confirmed. Prices and schedules not verified.",
   "operatingStatus": {
    "state": "official-listed",
-   "source": "https://icanread.asia/indonesia/english/LocateUs",
+   "source": "https://icanread.co.id/location/",
    "checkedAt": "2026-12-22"
   },
   "phone": "+6285218997107"
