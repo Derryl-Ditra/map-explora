@@ -140,7 +140,7 @@ test('best-available notes stay per-class when they differ (Bloom)', () => {
 // Source: official FAQ icanread.co.id/faq/ lists (021) 2258 0629 (checked 2026-11-22).
 test('all I Can Read branches carry the shared enquiry line from the official FAQ', () => {
   const icr = VENUES.filter((x) => x.chain === 'I Can Read');
-  assert.equal(icr.length, 31); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184. 
+  assert.equal(icr.length, 37); // 2026-12-22: Taman Palem added (36 -> 37). // 2026-12-22: five more I Can Read branches added (31 -> 36). // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184. 
   for (const x of icr) assert.ok(x.phone, `${x.id} has no phone`);
   const filled = icr.filter((x) => x.phone === '(021) 2258 0629');
   assert.equal(filled.length, 8);

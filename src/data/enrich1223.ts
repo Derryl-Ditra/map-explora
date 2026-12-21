@@ -1,8 +1,10 @@
 // 2026-12-21 Sunter and Taman Mini: their operating status rests on their own Google Maps listing.
 //
-// The provider's finder carries 54 branch cards and does not list these two, though both branch
-// pages still answer. Owner question relayed 2026-12-21: do they have a map location that matches the
-// branch? Both do, read rendered that day:
+// The provider's co.id finder carries 58 branch cards over 10 pages (page 10 of 10 is the last, page 11
+// is a 404), and Sunter and Taman Mini are both in that list, read 2026-12-22. An earlier note here said
+// the finder did not list them, which came from a rendered read that stopped short; the paginated pages
+// and the endpoint behind "Muat Lebih Banyak" both carry the full set. Owner question relayed
+// 2026-12-21: do they have a map location that matches the branch? Both do, read rendered that day:
 //   - Sunter: "I Can Read Sunter", 5.0 (126), Jl. Sunter Permai Raya, RT.2/RW.12, Papanggo,
 //     Kec. Tj. Priok 14350, phone +62 21 65300205, point -6.1323558, 106.8649088. The address and
 //     the phone are the ones this record already carries, and the point matches the stored pin.
@@ -22,7 +24,7 @@ import type { Venue } from "../types/venue";
 const CHECKED = "2026-12-21";
 
 const CLEARED_BY_MAPS =
-  "Operating status rests on the branch's own Google Maps listing, read 2026-12-21: the listing's name, street address and phone all match this branch, and it carries no closure label. The provider's finder branch list does not carry this branch, though its own branch page still answers.";
+  "Operating status rests on the branch's own Google Maps listing, read 2026-12-21: the listing's name, street address and phone all match this branch, and it carries no closure label. The provider's finder card for this branch prints the same address and phone as the listing.";
 
 export default function enrich1223(venues: Venue[]) {
   const sunter = venues.find((v) => v.id === "i-can-read-sunter");

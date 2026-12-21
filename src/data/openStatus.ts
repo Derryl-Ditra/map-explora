@@ -6,14 +6,17 @@
 // carries no closure label; unclear = the page could not be read. None of them claims a branch is
 // open (owner decision, 2026-12-14).
 //
-// Coverage: 173 of 173 venues read. 0 closed, 129 no closure label,
-// 44 unclear. 2026-12-21: the I Can Read rows were re-sourced from the LocateUs shell to the provider
-// finder and re-read, 29 rows in all including the five new branches, all 29 no closure label on a page
-// that renders the branch card; one row moved out of unclear, the other 23 already claimed no closure
-// label on a source that showed nothing, which is why the re-source matters more than the state count. (a page that refused or returned nothing usable, or a Maps listing that
-// needs a rendered check). 2026-12-14: 24 venues. 2026-12-15: 48 more, including 21 unclear because
-// rockstar-academy.co.id answers 403 to a plain fetch. 2026-12-16: the last 96, including 16 Maps
-// listings and 6 official pages that failed to answer.
+// Coverage: 179 of 179 venues read. 0 closed, 135 no closure label,
+// 44 unclear (a page that refused or returned nothing usable, or a Maps listing that needs a rendered
+// check). 2026-12-22: the I Can Read rows are 35 in all: the 29 already on main, the five branches added
+// 2026-12-21, and Taman Palem. All 35 are no closure label on a page that renders the branch card, and
+// none of them moved out of unclear: the 29 already claimed no closure label on main, so what the
+// 2026-12-21 re-source changed is the page behind the label, not the state. Taman Palem is read on the
+// finder card, page 10 of 10, 2026-12-22. 2026-12-21: the I Can
+// Read rows were re-sourced from the LocateUs shell to the provider finder and re-read. 2026-12-14: 24
+// venues. 2026-12-15: 48 more, including 21 unclear because rockstar-academy.co.id answers 403 to a
+// plain fetch. 2026-12-16: the last 96, including 16 Maps listings and 6 official pages that failed to
+// answer.
 import type { Venue } from "../types/venue";
 
 export type OpenStatusCheck = NonNullable<Venue["openStatus"]>;
@@ -91,6 +94,7 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "highfive-preschool-graha-raya": { state: "no-closure-label", source: "https://highfivepreschool.com/admission", checkedAt: "2026-12-16" },
   "i-can-read-alam-sutera": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bintaro": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-bogor": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bsd": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bsd2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-cikarang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
@@ -101,17 +105,22 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "i-can-read-gajah-mada": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-galaxy": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-grandwisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-greenville": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-harapan-indah": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-green-lake-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-karawaci": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kelapa-gading": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kemang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-menteng": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-modernland": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-pantai-indah-kapuk": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-permata-hijau": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-pluit": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-pondok-indah": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-puri": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-summarecon-bekasi": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
-  "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder branch list does not carry this branch" },
+  "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder's card for this branch prints the same address and phone" },
+  "i-can-read-taman-palem": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-22" },
   "i-can-read-tebet": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "kiddiegym-bogor-siliwangi": { state: "no-closure-label", source: "https://montessorischoolbogor.com/", checkedAt: "2026-12-14" },
   "kiddies88-havana-setiamekar": { state: "no-closure-label", source: "https://www.instagram.com/kiddies_88/p/DfXN1WrH2h_/", checkedAt: "2026-12-16" },
@@ -191,5 +200,5 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "i-can-read-citra-2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kota-wisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-sentul-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
-  "i-can-read-taman-mini": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder branch list does not carry this branch" },
+  "i-can-read-taman-mini": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder's card for this branch prints the same address and phone" },
 };

@@ -25,5 +25,5 @@ test('Dec13 GymnAdemics: trial coverage moves 83 to 86 places',()=>{
  const withTrial=VENUES.filter(v=>v.trialBooking&&v.trialBooking.text).length;
  // 2026-12-13: GymnAdemics 3 centres get the provider trial rule (83 -> 86).
  // 2026-12-18: I Can Read 27 rows get the provider trial page (86 -> 113).
- assert.equal(withTrial,117); // 2026-12-18: the four new I Can Read branches carry the trial line too (113 -> 117).
+ assert.equal(withTrial,123); // 2026-12-22: Taman Palem carries the trial line (122 -> 123). // 2026-12-22: five more I Can Read branches carry the trial line (117 -> 122). // 2026-12-18: the four new I Can Read branches carry the trial line too (113 -> 117).
 });

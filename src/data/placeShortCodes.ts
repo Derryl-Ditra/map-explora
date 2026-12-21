@@ -4,6 +4,12 @@
 export const PLACE_CODE_LENGTH = 3;
 export const PLACE_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz";
 export const PLACE_SHORT_CODES: Record<string,string> = {
+ "i-can-read-pondok-indah": "jQ2",
+ "i-can-read-pantai-indah-kapuk": "9Ya",
+ "i-can-read-greenville": "E3w",
+ "i-can-read-harapan-indah": "3cJ",
+ "i-can-read-bogor": "X7s",
+ "i-can-read-taman-palem": "5Cs",
  "anak-air-grand-cibubur": "X9i",
  "anak-air-kebagusan": "hW9",
  "anak-air-kemang": "8Ge",
