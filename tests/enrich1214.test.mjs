@@ -32,7 +32,7 @@ test('Dec14 SMARTKIDZ Kelapa Gading: provider-confirmed age, no published fee, f
 
 test('Dec14 counts move with the flag clear and the partner price removed',()=>{
  const confirmed=vis.filter(v=>(v.programs||[]).some(p=>bc(p.age))||bc(v.branchAge)).length;
- assert.equal(vis.length,178); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184. 
+ assert.equal(vis.length,179); // 2026-12-22: Taman Palem added, public 178 -> 179, total 189 -> 190. // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184. 
  assert.equal(confirmed,85); // 2026-12-14: SMARTKIDZ Kelapa Gading confirmed age (84 -> 85).
  assert.equal(vis.filter(priced).length,64); // 2026-12-14: unconfirmed Happy Kamper registration row removed (65 -> 64).
 });
