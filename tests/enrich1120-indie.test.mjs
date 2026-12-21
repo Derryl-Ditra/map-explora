@@ -28,5 +28,5 @@ test('Nov20 independents: exact official age bands',()=>{
  assert.equal(h.lat,-6.2448765);assert.equal(h.lng,106.6739842);
  for(const id of ids)assert.ok(VENUES.find(v=>v.id===id).programs.every(p=>p.age.maxMonths<=72&&p.age.minMonths<60));
  assert.ok(!VENUES.find(v=>v.id===ids[0]).programs.some(p=>p.age.maxMonths>60));
- assert.equal(VENUES.filter(isShownToUsers).length,178); // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
+ assert.equal(VENUES.filter(isShownToUsers).length,179); // 2026-12-22: Taman Palem added, public 178 -> 179, total 189 -> 190. // 2026-12-18: five I Can Read branches added (Citra 2, Kota Wisata, Sentul City, Taman Mini new; Kalimalang upgraded in place), public 168 -> 173, total 180 -> 184.  // 2026-12-04: Sparks Cinere added, 167 -> 168. Earlier: // 2026-11-25 PR #125 audit fix: 4 of the 19 HK venues dropped; shown 171 -> 167.
 });
