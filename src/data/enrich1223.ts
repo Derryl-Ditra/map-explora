@@ -1,9 +1,9 @@
 // 2026-12-21 Sunter and Taman Mini: their operating status rests on their own Google Maps listing.
 //
-// The provider's co.id finder carries 54 distinct branch cards and does not list these two; that count
-// was read end to end again on 2026-12-22 through "Muat Lebih Banyak". The provider's older LocateUs
-// page (icanread.asia/indonesia/english/LocateUs) does still carry both branches, with address, landline,
-// WhatsApp and email, which is the page that keeps their own branch data alive. Owner question relayed
+// The provider's co.id finder carries 58 branch cards over 10 pages (page 10 of 10 is the last, page 11
+// is a 404), and Sunter and Taman Mini are both in that list, read 2026-12-22. An earlier note here said
+// the finder did not list them, which came from a rendered read that stopped short; the paginated pages
+// and the endpoint behind "Muat Lebih Banyak" both carry the full set. Owner question relayed
 // 2026-12-21: do they have a map location that matches the branch? Both do, read rendered that day:
 //   - Sunter: "I Can Read Sunter", 5.0 (126), Jl. Sunter Permai Raya, RT.2/RW.12, Papanggo,
 //     Kec. Tj. Priok 14350, phone +62 21 65300205, point -6.1323558, 106.8649088. The address and
@@ -24,7 +24,7 @@ import type { Venue } from "../types/venue";
 const CHECKED = "2026-12-21";
 
 const CLEARED_BY_MAPS =
-  "Operating status rests on the branch's own Google Maps listing, read 2026-12-21: the listing's name, street address and phone all match this branch, and it carries no closure label. The provider's co.id finder branch list does not carry this branch, though the provider's LocateUs page still lists it with its own address and phone.";
+  "Operating status rests on the branch's own Google Maps listing, read 2026-12-21: the listing's name, street address and phone all match this branch, and it carries no closure label. The provider's finder card for this branch prints the same address and phone as the listing.";
 
 export default function enrich1223(venues: Venue[]) {
   const sunter = venues.find((v) => v.id === "i-can-read-sunter");
