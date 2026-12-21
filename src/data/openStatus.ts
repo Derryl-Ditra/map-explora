@@ -6,7 +6,7 @@
 // carries no closure label; unclear = the page could not be read. None of them claims a branch is
 // open (owner decision, 2026-12-14).
 //
-// Coverage: 173 of 173 venues read. 0 closed, 129 no closure label,
+// Coverage: 178 of 178 venues read. 0 closed, 134 no closure label,
 // 44 unclear. 2026-12-21: the I Can Read rows were re-sourced from the LocateUs shell to the provider
 // finder and re-read, 29 rows in all including the five new branches, all 29 no closure label on a page
 // that renders the branch card; one row moved out of unclear, the other 23 already claimed no closure
@@ -91,6 +91,7 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "highfive-preschool-graha-raya": { state: "no-closure-label", source: "https://highfivepreschool.com/admission", checkedAt: "2026-12-16" },
   "i-can-read-alam-sutera": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bintaro": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-bogor": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bsd": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-bsd2": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-cikarang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
@@ -101,14 +102,18 @@ export const OPEN_STATUS_CHECKS: Record<string, OpenStatusCheck> = {
   "i-can-read-gajah-mada": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-galaxy": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-grandwisata": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-greenville": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-harapan-indah": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-green-lake-city": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-karawaci": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kelapa-gading": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-kemang": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-menteng": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-modernland": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-pantai-indah-kapuk": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-permata-hijau": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-pluit": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
+  "i-can-read-pondok-indah": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-puri": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-summarecon-bekasi": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21" },
   "i-can-read-sunter": { state: "no-closure-label", source: "https://icanread.co.id/location/", checkedAt: "2026-12-21", note: "cleared by the branch's own Maps listing (name, address, phone all match), read 2026-12-21; the provider finder branch list does not carry this branch" },
