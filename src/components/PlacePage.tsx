@@ -25,8 +25,10 @@ function hostOf(url:string):string{try{return new URL(url).hostname.replace(/^ww
 const words=(lang:PlaceLang,en:string,id:string)=>lang==='id'?id:en;
 // 2026-11-25 copy cut: one age format on place pages too - months to 36,
 // years past that, summaries stop at the under-5 ceiling.
-const fmtRange=(lang:PlaceLang,min:number,max:number)=>lang==='id'
- ? (max>59?`${min} bulan sampai di bawah 5 tahun`:`${min} sampai ${max} bulan`)
+// A band that reaches past the directory's ceiling keeps its stated maximum and
+// says so, instead of being cut to 59 months (holdout QC 2026-12-21).
+const fmtRange=(lang:PlaceLang,min:number,max:number)=>max>59
+ ? `${formatUnder5Range(min,max)} ${lang==='id'?'(rentang sumber)':'(source band)'}`
  : formatUnder5Range(min,max);
 const hasRange=(p:VenueProgram)=>p.age.minMonths!==null&&p.age.maxMonths!==null;
 // Real conflicts keep their note; provenance boilerplate does not render.

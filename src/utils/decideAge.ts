@@ -84,11 +84,14 @@ export function formatDecidedRange(minMonths: number, maxMonths: number): string
   return `${formatDecidedMonths(minMonths)} to ${formatDecidedMonths(maxMonths)}`;
 }
 
-// Under-5 map: venue-level summary ranges stop at the map's ceiling. A range
-// reaching past 59 months displays as "under 5 yr" instead of "4.9 yr" or
-// "5.9 yr"; the full stored range still shows on each class row.
+// Under-5 map: the directory covers ages 0-59 months, but a band a provider
+// states must never be narrowed to fit it. Clamping the maximum to 59 showed a
+// source band of 36-71 months as "36-59 mo" with nothing saying it had been cut,
+// so a parent of a five-year-old read a class as closed to them (holdout QC,
+// 2026-12-21, english-1-harapan-indah). The stated maximum is kept and the
+// caller marks it as the source band; the under-5 scope is stated separately.
 export function formatUnder5Max(maxMonths: number): string {
-  return formatDecidedMonths(Math.min(maxMonths, 59));
+  return formatDecidedMonths(maxMonths);
 }
 
 export function formatUnder5Range(minMonths: number, maxMonths: number): string {
