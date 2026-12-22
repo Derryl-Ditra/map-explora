@@ -27,8 +27,8 @@ export default function enrich1221(venues: Venue[]) {
       ...JSON.parse(JSON.stringify(record)),
       programs: JSON.parse(JSON.stringify(brandPrograms)),
     };
-    // Every one of these records is printed on the co.id finder, so the finder URL is set here for all
-    // of them; the record files do not carry their own website or sourceUrl.
+    // All six records already name the co.id finder; it is set here for every row so the finder URL
+    // is authoritative even if a record omits it.
     v.website = FINDER;
     v.sourceUrl = FINDER;
     if (!v.trialBooking) {
