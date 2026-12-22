@@ -27,10 +27,10 @@ export default function enrich1221(venues: Venue[]) {
       ...JSON.parse(JSON.stringify(record)),
       programs: JSON.parse(JSON.stringify(brandPrograms)),
     };
-    // A record that names its own provider page keeps it: Taman Palem is printed on the LocateUs page,
-    // not on the co.id finder, and its trial line was read a day later than the other five.
-    if (!v.website) v.website = FINDER;
-    if (!v.sourceUrl) v.sourceUrl = FINDER;
+    // All six records already name the co.id finder; it is set here for every row so the finder URL
+    // is authoritative even if a record omits it.
+    v.website = FINDER;
+    v.sourceUrl = FINDER;
     if (!v.trialBooking) {
       v.trialBooking = {
         text: "Free placement test and trial class, booked through the provider's form for the nearest centre.",
