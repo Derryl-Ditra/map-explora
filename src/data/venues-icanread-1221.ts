@@ -201,6 +201,15 @@ export const ICANREAD_1221: ICanReadBranchRecord[] = [
    "source": "https://icanread.co.id/location/",
    "checkedAt": "2026-12-22"
   },
+  "reviews": {
+   "rating": 5.0,
+   "reviewCount": 65,
+   "source": "Google Maps",
+   "sourceUrl": "https://www.google.com/maps/place/I+CAN+READ+Taman+Palem/@-6.1397303,106.7272173,17z/data=!4m6!3m5!1s0x2e69f7fe315ab0e9:0x7fddd66d26bc47c9!8m2!3d-6.1397303!4d106.7272173!16s%2Fg%2F11g6jqrzjx",
+   "checkedAt": "2026-12-22",
+   "praiseThemes": [],
+   "complaintThemes": []
+  },
   "phone": "+6285218997107"
  }
 ];
