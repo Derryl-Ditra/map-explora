@@ -178,7 +178,7 @@ export const ICANREAD_1221: ICanReadBranchRecord[] = [
    "English & Language",
    "Literacy"
   ],
-  "address": "Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat, Daerah Khusus Ibukota Jakarta 11510",
+  "address": "Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Cengkareng, Jakarta Barat 11730",
   "area": "Jakarta Barat",
   "city": "Jakarta Barat",
   "lat": -6.1397303,
@@ -195,7 +195,7 @@ export const ICANREAD_1221: ICanReadBranchRecord[] = [
    "sourceUrl": "https://icanread.co.id/trial/",
    "checkedAt": "2026-12-22"
   },
-  "notes": "Provider finder card read 2026-12-22, on page 10 of 10: Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat 11510, WhatsApp +6285218997107, taman-palem@icanread.asia. The Google Maps listing (5.0, 65 reviews) at the same block and unit, phone +62 21 55961521, carries the same Google place id the card embeds (0x2e69f7fe315ab0e9:0x7fddd66d26bc47c9), so the point is that listing's pin; Maps prints postcode 11730 for the address the card prints as 11510. Discovery ages 2.5-7 years are brand-level, not branch-confirmed. Prices and schedules not verified.",
+  "notes": "Address and point from the branch's own Google Maps listing (5.0, 65 reviews), read 2026-12-22: Ruko Boulevard, Jl. Taman Palem Lestari Blok G2 No.11, RT.8/RW.13, Cengkareng Barat, Jakarta Barat 11730. The provider's finder card, read the same day on page 10 of 10, prints the same block and unit with postcode 11510, WhatsApp +6285218997107 and taman-palem@icanread.asia; the two sources disagree on the postcode and the listing's is the one used here. The card embeds the same Google place id as the listing (0x2e69f7fe315ab0e9:0x7fddd66d26bc47c9), so the listing is this branch. Discovery ages 2.5-7 years are brand-level, not branch-confirmed. Prices and schedules not verified.",
   "operatingStatus": {
    "state": "official-listed",
    "source": "https://icanread.co.id/location/",
