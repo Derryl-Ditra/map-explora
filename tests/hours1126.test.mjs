@@ -4,10 +4,10 @@ import {importTs} from './loadTs.mjs';
 const {VENUES}=await importTs('../src/data/venues.ts');
 const {isShownToUsers}=await importTs('../src/utils/visibility.ts');
 const withHours=VENUES.filter(v=>v.openingHours&&!v.openingHours.source);
-test('opening hours: 7 official branch-level captures, all visible venues, well-formed',()=>{
+test('opening hours: 42 official branch-level captures, all visible venues, well-formed',()=>{
  // 2026-12-16: four more official captures (three Rockstar branches and I Can Read Pluit) once the
  // provider's own pages beat the Maps values, so the official set is no longer all from 2026-11-26.
- assert.deepEqual(withHours.map(v=>v.id).sort(),['bumi-nusantara-montessori-bsd','golden-baby-school-jakarta-garden-city','i-can-read-pluit','kimi-friends-montessori-gading-serpong','rockstar-academy-lippo-mall-kemang','rockstar-academy-mall-of-indonesia','rockstar-academy-pesona-square']);
+ assert.deepEqual(withHours.map(v=>v.id).sort(),['bumi-nusantara-montessori-bsd','english-1-aeon-sentul','english-1-bintaro-tangerang','english-1-cempaka-putih','english-1-cibinong','english-1-cibubur','english-1-cikarang','english-1-cikupa-tangerang','english-1-ciledug-tangerang','english-1-cileungsi','english-1-cinere-depok','english-1-cipete','english-1-grand-wisata','english-1-harapan-indah','english-1-jagakarsa-tanjung-barat','english-1-jatiasih','english-1-kemang-pratama','english-1-kota-wisata','english-1-margonda-depok','english-1-pajajaran','english-1-pamulang-tangerang','english-1-pejaten','english-1-permata-hijau','english-1-pesona-square-depok','english-1-pluit-village','english-1-pondok-indah','english-1-puri-indah','english-1-rawamangun','english-1-sawangan-depok','english-1-summarecon','english-1-sunter','english-1-taman-yasmin','english-1-tamini-square','english-1-tangcity-tangerang','english-1-tanjung-duren','english-1-tebet','golden-baby-school-jakarta-garden-city','i-can-read-pluit','kimi-friends-montessori-gading-serpong','rockstar-academy-lippo-mall-kemang','rockstar-academy-mall-of-indonesia','rockstar-academy-pesona-square']);
  for(const v of withHours){
   assert.ok(isShownToUsers(v));
   // Same shape as the Maps rule below: weekday (range) plus hours or closed, comma-separated. The
@@ -33,7 +33,7 @@ test('opening hours: Bahasa weekdays and school label',()=>{
 
 test('opening hours from Google Maps: labelled, dated, well-formed, never over official hours',()=>{
  const maps=VENUES.filter(v=>v.openingHours?.source==='google-maps');
- assert.ok(maps.length>=136); // four branches moved to official hours on 2026-12-16
+ assert.ok(maps.length>=106); // 2026-12-25: 35 English 1 branches moved from Maps hours to their own pages (136 -> 106)
  for(const v of maps){
   assert.ok(isShownToUsers(v));
   assert.equal(v.openingHours.checkedAt,'2026-11-27');
