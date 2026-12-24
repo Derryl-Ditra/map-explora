@@ -36,6 +36,14 @@ Build and export:
 npm run build   # static export lands in out/
 ```
 
+Preview the export the way GitHub Pages serves it, under the `/map-explora/` base path:
+
+```bash
+node scripts/serve-export.mjs 3000   # http://127.0.0.1:3000/map-explora/
+```
+
+The stylesheets in `out/` are linked as `/map-explora/_next/...`, so serving `out/` at the site root makes them 404 and every page renders unstyled. Preview through a server mounted at that path.
+
 Deployment runs through GitHub Actions on push to `main`.
 
 ## Privacy
