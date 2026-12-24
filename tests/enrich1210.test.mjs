@@ -12,9 +12,10 @@ const v=(id)=>VENUES.find(x=>x.id===id);
 test('Dec10 English 1 centre pages: trial line and Small Stars band per branch',()=>{
  assert.equal(eng1.length,35);
  const withTrial=eng1.filter(x=>x.trialBooking);
- assert.equal(withTrial.length,32); // 2026-12-10: 35 branches, 3 have no readable centre page.
- for(const x of withTrial){
-  assert.equal(x.trialBooking.checkedAt,'2026-12-10');
+ assert.equal(withTrial.length,35); // 2026-12-25: the three branches with no readable page on Dec 10 now have one (32 -> 35).
+ const dec10=withTrial.filter(x=>x.trialBooking.checkedAt==='2026-12-10');
+ assert.equal(dec10.length,32); // the Dec 10 pass itself still covers only the 32 pages it could read then
+ for(const x of dec10){
   assert.match(x.trialBooking.sourceUrl,/^https:\/\/english1\.co\.id\/school\/[a-z-]+\/[a-z0-9-]+\/$/);
   assert.match(x.trialBooking.text,/free trial class at this branch/i);
   assert.ok(x.trialBooking.textId,'ID text is required so the ID page is not mixed language');
@@ -25,9 +26,18 @@ test('Dec10 English 1 centre pages: trial line and Small Stars band per branch',
   assert.match(facts[0].text,/free trial class at this branch/i);
   assert.match(trialFacts(x,'id')[0].text,/kelas coba gratis/i);
  }
+ // 2026-12-25: those three centre pages are readable now, each carrying its own line, so the guard
+ // keeps its meaning scoped to the Dec 10 pass instead of forbidding the data forever.
+ const dec25=withTrial.filter(x=>x.trialBooking.checkedAt==='2026-12-25');
+ assert.deepEqual(dec25.map(x=>x.id).sort(),[...NO_PAGE].sort());
+ for(const x of dec25){
+  assert.match(x.trialBooking.sourceUrl,/^https:\/\/english1\.co\.id\/school\/[a-z-]+\/[a-z0-9-]+\/$/);
+  assert.match(x.trialBooking.text,/free trial class/i);
+  assert.ok(x.trialBooking.textId,'ID text is required so the ID page is not mixed language');
+  assert.match(x.trialBooking.textId,/kelas percobaan gratis/i);
+ }
  for(const id of NO_PAGE){
-  const x=v(id);assert.equal(x.trialBooking,undefined,`${id} has no readable centre page`);
-  assert.match(x.cardNote,/Free trial class/); // the older chain-home note stays as it was
+  const x=v(id);assert.match(x.cardNote,/Free trial class/); // the older chain-home note stays as it was
  }
 });
 
